@@ -68,7 +68,7 @@ function ensureEditorialCSS() {
   --cp-inv-accent:    #365b86;
 }
 .cp-theme { transition: background-color .4s, color .4s; }
-.cp-theme * { transition: background-color .35s, color .35s, border-color .35s, fill .35s; }
+.cp-theme :is(section, nav, footer, a, button, h1, h2, h3, p, span, div) { transition: background-color .35s, color .35s, border-color .35s; }
 
 @keyframes cp-blob1 { 0%,100% { transform: translate3d(0,0,0) scale(1) } 50% { transform: translate3d(120px,-60px,0) scale(1.15) } }
 @keyframes cp-blob2 { 0%,100% { transform: translate3d(0,0,0) scale(1) } 50% { transform: translate3d(-90px,80px,0) scale(.85) } }
@@ -160,6 +160,21 @@ a:hover > .cp-arrow, a:hover .cp-arrow { transform: translateX(5px); }
 .cp-faq summary::-webkit-details-marker { display: none; }
 .cp-faq details[open] .cp-faq-plus { transform: rotate(45deg); }
 .cp-faq-plus { transition: transform .3s ease !important; }
+
+/* ─── Accessibilité (audit déc. 2026) ───────────────────────────────────── */
+/* Repère de focus : bleu clair sur les sections sombres (inversées). */
+.cp-inv :focus-visible { outline-color: var(--cp-inv-accent) !important; }
+.cp-theme form :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--cp-inv-accent); outline-offset: 2px; border-color: var(--cp-inv-accent) !important;
+}
+/* Couleur d'erreur lisible dans les deux thèmes (le formulaire est sur fond inversé). */
+.cp-theme.light { --cp-error: #ff8b6b; }
+.cp-theme.dark  { --cp-error: #b3261e; }
+/* Bouton thème : zone tactile de 44 px sans changer la pastille. */
+.cp-hit { position: relative; }
+.cp-hit::before { content: ''; position: absolute; inset: -10px -2px; }
+/* Taches animées du haut de page : figées sur téléphone (économie de batterie). */
+@media (hover: none) { .cp-blob { animation: none !important; } }
 `;
   document.head.appendChild(s);
 }
@@ -562,6 +577,7 @@ function ThemeToggle({
     "aria-pressed": isDark,
     "data-cp-hot": true,
     "data-cp-label": isDark ? 'mode clair' : 'mode sombre',
+    className: "cp-hit",
     style: {
       background: 'transparent',
       border: `1px solid ${E_LINE}`,
@@ -787,7 +803,6 @@ const E_FIELD = {
   color: E_INV_INK,
   fontSize: 16,
   fontFamily: 'inherit',
-  outline: 'none',
   width: '100%',
   boxSizing: 'border-box'
 };
@@ -825,6 +840,11 @@ function ContactForm({
   };
   if (status === 'success') {
     return /*#__PURE__*/React.createElement("div", {
+      role: "status",
+      tabIndex: -1,
+      ref: el => el && el.focus({
+        preventScroll: true
+      }),
       style: {
         padding: 48,
         background: E_INV_CARD,
@@ -975,10 +995,11 @@ function ContactForm({
       color: E_INV_INK_SOFT
     }
   }, t.contact.rgpd), status === 'error' && /*#__PURE__*/React.createElement("p", {
+    role: "alert",
     style: {
       margin: 0,
       fontSize: 13,
-      color: '#ff8b6b'
+      color: 'var(--cp-error, #ff8b6b)'
     }
   }, "Erreur d\u2019envoi. R\xE9essayez ou \xE9crivez directement \xE0 ", /*#__PURE__*/React.createElement("strong", null, "contact@corveepaper.fr"), "."), /*#__PURE__*/React.createElement("button", {
     type: "submit",
@@ -1088,6 +1109,7 @@ function HeroBG({
       height: 700
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-blob",
     style: {
       width: '100%',
       height: '100%',
@@ -1105,6 +1127,7 @@ function HeroBG({
       height: 620
     }
   }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-blob",
     style: {
       width: '100%',
       height: '100%',
@@ -1145,7 +1168,21 @@ function DirectionEditorial() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [eggOpen, setEggOpen] = useState(false);
   const wrapRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const t = E_COPY;
+
+  // Échap ferme le menu mobile et rend le focus au bouton.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = e => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        if (menuBtnRef.current) menuBtnRef.current.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   useEffect(() => {
     ensureEditorialCSS();
     if (!window.__cpGreeted) {
@@ -1271,7 +1308,10 @@ function DirectionEditorial() {
       position: 'relative',
       overflowX: 'clip'
     }
-  }, /*#__PURE__*/React.createElement(EasterEgg, {
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "#contenu",
+    className: "sr-only"
+  }, "Aller au contenu"), /*#__PURE__*/React.createElement(EasterEgg, {
     open: eggOpen,
     onClose: () => setEggOpen(false)
   }), /*#__PURE__*/React.createElement("nav", {
@@ -1313,6 +1353,7 @@ function DirectionEditorial() {
     setTheme: setTheme
   }), /*#__PURE__*/React.createElement("button", {
     type: "button",
+    ref: menuBtnRef,
     "aria-label": menuOpen ? 'Fermer le menu' : 'Ouvrir le menu',
     "aria-expanded": menuOpen,
     onClick: () => setMenuOpen(o => !o),
@@ -1320,8 +1361,8 @@ function DirectionEditorial() {
       display: 'inline-flex',
       alignItems: 'center',
       justifyContent: 'center',
-      width: 42,
-      height: 42,
+      width: 44,
+      height: 44,
       borderRadius: 12,
       padding: 0,
       border: `1px solid ${E_LINE}`,
@@ -1510,7 +1551,13 @@ function DirectionEditorial() {
     style: {
       fontSize: 13
     }
-  }, "\u2192")))), /*#__PURE__*/React.createElement("section", {
+  }, "\u2192")))), /*#__PURE__*/React.createElement("main", {
+    id: "contenu",
+    tabIndex: -1,
+    style: {
+      outline: 'none'
+    }
+  }, /*#__PURE__*/React.createElement("section", {
     id: "top",
     style: {
       padding: isMobile ? '56px 18px' : '84px 56px 72px',
@@ -1737,7 +1784,11 @@ function DirectionEditorial() {
       overflow: 'hidden',
       background: '#f8f6f1'
     }
-  }, /*#__PURE__*/React.createElement("img", {
+  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
+    srcSet: "img/demo-lacombe-ordinateur.webp",
+    type: "image/webp"
+  }), /*#__PURE__*/React.createElement("img", {
+    fetchpriority: "high",
     src: "img/demo-lacombe-ordinateur.jpg",
     alt: "Aper\xE7u du site de d\xE9monstration Cabinet Lacombe sur ordinateur",
     width: "960",
@@ -1749,7 +1800,7 @@ function DirectionEditorial() {
       '--cp-scroll': '-67%',
       animation: 'cp-screen-scroll 16s ease-in-out 1.2s infinite alternate'
     }
-  }))), !isMobile && /*#__PURE__*/React.createElement("div", {
+  })))), !isMobile && /*#__PURE__*/React.createElement("div", {
     "data-cp-parallax": "-0.14",
     style: {
       position: 'absolute',
@@ -1835,7 +1886,10 @@ function DirectionEditorial() {
       aspectRatio: '780 / 1688',
       background: '#f8f6f1'
     }
-  }, /*#__PURE__*/React.createElement("img", {
+  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
+    srcSet: "img/demo-lacombe-telephone.webp",
+    type: "image/webp"
+  }), /*#__PURE__*/React.createElement("img", {
     src: "img/demo-lacombe-telephone.jpg",
     alt: "Le m\xEAme site sur t\xE9l\xE9phone",
     width: "780",
@@ -1847,11 +1901,11 @@ function DirectionEditorial() {
       objectFit: 'cover',
       objectPosition: 'top'
     }
-  })))))), /*#__PURE__*/React.createElement("div", {
+  }))))))), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 12,
       fontSize: 12.5,
-      color: E_INK_2
+      color: E_INK_SOFT
     }
   }, t.hero.caption)), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1916,7 +1970,7 @@ function DirectionEditorial() {
   }, /*#__PURE__*/React.createElement("div", {
     "data-cp-parallax": isMobile ? '0' : '0.05'
   }, /*#__PURE__*/React.createElement("div", {
-    className: "cp-spot",
+    className: "cp-spot cp-inv",
     onMouseMove: cpSpot,
     style: {
       borderRadius: 28,
@@ -2421,7 +2475,7 @@ function DirectionEditorial() {
   }, t.travaux.note), /*#__PURE__*/React.createElement("div", {
     "data-cp-anim": true,
     className: "cp-reveal",
-    role: "tablist",
+    role: "group",
     "aria-label": "Filtrer les exemples par famille de m\xE9tier",
     style: {
       display: 'inline-flex',
@@ -2445,7 +2499,7 @@ function DirectionEditorial() {
         fontSize: isMobile ? 14 : 15,
         fontWeight: 500,
         cursor: 'pointer',
-        padding: isMobile ? '10px 18px' : '11px 22px',
+        padding: isMobile ? '13px 18px' : '12px 22px',
         borderRadius: 99,
         border: 0,
         background: active ? E_INK : 'transparent',
@@ -2616,7 +2670,8 @@ function DirectionEditorial() {
         display: 'inline-flex',
         alignItems: 'center',
         gap: 8,
-        marginTop: isMobile ? 16 : 26,
+        marginTop: isMobile ? 4 : 14,
+        padding: '12px 0',
         fontSize: 15,
         fontWeight: 600,
         color: E_TERRA,
@@ -2869,6 +2924,7 @@ function DirectionEditorial() {
     }
   }, a)))))), /*#__PURE__*/React.createElement("section", {
     id: "contact",
+    className: "cp-inv",
     "data-cp-grow": true,
     style: {
       padding: '110px 56px 40px',
@@ -3051,7 +3107,8 @@ function DirectionEditorial() {
       padding: 0,
       listStyle: 'none',
       display: 'grid',
-      gap: 9
+      gap: 0,
+      marginTop: -13
     }
   }, t.nav.map(n => /*#__PURE__*/React.createElement("li", {
     key: n.label
@@ -3062,7 +3119,9 @@ function DirectionEditorial() {
       color: E_INV_INK,
       textDecoration: 'none',
       fontSize: 14,
-      cursor: 'pointer'
+      cursor: 'pointer',
+      display: 'inline-block',
+      padding: '13px 0'
     }
   }, n.label))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3077,7 +3136,8 @@ function DirectionEditorial() {
       padding: 0,
       listStyle: 'none',
       display: 'grid',
-      gap: 9
+      gap: 0,
+      marginTop: -13
     }
   }, t.footer.legalLinks.map(([label, href]) => /*#__PURE__*/React.createElement("li", {
     key: label
@@ -3087,7 +3147,9 @@ function DirectionEditorial() {
       color: E_INV_INK,
       textDecoration: 'none',
       fontSize: 14,
-      cursor: 'pointer'
+      cursor: 'pointer',
+      display: 'inline-block',
+      padding: '13px 0'
     }
   }, label)))))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3101,6 +3163,6 @@ function DirectionEditorial() {
       fontSize: 12.5,
       color: E_INV_INK_SOFT
     }
-  }, /*#__PURE__*/React.createElement("span", null, t.footer.note1), /*#__PURE__*/React.createElement("span", null, t.footer.note2)))));
+  }, /*#__PURE__*/React.createElement("span", null, t.footer.note1), /*#__PURE__*/React.createElement("span", null, t.footer.note2))))));
 }
 window.DirectionEditorial = DirectionEditorial;

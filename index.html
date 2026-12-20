@@ -46,7 +46,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&display=swap" rel="stylesheet">
 
 <!-- Structured data (JSON-LD) — helps Google understand the business. -->
 <script type="application/ld+json">
@@ -164,7 +164,7 @@
      it via :focus-visible (browser-native heuristic). */
   :focus { outline: none; }
   :focus-visible {
-    outline: 3px solid #365b86;
+    outline: 3px solid var(--cp-terra, #365b86);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -285,7 +285,14 @@
 </div>
 
 <div class="cp-progress"><span id="cp-progress-bar"></span></div>
-<div id="root"></div>
+<div id="root"><noscript>
+  <div style="max-width:640px;margin:60px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#192230;line-height:1.6">
+    <h1 style="font-family:Georgia,serif;font-weight:500">Corvee Paper</h1>
+    <p>Sites web sur mesure pour praticiens, artisans et restaurateurs indépendants, à Clamart (92). Refonte ou création dès 890 €, application sur devis.</p>
+    <p>Écrivez-moi : <a href="mailto:contact@corveepaper.fr">contact@corveepaper.fr</a></p>
+    <p><a href="portfolio/">Voir les exemples</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+  </div>
+</noscript></div>
 
 <!-- React 18 production builds (smaller + faster than .development) -->
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
@@ -295,11 +302,11 @@
 <!-- ?v=N is a cache-buster: bump it every deploy so browsers fetch the new JS
      instead of a stale cached copy. -->
 <!-- Versioned filenames = bulletproof cache-busting (bump the v on every deploy). -->
-<script src="js/shared.v29.js"></script>
-<script src="js/dir-editorial.v29.js"></script>
+<script src="js/shared.v30.js"></script>
+<script src="js/dir-editorial.v30.js"></script>
 
 <!-- Boot — extracted to js/boot.js so the CSP can disallow inline scripts. -->
-<script src="js/boot.v29.js"></script>
+<script src="js/boot.v30.js"></script>
 
 <!-- ────────────────────────────────────────────────────────────────────────
      Analytics — Umami (no cookie, RGPD-friendly, no banner needed).

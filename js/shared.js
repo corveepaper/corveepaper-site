@@ -119,6 +119,7 @@ function BrowserMock({
       ...style
     }
   }, /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
     style: {
       background: 'rgba(40,25,15,.06)',
       padding: '10px 14px',
@@ -153,10 +154,10 @@ function BrowserMock({
       marginLeft: 12,
       padding: '3px 12px',
       borderRadius: 99,
-      background: 'rgba(255,255,255,.5)',
+      background: 'rgba(255,255,255,.88)',
       fontFamily: 'Geist Mono, monospace',
-      fontSize: 10,
-      color: 'rgba(40,20,10,.55)',
+      fontSize: 12,
+      color: 'rgba(40,20,10,.72)',
       letterSpacing: '.02em'
     }
   }, url)), /*#__PURE__*/React.createElement("div", null, children));
