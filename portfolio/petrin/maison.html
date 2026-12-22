@@ -1,142 +1,75 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="L'atelier Pétrin — l'histoire du fournil, l'équipe, les meuniers bio, nous trouver. Nantes Talensac." />
-<title>L'atelier — Pétrin · Nantes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L’atelier : une nuit au fournil | Pétrin, Nantes</title>
+<meta name="description" content="Comment naît le grand levain de Pétrin, du pétrissage de 20h à la sortie du four de 9h. Le fournil, Camille et Théo, les meuniers, les horaires.">
+<meta name="theme-color" content="#ffd84a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body data-screen-label="Pétrin / L'atelier">
-
-<div class="util">
-  <span><span class="star">✶</span> Un fournil de 1932 · four à sole d'origine</span>
-  <span>Quartier Talensac · Nantes</span>
-  <span>Ouvert 7h – 20h</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="seal">P</span> Pétrin</a>
-    <div class="links">
-      <a href="index.html">La maison</a>
-      <a href="carte.html">La carte</a>
-      <a href="commander.html">Commander</a>
-      <a href="maison.html" class="active">L'atelier</a>
-    </div>
-    <a class="order" href="commander.html">Click &amp; Collect <span>→</span></a>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="wrap">
-    <div class="mono kicker" data-anim>Le fournil · depuis 1932</div>
-    <h1 data-anim style="--d:100ms">L'<em>atelier</em>.</h1>
-    <p class="lede" data-anim style="--d:240ms">
-      Un vieux fournil nantais, un four à sole qui chauffe depuis presque un siècle, et deux
-      boulangers qui ont décidé de faire les choses à l'ancienne. Voici l'histoire.
-    </p>
-  </div>
+<body class="page-atelier">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="logo" href="./">Pétrin</a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="./">Fournées</a>
+    <a href="carte.html">La carte</a>
+    <a href="maison.html" aria-current="page">L’atelier</a>
+    <a href="commander.html">Commander<span class="compte" data-compte hidden></span></a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
 </header>
+<main id="contenu">
+<section class="nuit" aria-labelledby="t-nuit">
+  <h1 id="t-nuit">Le pain de 9h00 commence la veille</h1>
+  <ol>
+    <li class="n1"><h2>20h00</h2><p>On pétrit. Farine de meule, eau, sel et levain, rien d’autre.</p></li>
+    <li class="n2"><p>Douze heures de repos. Le levain travaille, on le laisse tranquille.</p></li>
+    <li class="n3"><h2>7h00</h2><p>Les croissants, levés toute la nuit, sortent les premiers. La boutique ouvre.</p></li>
+    <li class="n4"><h2>8h00</h2><p>Les pains entrent au four, posés à même la sole.</p></li>
+    <li class="n5"><h2>9h00</h2><p>Le grand levain sort. Il chante encore quand on le pose au comptoir.</p><a class="bouton" href="commander.html#pain=levain&amp;heure=9h30">Réserver un grand levain</a></li>
+  </ol>
+  <figure><img src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1145" srcset="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=611 480w, https://images.unsplash.com/photo-1652283321082-72bb2b601abd?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1145 900w, https://images.unsplash.com/photo-1652283321082-72bb2b601abd?w=1300&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1655 1300w" sizes="(min-width: 900px) 42vw, 100vw" width="1100" height="1400" alt="Deux mains farinées façonnent une boule de pâte" fetchpriority="high" decoding="async"></figure>
+</section>
 
-<section style="padding-top:80px">
-  <div class="wrap">
-    <div class="split">
-      <div class="photo" data-anim style="background-image:url('https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=900&q=72')"></div>
-      <div class="prose" data-anim style="--d:120ms">
-        <p>En 2020, Camille et Théo reprennent un fournil ouvert en 1932, rue de Talensac.
-        Le quartier l'appelait encore « la boulangerie d'en face ». <strong>Ils ont gardé le
-        four à sole, le nom de quartier, et tout repris à zéro côté méthode.</strong></p>
-        <p>Fini la farine industrielle et le pain congelé. Place au levain naturel, à des
-        farines bio de meuniers locaux, et à des fermentations longues — celles qui donnent
-        au pain son goût et sa conservation.</p>
-        <h3>Un <em>geste</em>, pas une chaîne</h3>
-        <p>Tout part de la même obsession : le temps. Le levain travaille douze heures, le
-        croissant lève une nuit, la baguette repose avant cuisson. On ne peut pas presser
-        le bon pain — alors on ne presse rien.</p>
-      </div>
-    </div>
+<section class="histoire" aria-labelledby="t-histoire">
+  <figure><img src="https://images.unsplash.com/photo-1560427183-4efd29c38997?w=1200&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=660" srcset="https://images.unsplash.com/photo-1560427183-4efd29c38997?w=640&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=352 640w, https://images.unsplash.com/photo-1560427183-4efd29c38997?w=1200&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=660 1200w, https://images.unsplash.com/photo-1560427183-4efd29c38997?w=2000&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=1100 2000w" sizes="100vw" width="2000" height="1100" alt="Un boulanger enfourne des pains farinés à la pelle" loading="lazy" decoding="async"></figure>
+  <div>
+    <h2 id="t-histoire">Un four de 1932, deux boulangers depuis 2020</h2>
+    <p>Le quartier l’appelait encore « la boulangerie d’en face » quand Camille et Théo l’ont reprise. Ils ont gardé le four à sole, qui chauffe depuis presque un siècle, et tout changé dans la méthode.</p>
+    <p>Fini la farine industrielle et le pain congelé. Place au levain naturel, aux farines bio de la région et aux fermentations longues. On ne peut pas presser le bon pain, alors on ne presse rien.</p>
   </div>
 </section>
 
-<!-- Meuniers -->
-<section style="background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="mono label">Nos meuniers</div><h2 data-anim>D'où vient<br>la <em>farine</em>.</h2></div>
-      <p class="intro" data-anim style="--d:160ms">On connaît nos meuniers par leur prénom. Deux moulins, en Loire-Atlantique et en Vendée, en agriculture biologique certifiée.</p>
-    </div>
-    <div class="products">
-      <div class="product" data-anim>
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=800&q=72')"></div>
-        <div class="body"><div class="top"><h3>Moulin de Loire</h3><span class="price" style="font-size:12px;font-family:'JetBrains Mono',monospace">44 · BIO</span></div><p>Blé T65 et T80 sur meule de pierre. Notre farine de base, livrée chaque semaine.</p></div>
-      </div>
-      <div class="product" data-anim style="--d:120ms">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=72')"></div>
-        <div class="body"><div class="top"><h3>Ferme du Bocage</h3><span class="price" style="font-size:12px;font-family:'JetBrains Mono',monospace">85 · BIO</span></div><p>Seigle et petit épeautre anciens. Pour nos pains spéciaux et de campagne.</p></div>
-      </div>
-      <div class="product" data-anim style="--d:240ms">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800&q=72')"></div>
-        <div class="body"><div class="top"><h3>Marché Talensac</h3><span class="price" style="font-size:12px;font-family:'JetBrains Mono',monospace">EN FACE</span></div><p>Fruits et œufs pour les pâtisseries, achetés le matin même au marché d'en face.</p></div>
-      </div>
-    </div>
-  </div>
+<section class="farine" aria-labelledby="t-farine">
+  <h2 id="t-farine">On connaît nos meuniers par leur prénom</h2>
+  <ul>
+    <li><img src="https://images.unsplash.com/photo-1763809677023-4f3450645dee?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700" srcset="https://images.unsplash.com/photo-1763809677023-4f3450645dee?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=373 480w, https://images.unsplash.com/photo-1763809677023-4f3450645dee?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700 900w" sizes="(min-width: 900px) 33vw, 100vw" width="900" height="700" alt="Meule de pierre couverte de farine" loading="lazy" decoding="async"><h3>Moulin de Loire</h3><p class="lieu">Loire-Atlantique, bio</p><p>Blé T65 et T80 écrasé sur meule de pierre. Notre farine de base, livrée chaque semaine.</p></li>
+    <li><img src="https://images.unsplash.com/photo-1562956509-4e2fbef3afcc?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700" srcset="https://images.unsplash.com/photo-1562956509-4e2fbef3afcc?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=373 480w, https://images.unsplash.com/photo-1562956509-4e2fbef3afcc?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700 900w" sizes="(min-width: 900px) 33vw, 100vw" width="900" height="700" alt="Épis de céréales dans un champ au soleil" loading="lazy" decoding="async"><h3>Ferme du Bocage</h3><p class="lieu">Vendée, bio</p><p>Seigle et petit épeautre anciens, pour nos pains spéciaux et le pain de campagne.</p></li>
+    <li><img src="https://images.unsplash.com/photo-1604200657090-ae45994b2451?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700" srcset="https://images.unsplash.com/photo-1604200657090-ae45994b2451?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=373 480w, https://images.unsplash.com/photo-1604200657090-ae45994b2451?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700 900w" sizes="(min-width: 900px) 33vw, 100vw" width="900" height="700" alt="Étals de légumes et de fruits sous les platanes" loading="lazy" decoding="async"><h3>Marché Talensac</h3><p class="lieu">En face</p><p>Fruits et œufs pour les pâtisseries, achetés le matin même.</p></li>
+  </ul>
 </section>
 
-<!-- Info -->
-<section>
-  <div class="wrap">
-    <div class="info-cols">
-      <div data-anim>
-        <div class="mono label" style="margin-bottom:24px">Nous trouver</div>
-        <table class="hours-table">
-          <tr class="closed"><td>Lundi</td><td>Fermé</td></tr>
-          <tr><td>Mardi → Samedi</td><td>7h – 20h</td></tr>
-          <tr><td>Dimanche</td><td>7h – 13h</td></tr>
-        </table>
-        <p style="color:var(--brown-2);font-size:16px;line-height:1.7;margin-top:28px">
-          8 rue de Talensac, 44000 Nantes<br>
-          Tram L1 · arrêt Bretagne · à 4 min à pied<br>
-          02 40 00 00 00 — bonjour@petrin-nantes.fr
-        </p>
-        <div style="margin-top:28px"><a class="btn primary" href="commander.html">Commander en Click &amp; Collect <span>→</span></a></div>
-      </div>
-      <div class="map-ph" data-anim style="--d:120ms"><div class="pin"></div></div>
-    </div>
-  </div>
+<section class="semaine" aria-labelledby="t-semaine">
+  <h2 id="t-semaine">8 rue de Talensac, Nantes</h2>
+  <dl class="tableau">
+    <div><dt>Mardi à samedi</dt><dd>7h00 <small>à</small> 20h00</dd></div>
+    <div><dt>Dimanche</dt><dd>7h00 <small>à</small> 13h00</dd></div>
+    <div><dt>Lundi</dt><dd class="ferme">Fermé</dd></div>
+  </dl>
+  <p class="acces">En face du marché Talensac. Tram ligne 1, arrêt Bretagne, à 4 minutes à pied.<br>
+  <a href="tel:+33261911032">02 61 91 10 32</a> <a href="mailto:bonjour@petrin-nantes.fr">bonjour@petrin-nantes.fr</a></p>
 </section>
-
-<!-- Final -->
-<section class="final">
-  <div class="bg"></div>
-  <div class="inner">
-    <h2 data-anim>Poussez<br>la <em>porte</em>.</h2>
-    <p data-anim style="--d:160ms">Le four tourne du mardi au dimanche. Venez sentir, goûter, repartir avec un pain chaud sous le bras.</p>
-    <a class="btn wheat" href="commander.html" data-anim style="--d:300ms">Commander <span>→</span></a>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="inner">
-    <div><div class="brand">Pétrin</div><p>Boulangerie &amp; pâtisserie artisanale au levain naturel. Quartier Talensac, Nantes, depuis 2020.</p></div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="commander.html">Commander</a><a class="row" href="maison.html">L'atelier</a></div>
-    <div><h4>Horaires</h4><p>Mar → Sam · 7h → 20h</p><p>Dimanche · 7h → 13h</p><p>Lundi · fermé</p></div>
-    <div><h4>Trouver</h4><p>8 rue de Talensac<br>44000 Nantes</p><p>02 40 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Pétrin · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+<footer class="pied">
+  <p class="logo">Pétrin</p>
+  <p>Boulangerie et pâtisserie au levain naturel, face au marché Talensac, à Nantes.</p>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. La boulangerie est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

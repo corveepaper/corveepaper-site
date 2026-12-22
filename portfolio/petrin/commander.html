@@ -1,162 +1,122 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Commander chez Pétrin en Click & Collect — réservez vos pains et viennoiseries, choisissez votre heure de retrait. Nantes." />
-<title>Commander — Click &amp; Collect · Pétrin</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commander et retirer en boutique | Pétrin, Nantes</title>
+<meta name="description" content="Réservez vos pains, viennoiseries et pâtisseries chez Pétrin, à Nantes, et choisissez votre heure de retrait.">
+<meta name="theme-color" content="#ffd84a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body data-screen-label="Pétrin / Commander">
-
-<div class="util">
-  <span><span class="star">✶</span> Click &amp; Collect · prêt à l'heure dite</span>
-  <span>Quartier Talensac · Nantes</span>
-  <span>Retrait dès le lendemain 7h</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="seal">P</span> Pétrin</a>
-    <div class="links">
-      <a href="index.html">La maison</a>
-      <a href="carte.html">La carte</a>
-      <a href="commander.html" class="active">Commander</a>
-      <a href="maison.html">L'atelier</a>
-    </div>
-    <a class="order" href="#cart">Mon panier <span id="navCount">(0)</span></a>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="wrap">
-    <div class="mono kicker" data-anim>Click &amp; Collect · retrait au comptoir</div>
-    <h1 data-anim style="--d:100ms">Commander.</h1>
-    <p class="lede" data-anim style="--d:240ms">
-      Réservez ce qu'il vous faut, choisissez votre créneau, on garde tout au frais et au
-      chaud. <strong style="color:var(--brown)">Démo de parcours</strong> — le paiement se
-      branche sur la solution de votre choix à l'intégration.
-    </p>
-  </div>
+<body class="page-commande">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="logo" href="./">Pétrin</a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="./">Fournées</a>
+    <a href="carte.html">La carte</a>
+    <a href="maison.html">L’atelier</a>
+    <a href="commander.html" aria-current="page">Commander<span class="compte" data-compte hidden></span></a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
 </header>
-
-<section style="padding-top:64px">
-  <div class="wrap">
-    <div class="order-grid">
-      <div>
-        <h2 class="ocat">Pains</h2>
-        <div id="menu">
-          <div class="oitem" data-name="Le grand levain" data-price="5.8">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=200&q=70')"></div>
-            <div><div class="nm">Le grand levain</div><div class="ds">Tradition au levain · 800g</div></div>
-            <div class="pr">5,80€</div><button class="add" aria-label="Ajouter Le grand levain">+</button>
-          </div>
-          <div class="oitem" data-name="Baguette tradition" data-price="1.3">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1597079910443-60c43fc4f729?w=200&q=70')"></div>
-            <div><div class="nm">Baguette tradition</div><div class="ds">Farine T65, façonnée main</div></div>
-            <div class="pr">1,30€</div><button class="add" aria-label="Ajouter Baguette tradition">+</button>
-          </div>
-          <div class="oitem" data-name="Pain aux céréales" data-price="4.8">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=200&q=70')"></div>
-            <div><div class="nm">Pain aux céréales</div><div class="ds">Cinq graines torréfiées · 500g</div></div>
-            <div class="pr">4,80€</div><button class="add" aria-label="Ajouter Pain aux céréales">+</button>
-          </div>
-        </div>
-
-        <h2 class="ocat" style="margin-top:44px">Viennoiseries</h2>
-        <div id="menu2">
-          <div class="oitem" data-name="Croissant pur beurre" data-price="1.4">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=70')"></div>
-            <div><div class="nm">Croissant pur beurre</div><div class="ds">Beurre AOP, feuilletage main</div></div>
-            <div class="pr">1,40€</div><button class="add" aria-label="Ajouter Croissant">+</button>
-          </div>
-          <div class="oitem" data-name="Pain au chocolat" data-price="1.6">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1623334044303-241021148842?w=200&q=70')"></div>
-            <div><div class="nm">Pain au chocolat</div><div class="ds">Chocolat noir 64%</div></div>
-            <div class="pr">1,60€</div><button class="add" aria-label="Ajouter Pain au chocolat">+</button>
-          </div>
-        </div>
-
-        <h2 class="ocat" style="margin-top:44px">Pâtisseries</h2>
-        <div id="menu3">
-          <div class="oitem" data-name="Tarte aux fruits" data-price="4.5">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=200&q=70')"></div>
-            <div><div class="nm">Tarte aux fruits</div><div class="ds">Sablé maison, fruits de saison</div></div>
-            <div class="pr">4,50€</div><button class="add" aria-label="Ajouter Tarte aux fruits">+</button>
-          </div>
-          <div class="oitem" data-name="Flan vanille" data-price="3.8">
-            <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=70')"></div>
-            <div><div class="nm">Flan vanille</div><div class="ds">Vanille de Madagascar</div></div>
-            <div class="pr">3,80€</div><button class="add" aria-label="Ajouter Flan vanille">+</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="cart">
-        <div class="pickup">
-          <label>Jour &amp; heure de retrait</label>
-          <div class="slots" id="slots">
-            <span class="slot on">Demain · 7h30</span>
-            <span class="slot">Demain · 9h</span>
-            <span class="slot">Demain · 11h</span>
-            <span class="slot">Demain · 17h</span>
-          </div>
-        </div>
-        <div class="cart">
-          <div class="hd"><h3>Mon panier</h3><span class="ct" id="cartCount">0 article</span></div>
-          <div class="lines" id="lines"><div class="empty" id="empty">Votre panier est vide. Ajoutez un pain pour commencer.</div></div>
-          <div class="foot">
-            <div class="tot"><span>Total</span><span class="pr" id="total">0€</span></div>
-            <button class="btn primary" style="width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit" id="checkout">Valider &amp; réserver le créneau <span>→</span></button>
-            <p style="color:var(--stone);font-size:12px;text-align:center;margin:14px 0 0">Retrait au comptoir « commandes » · 8 rue de Talensac</p>
-          </div>
-        </div>
-      </div>
+<main id="contenu">
+<div id="commande">
+  <div class="ouverture">
+    <h1>Votre pain, à votre heure</h1>
+    <p>Réservez jusqu’à 30 minutes avant. Vous réglez au comptoir, sans faire la file.</p>
+  </div>
+  <div class="comptoir">
+    <div class="etal">
+      <section aria-labelledby="e-pains"><h2 id="e-pains">Pains</h2><ul><li class="rang" data-id="levain" data-nom="Le grand levain" data-prix="5.8" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Le grand levain</h3><p>5,80 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="levain" data-nom="Le grand levain"></div></li><li class="rang" data-id="tradition" data-nom="Baguette de tradition" data-prix="1.3" data-dispo="7h00">
+        <img src="https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Baguette de tradition</h3><p>1,30 € <span>dès 7h00</span></p>
+        <div class="pas" data-id="tradition" data-nom="Baguette de tradition"></div></li><li class="rang" data-id="seigle" data-nom="Pain de seigle" data-prix="4.2" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Pain de seigle</h3><p>4,20 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="seigle" data-nom="Pain de seigle"></div></li><li class="rang" data-id="cereales" data-nom="Pain aux céréales" data-prix="4.8" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1744217413036-2bb3d18aae4d?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Pain aux céréales</h3><p>4,80 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="cereales" data-nom="Pain aux céréales"></div></li><li class="rang" data-id="campagne" data-nom="Pain de campagne" data-prix="6.5" data-dispo="15h00">
+        <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Pain de campagne</h3><p>6,50 € <span>dès 15h00</span></p>
+        <div class="pas" data-id="campagne" data-nom="Pain de campagne"></div></li></ul></section>
+      <section aria-labelledby="e-viennoiseries"><h2 id="e-viennoiseries">Viennoiseries</h2><ul><li class="rang" data-id="croissant" data-nom="Croissant" data-prix="1.4" data-dispo="7h00">
+        <img src="https://images.unsplash.com/photo-1700915704616-b455b3679024?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Croissant</h3><p>1,40 € <span>dès 7h00</span></p>
+        <div class="pas" data-id="croissant" data-nom="Croissant"></div></li><li class="rang" data-id="chocolat" data-nom="Pain au chocolat" data-prix="1.6" data-dispo="7h00">
+        <img src="https://images.unsplash.com/photo-1613929231151-d7571591259e?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Pain au chocolat</h3><p>1,60 € <span>dès 7h00</span></p>
+        <div class="pas" data-id="chocolat" data-nom="Pain au chocolat"></div></li><li class="rang" data-id="chausson" data-nom="Chausson aux pommes" data-prix="2.2" data-dispo="7h00">
+        <img src="https://images.unsplash.com/photo-1734460996512-cd87a1c9d525?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Chausson aux pommes</h3><p>2,20 € <span>dès 7h00</span></p>
+        <div class="pas" data-id="chausson" data-nom="Chausson aux pommes"></div></li><li class="rang" data-id="pistache" data-nom="Roulé pistache" data-prix="2.8" data-dispo="7h00">
+        <img src="https://images.unsplash.com/photo-1703168080814-3cd5ba68343d?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Roulé pistache</h3><p>2,80 € <span>dès 7h00</span></p>
+        <div class="pas" data-id="pistache" data-nom="Roulé pistache"></div></li></ul></section>
+      <section aria-labelledby="e-patisseries"><h2 id="e-patisseries">Pâtisseries</h2><ul><li class="rang" data-id="tarte" data-nom="Tarte aux fruits du moment" data-prix="4.5" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1620980776848-84ac10194945?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Tarte aux fruits du moment</h3><p>4,50 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="tarte" data-nom="Tarte aux fruits du moment"></div></li><li class="rang" data-id="flan" data-nom="Flan vanille" data-prix="3.8" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1773632996592-e150b9ed5059?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Flan vanille</h3><p>3,80 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="flan" data-nom="Flan vanille"></div></li><li class="rang" data-id="paris-brest" data-nom="Paris-Brest" data-prix="4.8" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1642066521145-f20770f63fa1?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Paris-Brest</h3><p>4,80 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="paris-brest" data-nom="Paris-Brest"></div></li><li class="rang" data-id="eclair" data-nom="Éclair chocolat" data-prix="3.9" data-dispo="9h00">
+        <img src="https://images.unsplash.com/photo-1616534900864-45d0da88d9bd?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Éclair chocolat</h3><p>3,90 € <span>dès 9h00</span></p>
+        <div class="pas" data-id="eclair" data-nom="Éclair chocolat"></div></li></ul></section>
+      <section aria-labelledby="e-midi"><h2 id="e-midi">À midi</h2><ul><li class="rang" data-id="jambon" data-nom="Le jambon-beurre" data-prix="5.5" data-dispo="11h30">
+        <img src="https://images.unsplash.com/photo-1749513762144-8991c898d95c?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Le jambon-beurre</h3><p>5,50 € <span>dès 11h30</span></p>
+        <div class="pas" data-id="jambon" data-nom="Le jambon-beurre"></div></li><li class="rang" data-id="vegetarien" data-nom="Le végétarien" data-prix="6.5" data-dispo="11h30">
+        <img src="https://images.unsplash.com/photo-1655279562015-047c3da9a271?w=200&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=200" width="200" height="200" alt="" loading="lazy" decoding="async">
+        <h3>Le végétarien</h3><p>6,50 € <span>dès 11h30</span></p>
+        <div class="pas" data-id="vegetarien" data-nom="Le végétarien"></div></li></ul></section>
     </div>
+    <form class="billet" id="billet" novalidate>
+      <h2>Retrait <span id="b-quand"></span></h2>
+      <fieldset><legend>Quel jour ?</legend><div class="choix choix-jours" id="b-jours"></div></fieldset>
+      <fieldset><legend>À quelle heure ?</legend><div class="choix" id="b-heures"></div><p class="b-info" id="b-info" aria-live="polite"></p></fieldset>
+      <label class="b-nom">À quel nom ?<input name="nom" autocomplete="name" aria-describedby="b-erreur"></label>
+      <p class="b-erreur" id="b-erreur" aria-live="assertive"></p>
+      <div class="souche">
+        <ul id="b-liste"></ul>
+        <p class="b-total" aria-live="polite"><span>Total</span><b id="b-total">0 €</b></p>
+        <button class="bouton" type="submit" id="b-valider">Réserver ma commande</button>
+      </div>
+    </form>
+  </div>
+</div>
+<section class="fait" id="fait" tabindex="-1" hidden aria-labelledby="fait-titre">
+  <div class="ticket">
+    <h2 id="fait-titre"><span id="fait-jour"></span><b id="fait-heure"></b></h2>
+    <div class="souche">
+      <p id="fait-nom"></p>
+      <ul id="fait-liste"></ul>
+      <p class="b-total"><span>À régler au comptoir</span><b id="fait-total"></b></p>
+    </div>
+  </div>
+  <div class="fait-texte">
+    <p><strong>Ceci est une démonstration.</strong> Aucune commande n’est partie et rien n’a été envoyé. Sur un vrai site, la boulangerie recevrait la commande et vous auriez ce billet par message.</p>
+    <p><button class="bouton" type="button" id="fait-modifier">Modifier la commande</button> <a class="lien" href="./">Revenir aux fournées</a></p>
   </div>
 </section>
-
-<footer class="foot">
-  <div class="inner">
-    <div><div class="brand">Pétrin</div><p>Boulangerie &amp; pâtisserie artisanale au levain naturel. Quartier Talensac, Nantes, depuis 2020.</p></div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="commander.html">Commander</a><a class="row" href="maison.html">L'atelier</a></div>
-    <div><h4>Horaires</h4><p>Mar → Sam · 7h → 20h</p><p>Dimanche · 7h → 13h</p><p>Lundi · fermé</p></div>
-    <div><h4>Trouver</h4><p>8 rue de Talensac<br>44000 Nantes</p><p>02 40 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Pétrin · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+</main>
+<div class="recap" data-recap hidden><a href="#billet"><span data-recap-texte></span><b>Choisir l’heure</b></a></div>
+<footer class="pied">
+  <p class="logo">Pétrin</p>
+  <p>Boulangerie et pâtisserie au levain naturel, face au marché Talensac, à Nantes.</p>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. La boulangerie est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  document.getElementById('slots').addEventListener('click', (e) => { const s = e.target.closest('.slot'); if (!s) return; document.querySelectorAll('#slots .slot').forEach(x => x.classList.remove('on')); s.classList.add('on'); });
-  const cart = {};
-  const fmt = (n) => n.toFixed(2).replace('.', ',') + '€';
-  function render() {
-    const lines = document.getElementById('lines');
-    const keys = Object.keys(cart); let total = 0, count = 0;
-    if (!keys.length) { lines.innerHTML = '<div class="empty">Votre panier est vide. Ajoutez un pain pour commencer.</div>'; }
-    else {
-      lines.innerHTML = keys.map(k => { const it = cart[k]; total += it.price*it.qty; count += it.qty;
-        return `<div class="line"><span>${k}</span><span style="display:flex;align-items:center;gap:2px"><button class="qbtn" data-dec="${k}">–</button><span class="qty">${it.qty}</span><button class="qbtn" data-inc="${k}">+</button><span style="width:52px;text-align:right;font-family:'JetBrains Mono',monospace">${fmt(it.price*it.qty)}</span></span></div>`;
-      }).join('');
-    }
-    document.getElementById('total').textContent = fmt(total);
-    document.getElementById('cartCount').textContent = count + (count>1?' articles':' article');
-    document.getElementById('navCount').textContent = '(' + count + ')';
-  }
-  function add(name, price) { if (!cart[name]) cart[name] = { price, qty: 0 }; cart[name].qty++; render(); }
-  document.querySelectorAll('.oitem .add').forEach(btn => { btn.addEventListener('click', () => { const row = btn.closest('.oitem'); add(row.dataset.name, parseFloat(row.dataset.price)); btn.textContent = '✓'; setTimeout(() => btn.textContent = '+', 500); }); });
-  document.getElementById('lines').addEventListener('click', (e) => { const inc = e.target.dataset.inc, dec = e.target.dataset.dec; if (inc) { cart[inc].qty++; render(); } if (dec) { cart[dec].qty--; if (cart[dec].qty<=0) delete cart[dec]; render(); } });
-  document.getElementById('checkout').addEventListener('click', () => { const count = Object.values(cart).reduce((s,i)=>s+i.qty,0); const slot = document.querySelector('#slots .slot.on').textContent; if (!count) { alert('Ajoutez au moins un article avant de valider.'); return; } alert('Démo — à l\\'intégration, ceci ouvre le paiement.\\n\\n' + count + ' article(s) · retrait ' + slot + '.'); });
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

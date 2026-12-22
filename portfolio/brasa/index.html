@@ -1,260 +1,134 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Brasa — Smash burgers & frites maison à Marseille. Click & Collect, sur place, à emporter. Cours Julien." />
-<title>Brasa — Smash burgers & frites maison · Marseille</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa, smash burgers et frites maison à Marseille</title>
+<meta name="description" content="Smash burgers et frites maison au cours Julien, à Marseille. Sur place ou à emporter, commande en ligne.">
+<meta name="theme-color" content="#FFC61A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4A14'/%3E%3Cpath d='M5 14c0-6 5-8 11-8s11 2 11 8zM5 16h22v3H5zM5 21h22c0 4-2 5-5 5H10c-3 0-5-1-5-5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&amp;family=Familjen+Grotesk:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-screen-label="Brasa / Accueil">
-
-<div class="util">
-  <span>★ Élu meilleur burger de Marseille — La Provence 2024</span>
-  <span>Cours Julien · 13006</span>
-  <span>Ouvert jusqu'à 23h</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="flame">▲</span> BRASA</a>
-    <div class="links">
-      <a href="index.html" class="active">Accueil</a>
-      <a href="carte.html">La carte</a>
-      <a href="commander.html">Commander</a>
-      <a href="trouver.html">Trouver</a>
-    </div>
-    <a class="order" href="commander.html">Commander <span>→</span></a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="bg"></div>
-  <div class="inner">
-    <div class="mono kicker" data-anim>Smash burgers · frites maison · Marseille</div>
-    <h1 data-anim style="--d:100ms">Viande<br>écrasée.<br><span class="out">Goût brut.</span></h1>
-    <p class="lede" data-anim style="--d:260ms">
-      Du bœuf français haché chaque matin, écrasé fort sur la plancha pour cette croûte
-      caramélisée qu'on ne lâche plus. Frites coupées maison, sauces signature, pain
-      brioché toasté au beurre. <strong style="color:var(--bone)">Rien de surgelé, jamais.</strong>
-    </p>
-    <div class="cta-row" data-anim style="--d:420ms">
-      <a class="btn primary" href="commander.html">Commander en Click &amp; Collect <span>→</span></a>
-      <a class="btn ghost" href="carte.html">Voir la carte</a>
-    </div>
-  </div>
-  <div class="strip">
-    <div class="wrap">
-      <div class="item" data-anim><div class="mono k">Burgers servis</div><div class="v">2 800<span class="ember">/sem</span></div></div>
-      <div class="item" data-anim style="--d:80ms"><div class="mono k">Bœuf</div><div class="v">100<span class="ember">%</span> FR</div></div>
-      <div class="item" data-anim style="--d:160ms"><div class="mono k">Prêt en</div><div class="v">12 <span class="ember">min</span></div></div>
-      <div class="item" data-anim style="--d:240ms"><div class="mono k">Note Google</div><div class="v">4,8<span class="ember">★</span></div></div>
-    </div>
-  </div>
+<body class="p-index">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="marque" href="./" aria-label="Brasa, accueil"><svg class="logo" viewBox="0 0 300 100" aria-hidden="true"><path d="M0 99.6L31.3 99.6L33.2 99.5L35.7 99.1L37.3 98.7L38.7 98.1L39.9 97.3L41.6 96L42.5 94.9L43.3 93.7L44 92.3L44.8 90.1L45.7 86.8L46.2 84.1L46.6 81.2L46.8 78.2L47 73.8L46.9 70.7L46.7 67.9L46.1 64.3L45.6 61.9L44.6 58.9L43.8 56.9L42.5 54.6L41.1 52.6L39.7 51.1L38.3 50L36.7 49.4L37.9 49.3L38.9 49L39.9 48.5L40.8 47.7L41.7 46.6L42.5 45.3L43.2 43.7L43.8 41.9L44.3 40L44.7 37.9L45.2 33.3L45.3 27.9L45.1 25.1L44.8 22.4L44.2 18.9L43.1 14.6L41.9 11.4L40.8 9.1L39.8 7.7L38.8 6.4L36.9 4.7L34.7 3.3L32.3 2.3L30.5 1.8L28.3 1.5L23.4 1.1L0 1L0 99.6ZM14.9 75.1L14.9 59.1L23.1 59.1L28.3 59.3L29.5 59.6L30.4 60.2L31 61.1L31.3 62.4L31.5 64.8L31.6 67.5L31.5 70.2L31.3 72.5L31 73.7L30.4 74.5L29.7 75L28.5 75.2L14.9 75.1ZM14.9 38.4L14.9 25.4L22.3 25.4L26.8 25.6L28 25.9L28.8 26.5L29.3 27.3L29.6 28.5L29.8 30.2L29.9 32.6L29.8 34.6L29.5 36.2L29.2 37.3L28.6 38L28 38.4L27.1 38.6L22.3 38.4L14.9 38.4ZM49.4 99.6L66.9 99.7L66.9 73.1L79.2 76.4L84.4 77.5L88.1 78.2L90.2 78.5L93.1 78.6L95.8 78.3L98.2 77.8L100.4 77L101.7 76.3L102.9 75.5L104.5 74L105.4 73L106.2 71.9L107.2 70L108.2 67.2L108.7 64.1L108.9 61.5L108.8 59.8L108.6 57.3L108.1 55L107.3 52.8L106.4 50.8L105.2 49L103.8 47.2L102.1 45.6L100.2 44.1L97.3 42.2L94 40.4L86.4 36.5L82.9 34.4L79.4 32.1L72.6 27.1L61.3 18L56.7 14.5L52.3 11.3L49.4 9.4L49.4 99.6ZM87.5 99.7L110.6 99.7L103.9 90.7L98.9 83.7L94.7 77.5L90.6 70.9L86.3 70L81.2 68.7L76.2 67.1L70.6 65.2L74.7 75L78.9 83.9L83.1 92.1L87.5 99.7ZM66.9 55.5L66.9 41.7L75.5 46.8L83.4 51L85.5 52.5L86.2 53.2L86.8 54L87.2 54.8L87.6 55.7L87.9 57.8L87.9 59.2L87.8 60.2L87.3 61.5L86.8 62L86.4 62.3L85.8 62.5L85.2 62.6L83.4 62.4L81.3 61.7L76.8 59.9L66.9 55.5ZM113.8 99.7L134.7 99.7L138.7 88L161.3 88L165.3 99.7L186.2 99.7L163.6 42.5L136.4 42.5L113.8 99.7ZM143 74.5L150 54.1L150.1 54.1L157 74.5L143 74.5ZM222.5 100L226.9 99.9L230.9 99.4L234.5 98.6L236.6 97.8L238.6 96.9L241.2 95.2L243.5 93L245.4 90.5L247 87.7L248.3 84.5L249.3 81L249.8 78.5L250.2 75.8L250.5 73L250.6 70.1L250.5 65.2L250.1 61.3L249.3 58L248.4 56L247.8 54.9L247 54L246.2 53.3L245.2 52.8L244 52.4L242.7 52.1L241.2 51.9L239.5 52L237.6 52.2L233.2 53L229.4 54.1L219.6 57.2L215.9 58.2L213.1 58.8L211 58.8L210.4 58.7L209.7 58.4L209.3 58.1L209 57.6L208.9 57.1L209 56.6L209.4 55.7L210.3 54.7L211.7 53.6L213.5 52.3L216.9 50.2L221.2 47.8L223.9 46.4L226 45.5L228 44.8L229.9 44.4L230.9 44.4L231.7 44.6L232.4 45.1L233.1 46.2L233.4 47.3L233.5 49.2L243 44.2L247.2 42.3L250.6 40.8L250.4 36.5L250 32.7L249.2 29.3L248.6 27.4L247.3 24.8L246.3 23.4L245.8 22.8L244.5 21.8L243.9 21.4L242.4 20.9L240.8 20.6L240 20.7L238.1 20.9L236.1 21.6L232.8 23.2L230.4 24.6L227.8 26.3L218.9 32.6L213.2 36.6L199.5 45.3L196.9 47.2L195.4 48.5L194.1 49.8L192.9 51.1L191.9 52.5L191.1 54L190.4 55.5L190 57.1L189.5 59.6L189.4 61.4L189.5 63L190 65.7L190.6 67.6L191.2 68.7L191.9 69.7L193.2 71.1L194.7 72.3L197.2 73.5L199.6 74.2L202.3 74.8L205.4 75.2L207.7 75.4L211.4 75.4L215.5 75.1L229.9 73.4L231.2 73.4L232.2 73.6L233 74L233.6 74.5L233.8 75L234 75.8L234 76.6L233.8 77.3L233.5 78.1L233 78.7L231.8 79.7L229.5 81L226.8 82L223.7 82.8L220.4 83.3L218.2 83.4L216 83.3L213.6 83L212.2 82.5L211.2 81.7L210.4 80.7L209.9 79.5L209.8 77.9L204.7 78.6L200.5 79L195.4 79.3L189.4 79.4L189.4 81.3L189.9 84.1L190.7 86.6L191.4 88.1L192.3 89.6L194 91.6L195.3 92.9L197.6 94.6L199.3 95.6L202.2 96.9L204.4 97.6L208 98.6L211.9 99.3L214.8 99.6L219.3 99.9L222.5 100ZM253 99.6L267 99.6L269.5 79.5L280.4 79.3L284.1 79.3L286.6 99.6L300 99.6L285.5 0.9L279 0.9L275.3 1L271.7 1.3L268 1.9L259.4 60L256.3 80.1L253 99.6ZM272.3 56.1L276.8 20.9L276.9 20.8L281.3 56L272.3 56.1Z"/></svg></a>
+  <nav aria-label="Menu principal">
+    <a href="carte.html">La carte</a>
+    <a href="trouver.html">Nous trouver</a>
+  </nav>
+  <a class="bouton bouton-tete" href="commander.html" data-commander>Commander</a>
 </header>
+<main id="contenu">
 
-<!-- Site map -->
-<section class="sitemap" data-screen-label="00 Plan du site">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:36px">
-      <div class="mono label">Naviguer</div>
-    </div>
-    <div class="grid">
-      <a href="index.html" aria-current="page">
-        <span class="mono num">01</span><span class="arrow">→</span>
-        <span class="ttl">L'accueil</span>
-        <span class="desc">La maison, le concept, comment on bosse.</span>
-      </a>
-      <a href="carte.html">
-        <span class="mono num">02</span><span class="arrow">↗</span>
-        <span class="ttl">La carte</span>
-        <span class="desc">Burgers, sides, sauces, desserts, boissons.</span>
-      </a>
-      <a href="commander.html">
-        <span class="mono num">03</span><span class="arrow">↗</span>
-        <span class="ttl">Commander</span>
-        <span class="desc">Click &amp; Collect — choisis ton créneau.</span>
-      </a>
-      <a href="trouver.html">
-        <span class="mono num">04</span><span class="arrow">↗</span>
-        <span class="ttl">Trouver</span>
-        <span class="desc">Adresse, horaires, accès, contact.</span>
-      </a>
+<section class="affiche">
+  <a class="retour" href="../">← Portfolio</a>
+  <div class="affiche-texte">
+    <h1>Burgers écrasés fort, frites coupées ici.</h1>
+    <p>Cours Julien, Marseille. <span data-statut>Du mardi au dimanche.</span></p>
+  </div>
+  <div class="affiche-action">
+    <a class="bouton bouton-gros" href="commander.html" data-commander-long>Commander à emporter</a>
+  </div>
+  <svg class="mot mot-large" viewBox="0 0 1400 480" preserveAspectRatio="none" aria-hidden="true"><path d="M87.9 480L100.4 479L111.9 476.2L122.4 471.3L128.8 467.1L137.6 459.1L142.9 452.6L150.1 441.4L156.2 428.3L161.3 413.6L165.6 397.3L168.8 379.3L171.2 359.7L172.6 338.5L173.1 315.7L172.7 297.7L171.3 276.3L167.9 253.7L163.8 238.9L158.6 227L151.7 217.1L147.5 212.4L140.2 205.8L131.8 199.7L122.1 194.1L103.4 185.7L66.6 172.4L59.8 168.6L55 163.2L52.1 156.2L51.2 147.5L51.4 143.1L52.4 137.8L54.8 132L57.7 128L62.3 123.8L67.8 120.5L73.7 118.3L80.2 117L86.9 116.7L93 117.6L98.9 119.9L104.5 123.4L109.9 128.3L113.5 133.8L116.3 141L118.2 149.9L119.3 160.5L119.5 169.6L173 169.6L172.8 154.3L171.6 132.7L169.5 112.5L166.4 93.7L162.3 76.3L159.1 65.5L153.4 50.6L149 41.4L144.3 33.2L139.1 25.8L130.5 16.5L124.2 11.5L117.5 7.3L106.7 2.9L94.8 0.5L86.4 0L78 0.4L66.2 2.7L55.3 6.8L45.5 12.9L36.6 20.9L31.2 27.2L23.9 38.4L17.6 51.4L12.3 65.9L8 81.9L4.6 99.4L2.1 118.4L0.7 138.9L0.2 160.8L0.6 179.5L2.1 201.9L4.8 221.4L7.6 234L9.9 241.5L15.4 254.4L20.4 262.6L24.4 267.7L28.8 272.5L36.3 279.2L44.8 285.3L54.3 290.8L68.6 297.1L106.1 310.1L112.7 313.7L117.3 319L120.1 326L120.9 330.9L121 336.2L119.8 344.7L117.4 350.4L114.6 354.1L110.9 357L105.6 359.8L98.8 362.1L91.3 363.2L84.7 363.2L78.4 362L72.4 359.5L66.8 355.6L62.7 351.5L59.2 346L57.1 340.6L55 332.1L53.8 321.8L53.4 309.7L0 309.7L0.5 333.3L1.9 355.2L3.4 368.9L6.4 388L9 399.8L13.6 416.2L19.2 431L23.5 439.8L28.2 447.9L36.2 458.2L42.2 464L52 471L62.9 476L70.7 478.2L79.1 479.6L87.9 480ZM180.3 477.9L233.5 478L233.5 134.3L233.9 134.5L252.2 338.1L266.2 475.5L356.2 477.1L365.6 435.9L376.9 391.7L388.4 352.1L402 310L402.7 310.4L402.7 479L491.9 479.1L491.9 271L455.4 270.9L443.3 270.2L431.1 268L425.1 266L412.9 260.1L400.9 251.6L394.9 246.2L383 233.6L377.1 226.4L365.3 210.4L348.1 183.4L337.9 223.2L327.8 269.3L319.6 312.6L308.4 380.9L308.1 380.8L298.8 306.7L289.8 227.5L281.1 144L272.6 56.9L263.6 45.4L255 35.5L246.7 27.4L234.6 18L226.9 13.4L215.7 8.8L204.9 6.2L190.8 5L180.3 4.9L180.3 477.9ZM504.6 479.1L617.7 479.1L639 436.4L761.2 436.4L782.3 479.1L895.4 479.1L773.6 270.6L626.4 270.6L504.6 479.1ZM662.5 387L700 312.7L700.6 312.7L738 387L662.5 387ZM1059.3 480L1078.9 479.3L1096.2 477L1111.2 472.7L1120 468.8L1128 463.9L1138.4 454.8L1147.1 443.7L1154.4 430.7L1160.4 415.9L1163.8 405.2L1166.6 393.8L1170.8 368.8L1173.1 341.1L1173.6 312.5L1172.2 285.1L1170.4 271.2L1168.8 262.9L1164.5 249.1L1160.5 241.2L1157.3 237.2L1153.6 234L1149.2 231.7L1144.1 230.2L1138.2 229.9L1131.5 230.8L1123.9 233.3L1110.8 240.3L1095.2 251.8L1083.5 262.1L1046.1 297L1031.9 309L1021.4 316.7L1012.4 321.9L1004.2 324.7L1000.8 324.8L998.6 323.8L997.6 321.9L997.7 319.5L999.1 316.1L1002.8 310.9L1031.9 278.1L1071.1 228.9L1081.8 217.1L1090 209.3L1094.6 206L1097.3 204.8L1099.6 204.4L1102.5 205.4L1104 207L1105.7 210.9L1106.8 216.4L1107.1 223.6L1125.4 205.4L1134.1 197.9L1142.5 191.4L1150.6 185.9L1158.5 181.4L1166.1 177.8L1173.5 175L1172.9 153L1171.3 132.8L1168.6 114.7L1164.8 98.8L1159.8 85.5L1155.8 78.4L1151.1 72.7L1148.6 70.5L1143.1 67.7L1140 67.1L1136.8 67.2L1133.5 68L1126.1 71.5L1118 78.1L1113.7 82.7L1104.3 94.2L1088.4 117.9L1050 183.6L1036.4 205.6L1023.3 224.7L1016.9 233.1L1004.7 247.5L993.1 258.9L987.6 263.5L977.1 271.1L967.3 276.9L939 291.4L932.6 295.6L926.9 300.1L922 304.8L916.1 312.5L911.9 320.9L909.3 329.9L908.6 336.3L908.5 342.4L910.1 352.9L913.8 362.1L919.7 370L927.7 376.6L937.8 382L950.8 386.5L958.5 388.3L967 389.6L976.3 390.3L986.4 390.1L997.3 388.8L1008.9 386.3L1021.1 382.5L1034.9 376.9L1078 356L1091.8 349.9L1095.6 348.7L1100.3 348.1L1104 348.7L1106.7 350.5L1108 352.3L1109.1 355.9L1109.3 360.1L1108.4 365.4L1107 369.3L1105 373L1098.8 380.3L1088.5 388.3L1074.5 396.8L1058.4 404.5L1043.7 409.6L1033.8 411.9L1024.4 413.1L1017.3 413.3L1011.3 412.3L1006.7 410L1003.5 406.5L1001.7 401.8L1001.3 397.5L985.9 401.4L966.5 404.2L950.9 405L908.1 405.1L908.9 415.4L911.5 425.1L915.7 434L919.4 439.5L926.4 447.2L932 451.9L941.7 458.4L949.2 462.3L957.5 465.8L966.6 468.9L976.6 471.5L993 474.8L1024.2 478.5L1044.9 479.7L1059.3 480ZM1181.4 477.9L1251.1 477.9L1251.1 306.9L1331.2 306.9L1331.2 477.9L1400 477.9L1400 4.9L1331.2 4.9L1331.2 189.5L1251.1 189.5L1251.1 4.9L1213.8 4.9L1202.2 5.3L1190.5 7.1L1181.4 9.7L1181.4 477.9Z"/></svg>
+  <svg class="mot mot-tel" viewBox="0 0 390 270" preserveAspectRatio="none" aria-hidden="true"><path d="M25.6 270L28 269.8L29.2 269.5L31.5 268.5L32.5 267.8L34.6 266.2L35.6 265.1L37.5 262.7L39.2 259.9L41.6 254.7L43.7 248.6L45.4 241.5L47 233.5L48.2 224.8L49.2 215.2L49.9 204.8L50.3 193.5L50.5 181.2L50.4 171.4L49.9 159.6L48.9 146.7L48 140L47.3 135.9L45.7 128.9L44.1 124.1L42.9 121L40.8 116.7L39.2 114L36.5 110.4L34.5 108.2L32.4 106.2L30.1 104.5L24.3 100.5L19.4 97L18.1 95.8L17.4 94.8L16.8 93.7L16 91.8L15.4 89.5L15.2 87.8L14.9 83L15 79.7L15.2 77.5L15.9 74.3L17 71.5L18.4 69.2L20 67.5L21.8 66.3L22.9 65.9L24.1 65.7L26 65.8L27.7 66.6L28.7 67.4L29.7 68.5L31.3 71L32.5 73.6L33.2 76.2L33.8 79.3L34.4 84.3L34.6 88.7L34.8 95.4L37.3 95.7L39.3 96L41.2 96.5L43.2 97.3L45.1 98.3L47.1 99.5L50.4 102.2L50.4 93.9L50 81.9L49.4 70.3L48.5 59.1L47.3 48.4L45.8 38.4L44 29L42.7 23.3L40.4 15.9L38.8 11.7L37 8.2L35.2 5.3L33.1 3.2L31 1.6L29.9 1L27.6 0.3L25.1 0L22.7 0.2L21.5 0.5L20.4 1L18.2 2.2L16.1 3.8L15.1 4.8L13.2 7.2L12.3 8.6L10.6 11.7L9.1 15.3L7 21.6L5.1 28.9L3.6 37.1L2.3 46.1L1.3 55.9L0.6 66.6L0.2 78.1L0.1 90.5L0.2 101L0.6 113.6L1.4 124.5L1.9 129.4L2.9 135.9L3.6 139.7L4.5 143.1L5.9 147.7L7.1 150.6L9.1 154.6L11.3 158.3L13.9 161.6L15.8 163.6L17.8 165.4L20 167.1L26 171L30.9 174.4L32.1 175.5L32.8 176.5L33.4 177.5L34.1 179.5L34.9 183.4L35.2 186.2L35.2 189.1L34.8 193.9L34.3 196.5L33.3 199.2L32.3 200.8L30.7 202.4L28.7 203.7L26.6 204.3L24.6 204.3L23.5 204L22.8 203.6L21.1 202.2L19.4 200L18.2 197.7L17.2 194.6L16.6 191.6L16 186.8L15.6 181L15.5 174.2L0 174.2L0.1 187.5L0.6 199.8L1.3 211.2L1.9 218.3L3 228.1L4 234.1L5.6 242.4L6.8 247.4L8.2 251.9L10.5 257.7L11.4 259.4L13.2 262.4L15.1 264.9L17.2 266.9L19.4 268.4L21.8 269.4L23 269.7L25.6 270ZM52.7 268.9L69.6 269.1L69.6 110.6L69.8 110.9L72.7 161.1L75.2 201.4L77.8 238.9L80 268.1L106.1 268.6L118.2 170.2L118.4 170.2L118.4 269.4L141.4 269.4L141.4 136.4L116.4 136.4L113.2 136.3L110.1 135.8L108.5 135.3L107 134.6L105.4 133.7L103.9 132.6L97.8 182.9L92.7 228.7L92.6 228.7L89.9 198.3L87.2 165.6L84.6 130.2L82 92.2L68.8 54.2L63.9 40.9L60.4 32.2L58.1 27.1L54.8 20.4L52.7 16.7L52.7 268.9ZM144.7 269.4L173.8 269.4L179.3 242.1L210.8 242.1L216.2 269.4L245.3 269.4L214 136.2L176 136.2L144.7 269.4ZM185.3 210.6L195 163.1L195.2 163.1L204.8 210.6L185.3 210.6ZM288.1 270L293.7 269.7L297 269.1L298.6 268.7L301.6 267.7L303.1 267L305.7 265.3L308.1 263.2L309.3 262L311.4 259.2L312.4 257.6L314.1 254.1L316.5 248L318.4 241L319.9 233.1L321.1 224.3L321.7 218.1L322.2 211.5L322.6 197.6L322.5 185.8L322 176.5L321.1 169.3L320.5 166.4L319.7 164.2L318.9 162.5L318.4 161.8L317.9 161.3L316.8 160.8L315.5 160.7L314 161.2L312.3 162.1L309.2 164.6L299.9 173.8L296.7 176.7L294 178.9L291.3 180.7L288.7 182L286.2 182.9L283.8 183.3L281.5 183.5L278.6 183.3L276.7 182.8L274.6 181.9L273.1 180.5L272.1 178.9L271.7 177L271.8 175.3L272.1 174.1L272.6 173.1L273.3 172.1L274.6 171L276.2 170L282.9 166.8L285.9 165.1L289.3 162.7L296.8 157L298.6 156L299.6 155.9L300.2 156.2L300.7 156.8L301.1 157.6L301.7 160.2L301.8 164L305.5 158.1L309.2 151.7L322.6 126.5L322.4 116.3L322.1 110.4L321.7 105.1L321 100.5L319.8 95.2L318.8 92.6L317.6 90.9L316.9 90.4L316.2 90.2L315.4 90.1L314.6 90.3L313.8 90.8L311.9 92.4L309.8 95.1L306.4 100.7L298 115.9L294.7 121.2L291.2 126L289.4 128.1L287.5 130L285.6 131.6L283.7 132.9L281.9 134L278.4 135.4L273.5 136.9L270.5 138L266.4 140.1L262.7 142.7L259.4 145.8L256.5 149.5L254.9 152.1L253.4 155L252.2 158L251.1 161.3L250.2 164.7L249.6 168.3L248.9 174.1L248.7 180.2L249 187.1L249.8 193.2L250.4 196L251.2 198.5L252.5 201.9L254.2 204.8L255.5 206.5L257 208.1L258.7 209.6L260.6 211L262.7 212.3L266.2 214.1L271.6 216.3L274.6 217.3L277.9 218.1L279.5 218.4L282.5 218.6L285.3 218.6L287.9 218.4L291.9 217.6L297.4 215.8L299.4 215.4L300.6 215.6L301.2 215.9L301.7 216.5L302.1 217.2L302.4 218.1L302.5 219.9L302.4 221.5L302.1 223.2L301.6 224.8L301 226.3L300.1 227.8L299 229.2L296.4 231.7L294.5 233.1L292.9 234L290.8 235L289.1 235.6L287.3 236L285.6 236.2L282.8 236.2L280.2 235.5L278.7 234.9L277.3 234.1L275.6 232.7L274.3 230.8L273.4 228.4L272.8 225.5L272.7 222.1L248.6 222.1L248.8 228.7L249.5 234.9L250.5 240.6L251.5 244.1L253.3 249L254.7 252.1L257.3 256.2L259.2 258.7L261.3 261L263.7 263L266.2 264.7L270.5 266.9L275.3 268.5L278.7 269.2L284.2 269.9L288.1 270ZM325.2 269L346.7 268.8L346.7 173.7L351.5 172.9L357.4 172.6L370 172.6L370 268.8L390 268.8L390 2.8L370 2.8L370 106.6L354.5 106.7L350.6 107.2L348.6 107.8L346.7 108.5L346.7 5.8L344.2 7.8L341.6 10.5L339 14L336.4 18.2L333.7 23.3L330.9 29.1L328.1 35.8L325.2 43.3L325.2 269Z"/></svg>
+  <div class="burger"><img class="dec dec-heros" src="https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=900&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=420&amp;q=70&amp;auto=format 420w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=640&amp;q=70&amp;auto=format 640w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=900&amp;q=70&amp;auto=format 900w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=1300&amp;q=70&amp;auto=format 1300w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=1800&amp;q=70&amp;auto=format 1800w" sizes="(min-width: 800px) 46vw, 92vw" width="900" height="704" alt="Burger au pain brioché, steak épais et cheddar qui coule" fetchpriority="high" decoding="async"></div>
+  <button type="button" class="etiquette" data-ajout="classique"><span>Le Classique</span><span class="etiquette-prix">12&nbsp;€</span><span class="etiquette-plus" aria-hidden="true">+</span><span class="vh">Ajouter au panier</span></button>
+</section>
+
+<section class="tableau">
+  <div class="cadre">
+    <h2>Cinq burgers, pas un de plus.</h2>
+    <ul class="lignes lignes-geantes">
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-heros" src="https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="156" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Le Classique</h3><p>Deux steaks écrasés, cheddar affiné, oignons confits, cornichons, sauce Brasa.</p></div>
+        <div class="prix">12 €</div>
+        <div class="pas" data-id="classique"><button type="button" class="moins" aria-label="Retirer Le Classique" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Classique, 12 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-braise" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="163" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>La Braise <span class="tag">Piquant</span></h3><p>Steak écrasé, cheddar fumé, jalapeños, oignons frits, sauce chipotle, roquette.</p></div>
+        <div class="prix">13 €</div>
+        <div class="pas" data-id="braise"><button type="button" class="moins" aria-label="Retirer La Braise" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter La Braise, 13 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-bistrot" src="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="173" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Le Bistrot</h3><p>Steak écrasé, reblochon fondu, lard fumé, oignons caramélisés, moutarde à l’ancienne.</p></div>
+        <div class="prix">14 €</div>
+        <div class="pas" data-id="bistrot"><button type="button" class="moins" aria-label="Retirer Le Bistrot" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Bistrot, 14 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-champignon" src="https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="158" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Le Champignon <span class="tag">Sans viande</span></h3><p>Champignons rôtis, comté, oignons caramélisés, mayo truffe, pousses d’épinard.</p></div>
+        <div class="prix">12 €</div>
+        <div class="pas" data-id="champignon"><button type="button" class="moins" aria-label="Retirer Le Champignon" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Champignon, 12 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-triple" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="188" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Le Triple</h3><p>Trois steaks écrasés, trois fois du cheddar, oignons confits, cornichons, double sauce Brasa.</p></div>
+        <div class="prix">16 €</div>
+        <div class="pas" data-id="triple"><button type="button" class="moins" aria-label="Retirer Le Triple" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Triple, 16 €">+</button></div>
+      </li>
+    </ul>
+    <div class="apres">
+      <p class="formule-mot"><strong>Le midi en semaine&nbsp;:</strong> un burger, des frites, une boisson, 17&nbsp;€.</p>
+      <a class="bouton" href="carte.html">Voir toute la carte</a>
     </div>
   </div>
 </section>
 
-<!-- Menu teaser -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="mono label">Les incontournables</div>
-      <h2 data-anim>Trois burgers<br>qu'on <span class="out">refait</span> chaque jour.</h2>
-      <p class="intro" data-anim style="--d:160ms">
-        La carte complète tient sur une page — on préfère faire peu de choses, très bien.
-        Voici les trois qui partent le plus vite.
-      </p>
-    </div>
-    <div class="menu-list">
-      <div class="menu-item" data-anim>
-        <div class="no">N°01</div>
-        <div>
-          <div class="name">Le Classique</div>
-          <div class="ing">Double steak smashé, cheddar affiné, oignons confits, cornichons, sauce Brasa, pain brioché.</div>
-          <div class="tags"><span class="tag">Best-seller</span><span class="tag">Double</span></div>
-        </div>
-        <div class="price">12€</div>
-      </div>
-      <div class="menu-item" data-anim style="--d:80ms">
-        <div class="no">N°02</div>
-        <div>
-          <div class="name">La Braise</div>
-          <div class="ing">Steak smashé, cheddar fumé, jalapeños, oignons frits, sauce chipotle maison, roquette.</div>
-          <div class="tags"><span class="tag">Piquant</span><span class="tag">Fumé</span></div>
-        </div>
-        <div class="price">13€</div>
-      </div>
-      <div class="menu-item" data-anim style="--d:160ms">
-        <div class="no">N°03</div>
-        <div>
-          <div class="name">Le Champignon</div>
-          <div class="ing">Galette de champignons rôtis, comté, oignons caramélisés, mayo truffe, pousses d'épinard.</div>
-          <div class="tags"><span class="tag">Veggie</span></div>
-        </div>
-        <div class="price">12€</div>
-      </div>
-    </div>
-    <div style="margin-top:40px"><a class="btn dark" href="carte.html">Voir toute la carte <span>→</span></a></div>
-  </div>
-</section>
-
-<!-- Click & collect steps -->
-<section style="background:var(--char-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="mono label">Click &amp; Collect</div>
-      <h2 data-anim>Commande. Passe.<br><span class="out">Mange.</span></h2>
-    </div>
-    <div class="steps">
-      <div class="step" data-anim>
-        <div class="big">01</div>
-        <h3>Tu commandes</h3>
-        <p>Choisis tes burgers en ligne et ton créneau de retrait. Paiement sécurisé, zéro file d'attente.</p>
-      </div>
-      <div class="step" data-anim style="--d:120ms">
-        <div class="big">02</div>
-        <h3>On smashe</h3>
-        <p>Ta commande est lancée pile pour ton créneau. Tout est cuit à la minute, jamais en avance.</p>
-      </div>
-      <div class="step" data-anim style="--d:240ms">
-        <div class="big">03</div>
-        <h3>Tu récupères</h3>
-        <p>Tu passes au comptoir « Click &amp; Collect », tu donnes ton nom, c'est prêt. Chaud, croustillant.</p>
-      </div>
-    </div>
-    <div style="margin-top:40px"><a class="btn primary" href="commander.html">Lancer ma commande <span>→</span></a></div>
-  </div>
-</section>
-
-<!-- Gallery -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div class="mono label">Dans la maison</div>
-      <h2 data-anim>Ça <span class="out">grésille</span>.</h2>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="shots">
-      <div class="ph tall" data-anim style="background-image:url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=800&q=72')"></div>
-      <div class="ph" data-anim style="--d:80ms;background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=72')"></div>
-      <div class="ph" data-anim style="--d:120ms;background-image:url('https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600&q=72')"></div>
-      <div class="ph" data-anim style="--d:160ms;background-image:url('https://images.unsplash.com/photo-1550317138-10000687a72b?w=600&q=72')"></div>
-      <div class="ph" data-anim style="--d:200ms;background-image:url('https://images.unsplash.com/photo-1586816001966-79b736744398?w=600&q=72')"></div>
-      <div class="ph" data-anim style="--d:240ms;background-image:url('https://images.unsplash.com/photo-1521305916504-4a1121188589?w=600&q=72')"></div>
+<section class="geste">
+  <div class="geste-photo"><img class="dec dec-classique" src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?rect=245,1863,3630,2661&amp;w=900&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?rect=245,1863,3630,2661&amp;w=500&amp;q=70&amp;auto=format 500w, https://images.unsplash.com/photo-1607013251379-e6eecfffe234?rect=245,1863,3630,2661&amp;w=900&amp;q=70&amp;auto=format 900w, https://images.unsplash.com/photo-1607013251379-e6eecfffe234?rect=245,1863,3630,2661&amp;w=1400&amp;q=70&amp;auto=format 1400w" sizes="(min-width: 900px) 52vw, 110vw" width="900" height="660" alt="Double steak écrasé à la croûte noire, cheddar fondu et cornichons" loading="lazy" decoding="async"></div>
+  <div class="cadre">
+    <h2 class="geste-mots"><span>On hache.</span> <span>On écrase.</span> <span>Tu croques.</span></h2>
+    <div class="geste-texte">
+      <p>Le bœuf est français et haché chaque matin. On pose la boule sur la plancha brûlante et on appuie de tout notre poids&nbsp;: la viande accroche, une croûte se forme, le jus reste dedans.</p>
+      <p>Pain brioché toasté au beurre, sauces montées ici. Rien de surgelé, jamais.</p>
     </div>
   </div>
 </section>
 
-<!-- Reviews -->
-<section style="background:var(--char-2);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="mono label">On en parle</div>
-      <h2 data-anim>4,8 sur 1 240 avis.</h2>
-    </div>
-    <div class="reviews">
-      <div class="review" data-anim>
-        <div class="stars">★★★★★</div>
-        <p>« La croûte sur le steak, c'est pas possible. Le meilleur smash de Marseille, point. »</p>
-        <div class="by">Karim · Google</div>
-      </div>
-      <div class="review" data-anim style="--d:100ms">
-        <div class="stars">★★★★★</div>
-        <p>« Click &amp; Collect au top, commandé à 12h32, récupéré à 12h45, chaud. On revient. »</p>
-        <div class="by">Léa · Google</div>
-      </div>
-      <div class="review" data-anim style="--d:200ms">
-        <div class="stars">★★★★★</div>
-        <p>« Les frites maison + la sauce Brasa = je ne mange plus de burger ailleurs. »</p>
-        <div class="by">Tom · TheFork</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Final CTA -->
-<section class="final">
-  <div class="bg"></div>
-  <div class="inner">
-    <h2 data-anim>Faim<br>maintenant ?</h2>
-    <p data-anim style="--d:160ms">Commande en deux minutes, récupère dans douze. Ou pousse la porte, on a toujours une place au comptoir.</p>
-    <div class="cta-row" style="justify-content:center" data-anim style="--d:300ms">
-      <a class="btn primary" href="commander.html">Commander <span>→</span></a>
-      <a class="btn ghost" href="trouver.html">Nous trouver</a>
-    </div>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="inner">
+<section class="heure">
+  <div class="cadre heure-grille">
     <div>
-      <div class="brand">BRASA</div>
-      <p>Smash burgers &amp; frites maison. Bœuf français, tout fait sur place, au Cours Julien depuis 2021.</p>
+      <h2>Choisis ton heure, saute la file.</h2>
+      <p>On lance la cuisson pour l’heure que tu choisis. Compte douze minutes. Tu donnes ton nom au comptoir et tu repars avec un sac chaud.</p>
     </div>
-    <div>
-      <h4>Le resto</h4>
-      <a class="row" href="index.html">Accueil</a>
-      <a class="row" href="carte.html">La carte</a>
-      <a class="row" href="commander.html">Commander</a>
-      <a class="row" href="trouver.html">Trouver</a>
-    </div>
-    <div>
-      <h4>Horaires</h4>
-      <p>Mar → Dim · 11h30 → 14h30</p>
-      <p>Mar → Sam · 18h30 → 23h</p>
-      <p>Lundi · fermé</p>
-    </div>
-    <div>
-      <h4>Trouver</h4>
-      <p>12 cours Julien<br>13006 Marseille</p>
-      <p>04 91 00 00 00</p>
+    <div class="prochains">
+      <h3 data-creneaux-titre>Les retraits du midi</h3>
+      <div class="creneaux" data-creneaux><a href="commander.html">Voir les créneaux</a></div>
     </div>
   </div>
-  <div class="bottom">
-    <div>© 2025 Brasa · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
+</section>
+
+<section class="venir">
+  <div class="cadre venir-grille">
+    <h2>12, cours Julien</h2>
+    <div>
+      <p>Entre les fresques et les terrasses, à deux pas du métro Notre-Dame du Mont. Dix-huit places dedans, une terrasse dès qu’il fait beau.</p>
+      <a class="bouton" href="trouver.html">Horaires et plan</a>
+    </div>
+    <div class="venir-frites"><img class="dec dec-panier" src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?rect=902,1567,3722,2708&amp;w=520&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?rect=902,1567,3722,2708&amp;w=520&amp;q=70&amp;auto=format 520w, https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?rect=902,1567,3722,2708&amp;w=1000&amp;q=70&amp;auto=format 1000w" sizes="(min-width: 900px) 32vw, 70vw" width="520" height="378" alt="Panier de frites dorées" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="cadre">
+    <div class="pied-cols">
+      <p><strong>12 cours Julien</strong><br>13006 Marseille<br>Métro Notre-Dame du Mont</p>
+      <p><strong>Mardi au vendredi</strong> 11 h 30 à 14 h 30, 18 h 30 à 23 h<br><strong>Samedi</strong> 11 h 30 à 23 h<br><strong>Dimanche</strong> 11 h 30 à 14 h 30</p>
+      <p><a href="tel:+33465711034">04 65 71 10 34</a><br><a href="mailto:bonjour@brasa-marseille.fr">bonjour@brasa-marseille.fr</a></p>
+    </div>
+    <svg class="pied-mot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 99.6L31.3 99.6L33.2 99.5L35.7 99.1L37.3 98.7L38.7 98.1L39.9 97.3L41.6 96L42.5 94.9L43.3 93.7L44 92.3L44.8 90.1L45.7 86.8L46.2 84.1L46.6 81.2L46.8 78.2L47 73.8L46.9 70.7L46.7 67.9L46.1 64.3L45.6 61.9L44.6 58.9L43.8 56.9L42.5 54.6L41.1 52.6L39.7 51.1L38.3 50L36.7 49.4L37.9 49.3L38.9 49L39.9 48.5L40.8 47.7L41.7 46.6L42.5 45.3L43.2 43.7L43.8 41.9L44.3 40L44.7 37.9L45.2 33.3L45.3 27.9L45.1 25.1L44.8 22.4L44.2 18.9L43.1 14.6L41.9 11.4L40.8 9.1L39.8 7.7L38.8 6.4L36.9 4.7L34.7 3.3L32.3 2.3L30.5 1.8L28.3 1.5L23.4 1.1L0 1L0 99.6ZM14.9 75.1L14.9 59.1L23.1 59.1L28.3 59.3L29.5 59.6L30.4 60.2L31 61.1L31.3 62.4L31.5 64.8L31.6 67.5L31.5 70.2L31.3 72.5L31 73.7L30.4 74.5L29.7 75L28.5 75.2L14.9 75.1ZM14.9 38.4L14.9 25.4L22.3 25.4L26.8 25.6L28 25.9L28.8 26.5L29.3 27.3L29.6 28.5L29.8 30.2L29.9 32.6L29.8 34.6L29.5 36.2L29.2 37.3L28.6 38L28 38.4L27.1 38.6L22.3 38.4L14.9 38.4ZM49.4 99.6L66.9 99.7L66.9 73.1L79.2 76.4L84.4 77.5L88.1 78.2L90.2 78.5L93.1 78.6L95.8 78.3L98.2 77.8L100.4 77L101.7 76.3L102.9 75.5L104.5 74L105.4 73L106.2 71.9L107.2 70L108.2 67.2L108.7 64.1L108.9 61.5L108.8 59.8L108.6 57.3L108.1 55L107.3 52.8L106.4 50.8L105.2 49L103.8 47.2L102.1 45.6L100.2 44.1L97.3 42.2L94 40.4L86.4 36.5L82.9 34.4L79.4 32.1L72.6 27.1L61.3 18L56.7 14.5L52.3 11.3L49.4 9.4L49.4 99.6ZM87.5 99.7L110.6 99.7L103.9 90.7L98.9 83.7L94.7 77.5L90.6 70.9L86.3 70L81.2 68.7L76.2 67.1L70.6 65.2L74.7 75L78.9 83.9L83.1 92.1L87.5 99.7ZM66.9 55.5L66.9 41.7L75.5 46.8L83.4 51L85.5 52.5L86.2 53.2L86.8 54L87.2 54.8L87.6 55.7L87.9 57.8L87.9 59.2L87.8 60.2L87.3 61.5L86.8 62L86.4 62.3L85.8 62.5L85.2 62.6L83.4 62.4L81.3 61.7L76.8 59.9L66.9 55.5ZM113.8 99.7L134.7 99.7L138.7 88L161.3 88L165.3 99.7L186.2 99.7L163.6 42.5L136.4 42.5L113.8 99.7ZM143 74.5L150 54.1L150.1 54.1L157 74.5L143 74.5ZM222.5 100L226.9 99.9L230.9 99.4L234.5 98.6L236.6 97.8L238.6 96.9L241.2 95.2L243.5 93L245.4 90.5L247 87.7L248.3 84.5L249.3 81L249.8 78.5L250.2 75.8L250.5 73L250.6 70.1L250.5 65.2L250.1 61.3L249.3 58L248.4 56L247.8 54.9L247 54L246.2 53.3L245.2 52.8L244 52.4L242.7 52.1L241.2 51.9L239.5 52L237.6 52.2L233.2 53L229.4 54.1L219.6 57.2L215.9 58.2L213.1 58.8L211 58.8L210.4 58.7L209.7 58.4L209.3 58.1L209 57.6L208.9 57.1L209 56.6L209.4 55.7L210.3 54.7L211.7 53.6L213.5 52.3L216.9 50.2L221.2 47.8L223.9 46.4L226 45.5L228 44.8L229.9 44.4L230.9 44.4L231.7 44.6L232.4 45.1L233.1 46.2L233.4 47.3L233.5 49.2L243 44.2L247.2 42.3L250.6 40.8L250.4 36.5L250 32.7L249.2 29.3L248.6 27.4L247.3 24.8L246.3 23.4L245.8 22.8L244.5 21.8L243.9 21.4L242.4 20.9L240.8 20.6L240 20.7L238.1 20.9L236.1 21.6L232.8 23.2L230.4 24.6L227.8 26.3L218.9 32.6L213.2 36.6L199.5 45.3L196.9 47.2L195.4 48.5L194.1 49.8L192.9 51.1L191.9 52.5L191.1 54L190.4 55.5L190 57.1L189.5 59.6L189.4 61.4L189.5 63L190 65.7L190.6 67.6L191.2 68.7L191.9 69.7L193.2 71.1L194.7 72.3L197.2 73.5L199.6 74.2L202.3 74.8L205.4 75.2L207.7 75.4L211.4 75.4L215.5 75.1L229.9 73.4L231.2 73.4L232.2 73.6L233 74L233.6 74.5L233.8 75L234 75.8L234 76.6L233.8 77.3L233.5 78.1L233 78.7L231.8 79.7L229.5 81L226.8 82L223.7 82.8L220.4 83.3L218.2 83.4L216 83.3L213.6 83L212.2 82.5L211.2 81.7L210.4 80.7L209.9 79.5L209.8 77.9L204.7 78.6L200.5 79L195.4 79.3L189.4 79.4L189.4 81.3L189.9 84.1L190.7 86.6L191.4 88.1L192.3 89.6L194 91.6L195.3 92.9L197.6 94.6L199.3 95.6L202.2 96.9L204.4 97.6L208 98.6L211.9 99.3L214.8 99.6L219.3 99.9L222.5 100ZM253 99.6L267 99.6L269.5 79.5L280.4 79.3L284.1 79.3L286.6 99.6L300 99.6L285.5 0.9L279 0.9L275.3 1L271.7 1.3L268 1.9L259.4 60L256.3 80.1L253 99.6ZM272.3 56.1L276.8 20.9L276.9 20.8L281.3 56L272.3 56.1Z"/></svg>
+    <p class="pied-bas"><a href="../">← Portfolio</a> <span>Site de démonstration réalisé par <a href="../../">Corvee Paper</a></span></p>
   </div>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
+<a class="barre" href="commander.html" data-barre><span data-barre-texte>Commander</span><span data-barre-total></span></a>
+<p class="vh" role="status" aria-live="polite" id="annonce"></p>
+<script src="script.js"></script>
 </body>
 </html>

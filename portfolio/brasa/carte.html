@@ -1,213 +1,197 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="La carte Brasa — smash burgers, sides, sauces maison, desserts et boissons. Marseille Cours Julien." />
-<title>La carte — Brasa · Marseille</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte de Brasa, smash burgers à Marseille</title>
+<meta name="description" content="Cinq burgers de 12 à 16 €, frites maison, sauces, desserts et boissons. Formule du midi à 17 €.">
+<meta name="theme-color" content="#FFC61A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4A14'/%3E%3Cpath d='M5 14c0-6 5-8 11-8s11 2 11 8zM5 16h22v3H5zM5 21h22c0 4-2 5-5 5H10c-3 0-5-1-5-5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&amp;family=Familjen+Grotesk:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-screen-label="Brasa / La carte">
-
-<div class="util">
-  <span>★ Tout fait maison · bœuf 100% français</span>
-  <span>Cours Julien · 13006</span>
-  <span>Ouvert jusqu'à 23h</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="flame">▲</span> BRASA</a>
-    <div class="links">
-      <a href="index.html">Accueil</a>
-      <a href="carte.html" class="active">La carte</a>
-      <a href="commander.html">Commander</a>
-      <a href="trouver.html">Trouver</a>
-    </div>
-    <a class="order" href="commander.html">Commander <span>→</span></a>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="wrap">
-    <div class="mono kicker" data-anim>La carte · servie midi &amp; soir</div>
-    <h1 data-anim style="--d:100ms">La carte.</h1>
-    <p class="lede" data-anim style="--d:240ms">
-      Courte par choix. Tout est préparé sur place, du pain toasté aux sauces. On vous met
-      les allergènes sur demande — n'hésitez pas à nous dire si vous avez une intolérance.
-    </p>
-  </div>
+<body class="p-carte">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="marque" href="./" aria-label="Brasa, accueil"><svg class="logo" viewBox="0 0 300 100" aria-hidden="true"><path d="M0 99.6L31.3 99.6L33.2 99.5L35.7 99.1L37.3 98.7L38.7 98.1L39.9 97.3L41.6 96L42.5 94.9L43.3 93.7L44 92.3L44.8 90.1L45.7 86.8L46.2 84.1L46.6 81.2L46.8 78.2L47 73.8L46.9 70.7L46.7 67.9L46.1 64.3L45.6 61.9L44.6 58.9L43.8 56.9L42.5 54.6L41.1 52.6L39.7 51.1L38.3 50L36.7 49.4L37.9 49.3L38.9 49L39.9 48.5L40.8 47.7L41.7 46.6L42.5 45.3L43.2 43.7L43.8 41.9L44.3 40L44.7 37.9L45.2 33.3L45.3 27.9L45.1 25.1L44.8 22.4L44.2 18.9L43.1 14.6L41.9 11.4L40.8 9.1L39.8 7.7L38.8 6.4L36.9 4.7L34.7 3.3L32.3 2.3L30.5 1.8L28.3 1.5L23.4 1.1L0 1L0 99.6ZM14.9 75.1L14.9 59.1L23.1 59.1L28.3 59.3L29.5 59.6L30.4 60.2L31 61.1L31.3 62.4L31.5 64.8L31.6 67.5L31.5 70.2L31.3 72.5L31 73.7L30.4 74.5L29.7 75L28.5 75.2L14.9 75.1ZM14.9 38.4L14.9 25.4L22.3 25.4L26.8 25.6L28 25.9L28.8 26.5L29.3 27.3L29.6 28.5L29.8 30.2L29.9 32.6L29.8 34.6L29.5 36.2L29.2 37.3L28.6 38L28 38.4L27.1 38.6L22.3 38.4L14.9 38.4ZM49.4 99.6L66.9 99.7L66.9 73.1L79.2 76.4L84.4 77.5L88.1 78.2L90.2 78.5L93.1 78.6L95.8 78.3L98.2 77.8L100.4 77L101.7 76.3L102.9 75.5L104.5 74L105.4 73L106.2 71.9L107.2 70L108.2 67.2L108.7 64.1L108.9 61.5L108.8 59.8L108.6 57.3L108.1 55L107.3 52.8L106.4 50.8L105.2 49L103.8 47.2L102.1 45.6L100.2 44.1L97.3 42.2L94 40.4L86.4 36.5L82.9 34.4L79.4 32.1L72.6 27.1L61.3 18L56.7 14.5L52.3 11.3L49.4 9.4L49.4 99.6ZM87.5 99.7L110.6 99.7L103.9 90.7L98.9 83.7L94.7 77.5L90.6 70.9L86.3 70L81.2 68.7L76.2 67.1L70.6 65.2L74.7 75L78.9 83.9L83.1 92.1L87.5 99.7ZM66.9 55.5L66.9 41.7L75.5 46.8L83.4 51L85.5 52.5L86.2 53.2L86.8 54L87.2 54.8L87.6 55.7L87.9 57.8L87.9 59.2L87.8 60.2L87.3 61.5L86.8 62L86.4 62.3L85.8 62.5L85.2 62.6L83.4 62.4L81.3 61.7L76.8 59.9L66.9 55.5ZM113.8 99.7L134.7 99.7L138.7 88L161.3 88L165.3 99.7L186.2 99.7L163.6 42.5L136.4 42.5L113.8 99.7ZM143 74.5L150 54.1L150.1 54.1L157 74.5L143 74.5ZM222.5 100L226.9 99.9L230.9 99.4L234.5 98.6L236.6 97.8L238.6 96.9L241.2 95.2L243.5 93L245.4 90.5L247 87.7L248.3 84.5L249.3 81L249.8 78.5L250.2 75.8L250.5 73L250.6 70.1L250.5 65.2L250.1 61.3L249.3 58L248.4 56L247.8 54.9L247 54L246.2 53.3L245.2 52.8L244 52.4L242.7 52.1L241.2 51.9L239.5 52L237.6 52.2L233.2 53L229.4 54.1L219.6 57.2L215.9 58.2L213.1 58.8L211 58.8L210.4 58.7L209.7 58.4L209.3 58.1L209 57.6L208.9 57.1L209 56.6L209.4 55.7L210.3 54.7L211.7 53.6L213.5 52.3L216.9 50.2L221.2 47.8L223.9 46.4L226 45.5L228 44.8L229.9 44.4L230.9 44.4L231.7 44.6L232.4 45.1L233.1 46.2L233.4 47.3L233.5 49.2L243 44.2L247.2 42.3L250.6 40.8L250.4 36.5L250 32.7L249.2 29.3L248.6 27.4L247.3 24.8L246.3 23.4L245.8 22.8L244.5 21.8L243.9 21.4L242.4 20.9L240.8 20.6L240 20.7L238.1 20.9L236.1 21.6L232.8 23.2L230.4 24.6L227.8 26.3L218.9 32.6L213.2 36.6L199.5 45.3L196.9 47.2L195.4 48.5L194.1 49.8L192.9 51.1L191.9 52.5L191.1 54L190.4 55.5L190 57.1L189.5 59.6L189.4 61.4L189.5 63L190 65.7L190.6 67.6L191.2 68.7L191.9 69.7L193.2 71.1L194.7 72.3L197.2 73.5L199.6 74.2L202.3 74.8L205.4 75.2L207.7 75.4L211.4 75.4L215.5 75.1L229.9 73.4L231.2 73.4L232.2 73.6L233 74L233.6 74.5L233.8 75L234 75.8L234 76.6L233.8 77.3L233.5 78.1L233 78.7L231.8 79.7L229.5 81L226.8 82L223.7 82.8L220.4 83.3L218.2 83.4L216 83.3L213.6 83L212.2 82.5L211.2 81.7L210.4 80.7L209.9 79.5L209.8 77.9L204.7 78.6L200.5 79L195.4 79.3L189.4 79.4L189.4 81.3L189.9 84.1L190.7 86.6L191.4 88.1L192.3 89.6L194 91.6L195.3 92.9L197.6 94.6L199.3 95.6L202.2 96.9L204.4 97.6L208 98.6L211.9 99.3L214.8 99.6L219.3 99.9L222.5 100ZM253 99.6L267 99.6L269.5 79.5L280.4 79.3L284.1 79.3L286.6 99.6L300 99.6L285.5 0.9L279 0.9L275.3 1L271.7 1.3L268 1.9L259.4 60L256.3 80.1L253 99.6ZM272.3 56.1L276.8 20.9L276.9 20.8L281.3 56L272.3 56.1Z"/></svg></a>
+  <nav aria-label="Menu principal">
+    <a href="carte.html" aria-current="page">La carte</a>
+    <a href="trouver.html">Nous trouver</a>
+  </nav>
+  <a class="bouton bouton-tete" href="commander.html" data-commander>Commander</a>
 </header>
+<main id="contenu">
 
-<!-- Category filter -->
-<div class="cat-filter">
-  <div class="wrap">
-    <span class="lbl">Filtrer</span>
-    <button class="on" data-filter="all">Tout</button>
-    <button data-filter="burgers">Burgers</button>
-    <button data-filter="sides">Sides</button>
-    <button data-filter="sauces">Sauces</button>
-    <button data-filter="sucre">Desserts &amp; boissons</button>
+<section class="titre-page">
+  <a class="retour" href="../">← Portfolio</a>
+  <div class="cadre">
+    <h1>La carte</h1>
+    <p>Courte exprès. Tout est préparé ici, du pain toasté aux sauces. Une allergie, une intolérance&nbsp;? Dis-le au comptoir, on a la liste des allergènes.</p>
   </div>
+</section>
+<div class="filtre" role="group" aria-label="Filtrer la carte">
+  <button type="button" aria-pressed="true" data-filtre="tout">Tout</button>
+  <button type="button" aria-pressed="false" data-filtre="burgers">Burgers</button>
+  <button type="button" aria-pressed="false" data-filtre="frites">À côté</button>
+  <button type="button" aria-pressed="false" data-filtre="sauces">Sauces</button>
+  <button type="button" aria-pressed="false" data-filtre="fin">Desserts et boissons</button>
 </div>
-
-<section>
-  <div class="wrap">
-
-    <!-- Burgers -->
-    <div class="cat-block" data-cat="burgers">
-      <div class="cat-head" data-anim><h2>Les burgers</h2><span class="count">Smashés à la minute</span></div>
-      <div class="menu-list">
-        <div class="menu-item" data-anim>
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=240&q=72')"></div>
-          <div><div class="name">Le Classique</div><div class="ing">Double steak smashé, cheddar affiné, oignons confits, cornichons, sauce Brasa, pain brioché toasté.</div><div class="tags"><span class="tag">Best-seller</span></div></div>
-          <div class="price">12€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:60ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=240&q=72')"></div>
-          <div><div class="name">La Braise</div><div class="ing">Steak smashé, cheddar fumé, jalapeños frais, oignons frits, sauce chipotle maison, roquette.</div><div class="tags"><span class="tag">Piquant</span></div></div>
-          <div class="price">13€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:120ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=240&q=72')"></div>
-          <div><div class="name">Le Bistrot</div><div class="ing">Steak smashé, reblochon fondu, lard fumé croustillant, oignons caramélisés, moutarde à l'ancienne.</div><div class="tags"><span class="tag">Savoyard</span></div></div>
-          <div class="price">14€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:180ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1586816001966-79b736744398?w=240&q=72')"></div>
-          <div><div class="name">Le Champignon</div><div class="ing">Galette de champignons rôtis, comté, oignons caramélisés, mayo truffe, pousses d'épinard.</div><div class="tags"><span class="tag">Veggie</span></div></div>
-          <div class="price">12€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:240ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=240&q=72')"></div>
-          <div><div class="name">Le Triple</div><div class="ing">Trois steaks smashés, triple cheddar, oignons confits, cornichons, double sauce Brasa. Pour les affamés.</div><div class="tags"><span class="tag">XXL</span></div></div>
-          <div class="price">16€</div>
-        </div>
+<section class="bloc bloc-burgers" data-cat="burgers">
+  <h2 class="vh">Burgers</h2>
+  <div class="grands">
+    <article class="grand grand-0">
+      <div class="grand-photo"><img class="dec dec-heros" src="https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=700&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=440&amp;q=70&amp;auto=format 440w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=700&amp;q=70&amp;auto=format 700w, https://images.unsplash.com/photo-1547584370-2cc98b8b8dc8?rect=1277,671,3100,2425&amp;w=1200&amp;q=70&amp;auto=format 1200w" sizes="(min-width: 900px) 40vw, 86vw" width="700" height="548" alt="Le Classique, deux steaks écrasés" loading="lazy" decoding="async"></div>
+      <div class="grand-texte">
+        <h3>Le Classique</h3>
+        <p>Deux steaks écrasés, cheddar affiné, oignons confits, cornichons, sauce Brasa.</p>
+        <div class="grand-bas"><span class="prix">12 €</span><div class="pas" data-id="classique"><button type="button" class="moins" aria-label="Retirer Le Classique" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Classique, 12 €">+</button></div></div>
       </div>
-    </div>
-
-    <!-- Sides -->
-    <div class="cat-block" data-cat="sides" style="margin-top:72px">
-      <div class="cat-head" data-anim><h2>Les sides</h2><span class="count">Frites coupées maison</span></div>
-      <div class="menu-list">
-        <div class="menu-item" data-anim>
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=240&q=72')"></div>
-          <div><div class="name">Frites maison</div><div class="ing">Pommes de terre fraîches coupées le jour, double cuisson, fleur de sel.</div></div>
-          <div class="price">4€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:60ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=240&q=72')"></div>
-          <div><div class="name">Frites Brasa</div><div class="ing">Nos frites, cheddar fondu, oignons frits, sauce Brasa, ciboulette.</div><div class="tags"><span class="tag">À partager</span></div></div>
-          <div class="price">7€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:120ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1639024471283-03518883512d?w=240&q=72')"></div>
-          <div><div class="name">Onion rings</div><div class="ing">Anneaux d'oignon panés maison, sauce ranch fumée.</div></div>
-          <div class="price">6€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:180ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1562967914-608f82629710?w=240&q=72')"></div>
-          <div><div class="name">Tenders poulet</div><div class="ing">Aiguillettes de poulet panées maison (x4), sauce au choix.</div></div>
-          <div class="price">8€</div>
-        </div>
+    </article>
+    <article class="grand grand-1">
+      <div class="grand-photo"><img class="dec dec-braise" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=700&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=440&amp;q=70&amp;auto=format 440w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=700&amp;q=70&amp;auto=format 700w, https://images.unsplash.com/photo-1568901346375-23c9450c58cd?rect=519,429,3173,2591&amp;w=1200&amp;q=70&amp;auto=format 1200w" sizes="(min-width: 900px) 40vw, 86vw" width="700" height="572" alt="La Braise, steak écrasé" loading="lazy" decoding="async"></div>
+      <div class="grand-texte">
+        <h3>La Braise</h3>
+        <p>Steak écrasé, cheddar fumé, jalapeños, oignons frits, sauce chipotle, roquette. <strong>Piquant.</strong></p>
+        <div class="grand-bas"><span class="prix">13 €</span><div class="pas" data-id="braise"><button type="button" class="moins" aria-label="Retirer La Braise" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter La Braise, 13 €">+</button></div></div>
       </div>
-    </div>
-
-    <!-- Sauces -->
-    <div class="cat-block" data-cat="sauces" style="margin-top:72px">
-      <div class="cat-head" data-anim><h2>Les sauces</h2><span class="count">Toutes maison · 1€ le pot</span></div>
-      <div class="menu-list">
-        <div class="menu-item" data-anim>
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1604152135912-04a022e23696?w=240&q=72')"></div>
-          <div><div class="name">Sauce Brasa</div><div class="ing">Notre signature : crémeuse, fumée, légèrement épicée.</div></div>
-          <div class="price">1€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:60ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1578020190125-f4f7c18bc9cb?w=240&q=72')"></div>
-          <div><div class="name">Chipotle</div><div class="ing">Piment fumé, un peu de feu, beaucoup de goût.</div></div>
-          <div class="price">1€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:120ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=240&q=72')"></div>
-          <div><div class="name">Mayo truffe</div><div class="ing">Mayonnaise maison à l'huile de truffe.</div></div>
-          <div class="price">1,5€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:180ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=240&q=72')"></div>
-          <div><div class="name">Ranch fumé</div><div class="ing">Herbes fraîches, paprika fumé.</div></div>
-          <div class="price">1€</div>
-        </div>
+    </article>
+    <article class="grand grand-2">
+      <div class="grand-photo"><img class="dec dec-bistrot" src="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=700&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=440&amp;q=70&amp;auto=format 440w, https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=700&amp;q=70&amp;auto=format 700w, https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?rect=784,235,3490,3017&amp;w=1200&amp;q=70&amp;auto=format 1200w" sizes="(min-width: 900px) 40vw, 86vw" width="700" height="605" alt="Le Bistrot, steak écrasé" loading="lazy" decoding="async"></div>
+      <div class="grand-texte">
+        <h3>Le Bistrot</h3>
+        <p>Steak écrasé, reblochon fondu, lard fumé, oignons caramélisés, moutarde à l’ancienne.</p>
+        <div class="grand-bas"><span class="prix">14 €</span><div class="pas" data-id="bistrot"><button type="button" class="moins" aria-label="Retirer Le Bistrot" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Bistrot, 14 €">+</button></div></div>
       </div>
-    </div>
-
-    <!-- Desserts + drinks -->
-    <div class="cat-block" data-cat="sucre" style="margin-top:72px">
-      <div class="cat-head" data-anim><h2>Desserts &amp; boissons</h2><span class="count">Pour finir</span></div>
-      <div class="menu-list">
-        <div class="menu-item" data-anim>
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=240&q=72')"></div>
-          <div><div class="name">Cookie maison</div><div class="ing">Tout juste tiède, pépites de chocolat noir, fleur de sel.</div></div>
-          <div class="price">3€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:60ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=240&q=72')"></div>
-          <div><div class="name">Milkshake</div><div class="ing">Vanille de Madagascar, chocolat ou spéculoos. Glace artisanale.</div></div>
-          <div class="price">6€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:120ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=240&q=72')"></div>
-          <div><div class="name">Limonade maison</div><div class="ing">Citron pressé, menthe fraîche, eau pétillante.</div></div>
-          <div class="price">4€</div>
-        </div>
-        <div class="menu-item" data-anim style="--d:180ms">
-          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1608270586620-248524c67de9?w=240&q=72')"></div>
-          <div><div class="name">Bières locales</div><div class="ing">Sélection de la Brasserie de la Plaine, Marseille. Demandez la pression du moment.</div></div>
-          <div class="price">5€</div>
-        </div>
+    </article>
+    <article class="grand grand-3">
+      <div class="grand-photo"><img class="dec dec-champignon" src="https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=700&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=440&amp;q=70&amp;auto=format 440w, https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=700&amp;q=70&amp;auto=format 700w, https://images.unsplash.com/photo-1520072959219-c595dc870360?rect=1139,513,1886,1491&amp;w=1200&amp;q=70&amp;auto=format 1200w" sizes="(min-width: 900px) 40vw, 86vw" width="700" height="553" alt="Le Champignon, champignons rôtis" loading="lazy" decoding="async"></div>
+      <div class="grand-texte">
+        <h3>Le Champignon</h3>
+        <p>Champignons rôtis, comté, oignons caramélisés, mayo truffe, pousses d’épinard. <strong>Sans viande.</strong></p>
+        <div class="grand-bas"><span class="prix">12 €</span><div class="pas" data-id="champignon"><button type="button" class="moins" aria-label="Retirer Le Champignon" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Champignon, 12 €">+</button></div></div>
       </div>
-    </div>
-
+    </article>
+    <article class="grand grand-4">
+      <div class="grand-photo"><img class="dec dec-triple" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=700&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=440&amp;q=70&amp;auto=format 440w, https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=700&amp;q=70&amp;auto=format 700w, https://images.unsplash.com/photo-1553979459-d2229ba7433b?rect=652,254,3743,3520&amp;w=1200&amp;q=70&amp;auto=format 1200w" sizes="(min-width: 900px) 40vw, 86vw" width="700" height="658" alt="Le Triple, trois steaks écrasés" loading="lazy" decoding="async"></div>
+      <div class="grand-texte">
+        <h3>Le Triple</h3>
+        <p>Trois steaks écrasés, trois fois du cheddar, oignons confits, cornichons, double sauce Brasa.</p>
+        <div class="grand-bas"><span class="prix">16 €</span><div class="pas" data-id="triple"><button type="button" class="moins" aria-label="Retirer Le Triple" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Le Triple, 16 €">+</button></div></div>
+      </div>
+    </article>
   </div>
 </section>
-
-<!-- Menu formule -->
-<section style="background:var(--char-2);border-top:1px solid var(--line)">
-  <div class="wrap" style="text-align:center;max-width:760px">
-    <div class="mono label" style="color:var(--ember);margin-bottom:18px" data-anim>La formule</div>
-    <h2 class="display" style="font-size:clamp(44px,7vw,88px);margin:0 0 20px" data-anim>1 burger + frites + boisson <span class="ember">= 17€</span></h2>
-    <p style="color:var(--smoke);font-size:18px;max-width:46ch;margin:0 auto 36px" data-anim>Disponible le midi en semaine, sur place comme en Click &amp; Collect. Le moyen le plus simple de bien déjeuner.</p>
-    <a class="btn primary" href="commander.html" data-anim>Commander la formule <span>→</span></a>
+<section class="bloc bloc-formule" data-cat="burgers">
+  <div class="cadre">
+    <h2>Burger + frites + boisson = 17&nbsp;€</h2>
+    <p>Le midi du mardi au vendredi, sur place ou à emporter. Le Triple compte aussi.</p>
+    <a class="bouton" href="commander.html#formule">Composer ma formule</a>
   </div>
 </section>
-
-<footer class="foot">
-  <div class="inner">
-    <div><div class="brand">BRASA</div><p>Smash burgers &amp; frites maison. Bœuf français, tout fait sur place, au Cours Julien depuis 2021.</p></div>
-    <div><h4>Le resto</h4><a class="row" href="index.html">Accueil</a><a class="row" href="carte.html">La carte</a><a class="row" href="commander.html">Commander</a><a class="row" href="trouver.html">Trouver</a></div>
-    <div><h4>Horaires</h4><p>Mar → Dim · 11h30 → 14h30</p><p>Mar → Sam · 18h30 → 23h</p><p>Lundi · fermé</p></div>
-    <div><h4>Trouver</h4><p>12 cours Julien<br>13006 Marseille</p><p>04 91 00 00 00</p></div>
+<section class="bloc" data-cat="frites">
+  <div class="cadre">
+    <h2>À côté</h2>
+    <ul class="lignes">
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-frites" src="https://images.unsplash.com/photo-1585109649139-366815a0d713?rect=1149,312,3756,3282&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1585109649139-366815a0d713?rect=1149,312,3756,3282&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1585109649139-366815a0d713?rect=1149,312,3756,3282&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="175" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Frites maison</h3><p>Coupées le jour même, cuites deux fois, fleur de sel.</p></div>
+        <div class="prix">4 €</div>
+        <div class="pas" data-id="frites"><button type="button" class="moins" aria-label="Retirer Frites maison" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Frites maison, 4 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-fritesbrasa" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?rect=56,1419,3784,3430&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?rect=56,1419,3784,3430&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1573080496219-bb080dd4f877?rect=56,1419,3784,3430&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="181" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Frites Brasa</h3><p>Cheddar fondu, oignons frits, sauce Brasa, ciboulette. À partager.</p></div>
+        <div class="prix">7 €</div>
+        <div class="pas" data-id="fritesbrasa"><button type="button" class="moins" aria-label="Retirer Frites Brasa" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Frites Brasa, 7 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-onion" src="https://images.unsplash.com/photo-1639024471283-03518883512d?rect=527,772,2929,3774&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1639024471283-03518883512d?rect=527,772,2929,3774&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1639024471283-03518883512d?rect=527,772,2929,3774&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="258" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Onion rings</h3><p>Panés ici, avec une sauce ranch fumée.</p></div>
+        <div class="prix">6 €</div>
+        <div class="pas" data-id="onion"><button type="button" class="moins" aria-label="Retirer Onion rings" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Onion rings, 6 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-tenders" src="https://images.unsplash.com/photo-1562967914-608f82629710?rect=0,481,6016,3253&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1562967914-608f82629710?rect=0,481,6016,3253&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1562967914-608f82629710?rect=0,481,6016,3253&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="108" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Tenders</h3><p>Quatre aiguillettes de poulet panées ici, une sauce au choix.</p></div>
+        <div class="prix">8 €</div>
+        <div class="pas" data-id="tenders"><button type="button" class="moins" aria-label="Retirer Tenders" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Tenders, 8 €">+</button></div>
+      </li>
+    </ul>
   </div>
-  <div class="bottom">
-    <div>© 2025 Brasa · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
+</section>
+<section class="bloc bloc-sauces" data-cat="sauces">
+  <div class="cadre">
+    <h2>Les sauces</h2>
+    <ul class="lignes">
+      <li class="ligne">
+        <div class="vign"><svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="41" fill="#E8743B"/><path d="M22 54c4-22 34-32 48-14 10 14-4 32-20 28-12-3-12-18 0-20" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <div class="quoi"><h3>Sauce Brasa</h3><p>Crémeuse, fumée, un peu épicée. La nôtre.</p></div>
+        <div class="prix">1 €</div>
+        <div class="pas" data-id="sbrasa"><button type="button" class="moins" aria-label="Retirer Sauce Brasa" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Sauce Brasa, 1 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="41" fill="#A92A12"/><path d="M22 54c4-22 34-32 48-14 10 14-4 32-20 28-12-3-12-18 0-20" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <div class="quoi"><h3>Chipotle</h3><p>Piment fumé. Ça chauffe pour de vrai.</p></div>
+        <div class="prix">1 €</div>
+        <div class="pas" data-id="chipotle"><button type="button" class="moins" aria-label="Retirer Chipotle" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Chipotle, 1 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="41" fill="#EADFB8"/><path d="M22 54c4-22 34-32 48-14 10 14-4 32-20 28-12-3-12-18 0-20" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <div class="quoi"><h3>Mayo truffe</h3><p>Mayonnaise maison à l’huile de truffe.</p></div>
+        <div class="prix">1,50 €</div>
+        <div class="pas" data-id="truffe"><button type="button" class="moins" aria-label="Retirer Mayo truffe" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Mayo truffe, 1,50 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><svg class="pot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="41" fill="#F3F0E4"/><path d="M22 54c4-22 34-32 48-14 10 14-4 32-20 28-12-3-12-18 0-20" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <div class="quoi"><h3>Ranch fumé</h3><p>Herbes fraîches et paprika fumé.</p></div>
+        <div class="prix">1 €</div>
+        <div class="pas" data-id="ranch"><button type="button" class="moins" aria-label="Retirer Ranch fumé" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Ranch fumé, 1 €">+</button></div>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="bloc" data-cat="fin">
+  <div class="cadre">
+    <h2>Pour finir</h2>
+    <ul class="lignes">
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-cookie" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?rect=0,373,2056,2132&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?rect=0,373,2056,2132&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1499636136210-6f4ee915583e?rect=0,373,2056,2132&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="207" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Cookie maison</h3><p>Tiède, chocolat noir, fleur de sel.</p></div>
+        <div class="prix">3 €</div>
+        <div class="pas" data-id="cookie"><button type="button" class="moins" aria-label="Retirer Cookie maison" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Cookie maison, 3 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-shake" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?rect=718,1095,1780,3248&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1572490122747-3968b75cc699?rect=718,1095,1780,3248&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1572490122747-3968b75cc699?rect=718,1095,1780,3248&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="365" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Milkshake</h3><p>Vanille, chocolat ou spéculoos.</p></div>
+        <div class="prix">6 €</div>
+        <div class="pas" data-id="shake"><button type="button" class="moins" aria-label="Retirer Milkshake" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Milkshake, 6 €">+</button></div>
+      </li>
+      <li class="ligne">
+        <div class="vign"><img class="dec dec-limonade" src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?rect=1282,687,1862,3324&amp;w=200&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1621263764928-df1444c5e859?rect=1282,687,1862,3324&amp;w=200&amp;q=70&amp;auto=format 200w, https://images.unsplash.com/photo-1621263764928-df1444c5e859?rect=1282,687,1862,3324&amp;w=400&amp;q=70&amp;auto=format 400w" sizes="200px" width="200" height="357" alt="" loading="lazy" decoding="async"></div>
+        <div class="quoi"><h3>Limonade maison</h3><p>Citron pressé, menthe fraîche, eau pétillante.</p></div>
+        <div class="prix">4 €</div>
+        <div class="pas" data-id="limonade"><button type="button" class="moins" aria-label="Retirer Limonade maison" hidden>−</button><span class="qte" hidden></span><button type="button" class="plus" aria-label="Ajouter Limonade maison, 4 €">+</button></div>
+      </li>
+      <li class="ligne ligne-seche"><div class="quoi"><h3>Bières de Marseille</h3><p>Demande la pression du moment. Au comptoir seulement, pas à emporter.</p></div><div class="prix">5&nbsp;€</div></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="cadre">
+    <div class="pied-cols">
+      <p><strong>12 cours Julien</strong><br>13006 Marseille<br>Métro Notre-Dame du Mont</p>
+      <p><strong>Mardi au vendredi</strong> 11 h 30 à 14 h 30, 18 h 30 à 23 h<br><strong>Samedi</strong> 11 h 30 à 23 h<br><strong>Dimanche</strong> 11 h 30 à 14 h 30</p>
+      <p><a href="tel:+33465711034">04 65 71 10 34</a><br><a href="mailto:bonjour@brasa-marseille.fr">bonjour@brasa-marseille.fr</a></p>
+    </div>
+    <svg class="pied-mot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 99.6L31.3 99.6L33.2 99.5L35.7 99.1L37.3 98.7L38.7 98.1L39.9 97.3L41.6 96L42.5 94.9L43.3 93.7L44 92.3L44.8 90.1L45.7 86.8L46.2 84.1L46.6 81.2L46.8 78.2L47 73.8L46.9 70.7L46.7 67.9L46.1 64.3L45.6 61.9L44.6 58.9L43.8 56.9L42.5 54.6L41.1 52.6L39.7 51.1L38.3 50L36.7 49.4L37.9 49.3L38.9 49L39.9 48.5L40.8 47.7L41.7 46.6L42.5 45.3L43.2 43.7L43.8 41.9L44.3 40L44.7 37.9L45.2 33.3L45.3 27.9L45.1 25.1L44.8 22.4L44.2 18.9L43.1 14.6L41.9 11.4L40.8 9.1L39.8 7.7L38.8 6.4L36.9 4.7L34.7 3.3L32.3 2.3L30.5 1.8L28.3 1.5L23.4 1.1L0 1L0 99.6ZM14.9 75.1L14.9 59.1L23.1 59.1L28.3 59.3L29.5 59.6L30.4 60.2L31 61.1L31.3 62.4L31.5 64.8L31.6 67.5L31.5 70.2L31.3 72.5L31 73.7L30.4 74.5L29.7 75L28.5 75.2L14.9 75.1ZM14.9 38.4L14.9 25.4L22.3 25.4L26.8 25.6L28 25.9L28.8 26.5L29.3 27.3L29.6 28.5L29.8 30.2L29.9 32.6L29.8 34.6L29.5 36.2L29.2 37.3L28.6 38L28 38.4L27.1 38.6L22.3 38.4L14.9 38.4ZM49.4 99.6L66.9 99.7L66.9 73.1L79.2 76.4L84.4 77.5L88.1 78.2L90.2 78.5L93.1 78.6L95.8 78.3L98.2 77.8L100.4 77L101.7 76.3L102.9 75.5L104.5 74L105.4 73L106.2 71.9L107.2 70L108.2 67.2L108.7 64.1L108.9 61.5L108.8 59.8L108.6 57.3L108.1 55L107.3 52.8L106.4 50.8L105.2 49L103.8 47.2L102.1 45.6L100.2 44.1L97.3 42.2L94 40.4L86.4 36.5L82.9 34.4L79.4 32.1L72.6 27.1L61.3 18L56.7 14.5L52.3 11.3L49.4 9.4L49.4 99.6ZM87.5 99.7L110.6 99.7L103.9 90.7L98.9 83.7L94.7 77.5L90.6 70.9L86.3 70L81.2 68.7L76.2 67.1L70.6 65.2L74.7 75L78.9 83.9L83.1 92.1L87.5 99.7ZM66.9 55.5L66.9 41.7L75.5 46.8L83.4 51L85.5 52.5L86.2 53.2L86.8 54L87.2 54.8L87.6 55.7L87.9 57.8L87.9 59.2L87.8 60.2L87.3 61.5L86.8 62L86.4 62.3L85.8 62.5L85.2 62.6L83.4 62.4L81.3 61.7L76.8 59.9L66.9 55.5ZM113.8 99.7L134.7 99.7L138.7 88L161.3 88L165.3 99.7L186.2 99.7L163.6 42.5L136.4 42.5L113.8 99.7ZM143 74.5L150 54.1L150.1 54.1L157 74.5L143 74.5ZM222.5 100L226.9 99.9L230.9 99.4L234.5 98.6L236.6 97.8L238.6 96.9L241.2 95.2L243.5 93L245.4 90.5L247 87.7L248.3 84.5L249.3 81L249.8 78.5L250.2 75.8L250.5 73L250.6 70.1L250.5 65.2L250.1 61.3L249.3 58L248.4 56L247.8 54.9L247 54L246.2 53.3L245.2 52.8L244 52.4L242.7 52.1L241.2 51.9L239.5 52L237.6 52.2L233.2 53L229.4 54.1L219.6 57.2L215.9 58.2L213.1 58.8L211 58.8L210.4 58.7L209.7 58.4L209.3 58.1L209 57.6L208.9 57.1L209 56.6L209.4 55.7L210.3 54.7L211.7 53.6L213.5 52.3L216.9 50.2L221.2 47.8L223.9 46.4L226 45.5L228 44.8L229.9 44.4L230.9 44.4L231.7 44.6L232.4 45.1L233.1 46.2L233.4 47.3L233.5 49.2L243 44.2L247.2 42.3L250.6 40.8L250.4 36.5L250 32.7L249.2 29.3L248.6 27.4L247.3 24.8L246.3 23.4L245.8 22.8L244.5 21.8L243.9 21.4L242.4 20.9L240.8 20.6L240 20.7L238.1 20.9L236.1 21.6L232.8 23.2L230.4 24.6L227.8 26.3L218.9 32.6L213.2 36.6L199.5 45.3L196.9 47.2L195.4 48.5L194.1 49.8L192.9 51.1L191.9 52.5L191.1 54L190.4 55.5L190 57.1L189.5 59.6L189.4 61.4L189.5 63L190 65.7L190.6 67.6L191.2 68.7L191.9 69.7L193.2 71.1L194.7 72.3L197.2 73.5L199.6 74.2L202.3 74.8L205.4 75.2L207.7 75.4L211.4 75.4L215.5 75.1L229.9 73.4L231.2 73.4L232.2 73.6L233 74L233.6 74.5L233.8 75L234 75.8L234 76.6L233.8 77.3L233.5 78.1L233 78.7L231.8 79.7L229.5 81L226.8 82L223.7 82.8L220.4 83.3L218.2 83.4L216 83.3L213.6 83L212.2 82.5L211.2 81.7L210.4 80.7L209.9 79.5L209.8 77.9L204.7 78.6L200.5 79L195.4 79.3L189.4 79.4L189.4 81.3L189.9 84.1L190.7 86.6L191.4 88.1L192.3 89.6L194 91.6L195.3 92.9L197.6 94.6L199.3 95.6L202.2 96.9L204.4 97.6L208 98.6L211.9 99.3L214.8 99.6L219.3 99.9L222.5 100ZM253 99.6L267 99.6L269.5 79.5L280.4 79.3L284.1 79.3L286.6 99.6L300 99.6L285.5 0.9L279 0.9L275.3 1L271.7 1.3L268 1.9L259.4 60L256.3 80.1L253 99.6ZM272.3 56.1L276.8 20.9L276.9 20.8L281.3 56L272.3 56.1Z"/></svg>
+    <p class="pied-bas"><a href="../">← Portfolio</a> <span>Site de démonstration réalisé par <a href="../../">Corvee Paper</a></span></p>
   </div>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  // Category filter
-  const fbtns = document.querySelectorAll('.cat-filter button');
-  fbtns.forEach(b => b.addEventListener('click', () => {
-    fbtns.forEach(x => x.classList.remove('on')); b.classList.add('on');
-    const f = b.dataset.filter;
-    document.querySelectorAll('.cat-block').forEach(blk => blk.classList.toggle('hide', f !== 'all' && blk.dataset.cat !== f));
-  }));
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
+<a class="barre" href="commander.html" data-barre><span data-barre-texte>Commander</span><span data-barre-total></span></a>
+<p class="vh" role="status" aria-live="polite" id="annonce"></p>
+<script src="script.js"></script>
 </body>
 </html>

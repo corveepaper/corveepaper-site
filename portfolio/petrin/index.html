@@ -1,218 +1,124 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Pétrin — boulangerie & pâtisserie artisanale à Nantes. Pains au levain, viennoiseries pur beurre, Click & Collect." />
-<title>Pétrin — Boulangerie &amp; pâtisserie artisanale · Nantes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pétrin, boulangerie au levain à Nantes : les fournées du jour</title>
+<meta name="description" content="À quelle heure sort le pain ? Les fournées du jour de Pétrin, boulangerie au levain naturel face au marché Talensac, à Nantes. Réservez la vôtre.">
+<meta name="theme-color" content="#ffd84a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body data-screen-label="Pétrin / Accueil">
-
-<div class="util">
-  <span><span class="star">✶</span> Pain au levain naturel · cuit toute la journée</span>
-  <span>Quartier Talensac · Nantes</span>
-  <span>Ouvert 7h – 20h</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="seal">P</span> Pétrin</a>
-    <div class="links">
-      <a href="index.html" class="active">La maison</a>
-      <a href="carte.html">La carte</a>
-      <a href="commander.html">Commander</a>
-      <a href="maison.html">L'atelier</a>
-    </div>
-    <a class="order" href="commander.html">Click &amp; Collect <span>→</span></a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="inner">
-    <div>
-      <div class="mono kicker" data-anim>Boulangerie &amp; pâtisserie · Nantes</div>
-      <h1 data-anim style="--d:120ms">Le bon pain<br>demande<br><em>du temps</em>.</h1>
-      <p class="lede" data-anim style="--d:280ms">
-        On pétrit chaque nuit, on laisse le levain travailler douze heures, on cuit sur sole.
-        Farines bio de meuniers français, beurre AOP, zéro additif.
-        <strong>Le pain d'avant, fait aujourd'hui.</strong>
-      </p>
-      <div class="cta-row" data-anim style="--d:440ms">
-        <a class="btn primary" href="commander.html">Commander en Click &amp; Collect <span>→</span></a>
-        <a class="btn ghost" href="carte.html">Voir la carte</a>
-      </div>
-    </div>
-    <div class="photo" data-anim style="--d:200ms;background-image:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=72')"></div>
-  </div>
+<body class="accueil">
+<div class="quai">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="logo" href="./">Pétrin</a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="./" aria-current="page">Fournées</a>
+    <a href="carte.html">La carte</a>
+    <a href="maison.html">L’atelier</a>
+    <a href="commander.html">Commander<span class="compte" data-compte hidden></span></a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
 </header>
-
-<!-- Marquee -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Pain au levain <span class="dot">✶</span> Croissants pur beurre <span class="dot">✶</span> Tartes de saison <span class="dot">✶</span> Pâtisseries maison <span class="dot">✶</span> Farine bio française <span class="dot">✶</span></span>
-    <span>Pain au levain <span class="dot">✶</span> Croissants pur beurre <span class="dot">✶</span> Tartes de saison <span class="dot">✶</span> Pâtisseries maison <span class="dot">✶</span> Farine bio française <span class="dot">✶</span></span>
-  </div>
+<main id="contenu">
+<div class="titre-quai">
+  <h1>Ce qui sort du four <span data-quand>aujourd’hui</span></h1>
+  <p>Boulangerie à Nantes. <span data-ouvert>Du mardi au dimanche, dès 7h.</span></p>
+</div>
+<ol class="fournees">
+  <li class="fournee f1" data-heure="7h00" data-creneau="7h30" data-pain="croissant" data-dimanche="1">
+    <h2><button type="button" aria-expanded="false" aria-controls="corps-1"><span class="f-etat"></span><span class="f-heure">7h00</span><span class="f-pain">Croissants</span><span class="f-prix">1,40 €</span></button></h2>
+    <div class="f-corps" id="corps-1">
+      <p>Avec les pains au chocolat, les chaussons et les premières baguettes.</p>
+      <a class="bouton" href="commander.html#pain=croissant&amp;heure=7h30">Réserver cette fournée</a>
+      <figure><img src="https://images.unsplash.com/photo-1700915704616-b455b3679024?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675" srcset="https://images.unsplash.com/photo-1700915704616-b455b3679024?w=480&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=360 480w, https://images.unsplash.com/photo-1700915704616-b455b3679024?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675 900w, https://images.unsplash.com/photo-1700915704616-b455b3679024?w=1400&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1050 1400w, https://images.unsplash.com/photo-1700915704616-b455b3679024?w=2000&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1500 2000w" sizes="(min-width: 900px) 56vw, 100vw" width="1200" height="900" alt="Croissants dorés vus de tout près" loading="lazy" decoding="async"></figure>
+    </div>
+  </li>
+  <li class="fournee f2 ouverte" data-heure="9h00" data-creneau="9h30" data-pain="levain" data-dimanche="1">
+    <h2><button type="button" aria-expanded="true" aria-controls="corps-2"><span class="f-etat"></span><span class="f-heure">9h00</span><span class="f-pain">Le grand levain</span><span class="f-prix">5,80 €</span></button></h2>
+    <div class="f-corps" id="corps-2">
+      <p>Douze heures de levain, cuit sur sole. Il se garde quatre jours.</p>
+      <a class="bouton" href="commander.html#pain=levain&amp;heure=9h30">Réserver cette fournée</a>
+      <figure><img src="https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675" srcset="https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=480&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=360 480w, https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675 900w, https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=1400&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1050 1400w, https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=2000&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1500 2000w" sizes="(min-width: 900px) 56vw, 100vw" width="1200" height="900" alt="Pain au levain à la croûte brune, scarifiée en épis" fetchpriority="high" decoding="async"></figure>
+    </div>
+  </li>
+  <li class="fournee f3" data-heure="11h30" data-creneau="12h00" data-pain="tradition" data-dimanche="1">
+    <h2><button type="button" aria-expanded="false" aria-controls="corps-3"><span class="f-etat"></span><span class="f-heure">11h30</span><span class="f-pain">Baguettes de tradition</span><span class="f-prix">1,30 €</span></button></h2>
+    <div class="f-corps" id="corps-3">
+      <p>Farine T65, façonnées à la main. Chaudes pour midi.</p>
+      <a class="bouton" href="commander.html#pain=tradition&amp;heure=12h00">Réserver cette fournée</a>
+      <figure><img src="https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675" srcset="https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=480&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=360 480w, https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675 900w, https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=1400&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1050 1400w, https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=2000&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1500 2000w" sizes="(min-width: 900px) 56vw, 100vw" width="1200" height="900" alt="Baguettes bien cuites, debout côte à côte" loading="lazy" decoding="async"></figure>
+    </div>
+  </li>
+  <li class="fournee f4" data-heure="15h00" data-creneau="15h30" data-pain="campagne" data-dimanche="0">
+    <h2><button type="button" aria-expanded="false" aria-controls="corps-4"><span class="f-etat"></span><span class="f-heure">15h00</span><span class="f-pain">Pain de campagne</span><span class="f-prix">6,50 €</span></button></h2>
+    <div class="f-corps" id="corps-4">
+      <p>Froment et petit épeautre, une miche d’un kilo à la mie dense.</p>
+      <a class="bouton" href="commander.html#pain=campagne&amp;heure=15h30">Réserver cette fournée</a>
+      <figure><img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675" srcset="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=480&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=360 480w, https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675 900w, https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=1400&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1050 1400w, https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=2000&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1500 2000w" sizes="(min-width: 900px) 56vw, 100vw" width="1200" height="900" alt="Miche de campagne farinée, largement fendue" loading="lazy" decoding="async"></figure>
+    </div>
+  </li>
+  <li class="fournee f5" data-heure="17h00" data-creneau="17h30" data-pain="tradition" data-dimanche="0">
+    <h2><button type="button" aria-expanded="false" aria-controls="corps-5"><span class="f-etat"></span><span class="f-heure">17h00</span><span class="f-pain">Baguettes du soir</span><span class="f-prix">1,30 €</span></button></h2>
+    <div class="f-corps" id="corps-5">
+      <p>La seconde cuisson, pour rentrer avec du pain chaud.</p>
+      <a class="bouton" href="commander.html#pain=tradition&amp;heure=17h30">Réserver cette fournée</a>
+      <figure><img src="https://images.unsplash.com/photo-1705680827676-ea4a49bc6ecb?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675" srcset="https://images.unsplash.com/photo-1705680827676-ea4a49bc6ecb?w=480&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=360 480w, https://images.unsplash.com/photo-1705680827676-ea4a49bc6ecb?w=900&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=675 900w, https://images.unsplash.com/photo-1705680827676-ea4a49bc6ecb?w=1400&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1050 1400w, https://images.unsplash.com/photo-1705680827676-ea4a49bc6ecb?w=2000&amp;q=68&amp;auto=format&amp;fit=crop&amp;h=1500 2000w" sizes="(min-width: 900px) 56vw, 100vw" width="1200" height="900" alt="Croûte de baguettes vue de tout près" loading="lazy" decoding="async"></figure>
+    </div>
+  </li>
+</ol>
+</main>
 </div>
 
-<!-- Site map -->
-<section class="sitemap" data-screen-label="00 Plan du site">
-  <div class="wrap">
-    <div style="margin-bottom:34px"><div class="mono">Naviguer</div></div>
-    <div class="grid">
-      <a href="index.html" aria-current="page">
-        <span class="num">N° 01</span><span class="arrow">→</span>
-        <span class="ttl">La <em>maison</em></span>
-        <span class="desc">L'esprit, les produits phares, comment on travaille.</span>
-      </a>
-      <a href="carte.html">
-        <span class="num">N° 02</span><span class="arrow">↗</span>
-        <span class="ttl">La <em>carte</em></span>
-        <span class="desc">Pains, viennoiseries, pâtisseries, sandwichs.</span>
-      </a>
-      <a href="commander.html">
-        <span class="num">N° 03</span><span class="arrow">↗</span>
-        <span class="ttl"><em>Commander</em></span>
-        <span class="desc">Click &amp; Collect — réservez votre pain.</span>
-      </a>
-      <a href="maison.html">
-        <span class="num">N° 04</span><span class="arrow">↗</span>
-        <span class="ttl">L'<em>atelier</em></span>
-        <span class="desc">L'histoire, l'équipe, les meuniers, nous trouver.</span>
-      </a>
-    </div>
+<section class="temps" aria-labelledby="t-temps">
+  <figure><img src="https://images.unsplash.com/photo-1612136435731-ad3e522eac01?w=1200&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=660" srcset="https://images.unsplash.com/photo-1612136435731-ad3e522eac01?w=640&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=352 640w, https://images.unsplash.com/photo-1612136435731-ad3e522eac01?w=1200&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=660 1200w, https://images.unsplash.com/photo-1612136435731-ad3e522eac01?w=2000&amp;q=65&amp;auto=format&amp;fit=crop&amp;h=1100 2000w" sizes="100vw" width="2000" height="1100" alt="Croûte de pain au levain vue de très près, grillée et cloquée" loading="lazy" decoding="async"></figure>
+  <div>
+    <h2 id="t-temps">Le bon pain demande du temps</h2>
+    <p>On pétrit chaque nuit, on laisse le levain travailler douze heures, on cuit sur la sole du four.</p>
+    <p>Farines bio de meuniers français, beurre AOP, aucun additif. Pas de surgelé, pas de poudre.</p>
   </div>
 </section>
 
-<!-- Products -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="mono label">La vitrine</div>
-        <h2 data-anim>Ce qui sort<br>du <em>four</em> aujourd'hui.</h2>
-      </div>
-      <p class="intro" data-anim style="--d:160ms">
-        On enfourne toute la journée pour que vous ayez du pain chaud même à 17h.
-        Voici quelques essentiels — la carte complète en compte une trentaine.
-      </p>
-    </div>
-    <div class="products">
-      <div class="product" data-anim>
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&q=72')"></div>
-        <div class="body">
-          <div class="top"><h3>Le grand levain</h3><span class="price">5,80€</span></div>
-          <p>Pâte de tradition au levain naturel, croûte épaisse, mie alvéolée. Se garde 4 jours.</p>
-        </div>
-      </div>
-      <div class="product" data-anim style="--d:120ms">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=72')"></div>
-        <div class="body">
-          <div class="top"><h3>Croissant pur beurre</h3><span class="price">1,40€</span></div>
-          <p>Beurre AOP Charentes-Poitou, feuilletage à la main, levé une nuit entière.</p>
-        </div>
-      </div>
-      <div class="product" data-anim style="--d:240ms">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=800&q=72')"></div>
-        <div class="body">
-          <div class="top"><h3>Tarte aux fruits</h3><span class="price">4,50€</span></div>
-          <p>Pâte sablée maison, crème d'amande, fruits de saison du marché Talensac.</p>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:44px"><a class="btn wheat" href="carte.html">Voir toute la carte <span>→</span></a></div>
+<section class="duo" aria-labelledby="t-duo">
+  <figure><img src="https://images.unsplash.com/photo-1732565729552-994c6af761e3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=975" srcset="https://images.unsplash.com/photo-1732565729552-994c6af761e3?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=520 480w, https://images.unsplash.com/photo-1732565729552-994c6af761e3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=975 900w, https://images.unsplash.com/photo-1732565729552-994c6af761e3?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1517 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1300" alt="Pains au levain qui refroidissent sur les échelles du fournil" loading="lazy" decoding="async"></figure>
+  <div>
+    <h2 id="t-duo">Camille pétrit, Théo pâtisse</h2>
+    <p>Ils ont repris ce fournil de 1932 en 2020. Ils ont gardé le four à sole d’origine et remis le levain naturel au cœur de tout.</p>
+    <p>La farine vient de deux meuniers, en Loire-Atlantique et en Vendée. Elle est travaillée lentement : c’est ce qui donne ce goût, et cette conservation.</p>
+    <a class="lien" href="maison.html">Voir une nuit au fournil</a>
   </div>
 </section>
 
-<!-- About -->
-<section style="background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="split">
-      <div class="photo" data-anim style="background-image:url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=900&q=72')"></div>
-      <div>
-        <div class="mono label" data-anim>Camille &amp; Théo · boulangers</div>
-        <h2 data-anim style="--d:120ms">Deux mains,<br>un <em>fournil</em>.</h2>
-        <p data-anim style="--d:200ms">
-          Camille pétrit, Théo pâtisse. Ils ont repris ce fournil de 1932 en 2020, gardé
-          le four à sole d'origine et remis le levain naturel au cœur de tout.
-          <strong>Pas de surgelé, pas de poudre, pas de raccourci.</strong>
-        </p>
-        <p data-anim style="--d:280ms">
-          On travaille avec deux meuniers de Loire-Atlantique et de Vendée, en agriculture
-          biologique. La farine arrive entière, on la travaille lentement — c'est ce qui
-          donne ce goût et cette conservation.
-        </p>
-        <div class="sign" data-anim style="--d:360ms">Camille &amp; Théo<small>Repreneurs du fournil · depuis 2020</small></div>
-      </div>
-    </div>
-  </div>
+<section class="garde" aria-labelledby="t-garde">
+  <h2 id="t-garde">Réservez, on vous garde tout</h2>
+  <ol>
+    <li><h3>Vous choisissez</h3><p>Pains, viennoiseries, pâtisseries, et l’heure du retrait.</p></li>
+    <li><h3>On met de côté</h3><p>Votre commande est emballée à la sortie du four.</p></li>
+    <li><h3>Vous passez</h3><p>Au comptoir des commandes, vous donnez votre nom. Pas de file.</p></li>
+  </ol>
+  <a class="bouton" href="commander.html">Commander</a>
 </section>
 
-<!-- Steps -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="mono label">Click &amp; Collect</div><h2 data-anim>Réservez,<br>on vous <em>garde</em> tout.</h2></div>
-      <p class="intro" data-anim style="--d:160ms">Plus de rupture sur votre pain préféré le dimanche matin. Commandez la veille, récupérez à l'heure dite, sans la file.</p>
-    </div>
-    <div class="steps">
-      <div class="step" data-anim>
-        <div class="big">01</div>
-        <h3>Vous choisissez</h3>
-        <p>Pains, viennoiseries, pâtisseries… ajoutez à votre panier et fixez l'heure de retrait.</p>
-      </div>
-      <div class="step" data-anim style="--d:120ms">
-        <div class="big">02</div>
-        <h3>On prépare</h3>
-        <p>On met de côté ce que vous avez réservé — et on enfourne pour que ce soit frais à votre arrivée.</p>
-      </div>
-      <div class="step" data-anim style="--d:240ms">
-        <div class="big">03</div>
-        <h3>Vous passez</h3>
-        <p>Au comptoir « commandes », vous donnez votre nom, c'est prêt et emballé. À tout de suite.</p>
-      </div>
-    </div>
-    <div style="margin-top:44px"><a class="btn primary" href="commander.html">Lancer ma commande <span>→</span></a></div>
-  </div>
+<section class="semaine" aria-labelledby="t-semaine">
+  <h2 id="t-semaine">8 rue de Talensac, Nantes</h2>
+  <dl class="tableau">
+    <div><dt>Mardi à samedi</dt><dd>7h00 <small>à</small> 20h00</dd></div>
+    <div><dt>Dimanche</dt><dd>7h00 <small>à</small> 13h00</dd></div>
+    <div><dt>Lundi</dt><dd class="ferme">Fermé</dd></div>
+  </dl>
+  <p class="acces">En face du marché Talensac. Tram ligne 1, arrêt Bretagne, à 4 minutes à pied.<br>
+  <a href="tel:+33261911032">02 61 91 10 32</a> <a href="mailto:bonjour@petrin-nantes.fr">bonjour@petrin-nantes.fr</a></p>
 </section>
-
-<!-- Final -->
-<section class="final">
-  <div class="bg"></div>
-  <div class="inner">
-    <h2 data-anim>L'odeur du pain<br>chaud vous <em>attend</em>.</h2>
-    <p data-anim style="--d:160ms">Ouvert du mardi au dimanche, 7h – 20h. Passez prendre votre baguette, ou réservez tout un petit-déjeuner pour demain.</p>
-    <div class="cta-row" style="justify-content:center" data-anim style="--d:300ms">
-      <a class="btn wheat" href="commander.html">Commander <span>→</span></a>
-      <a class="btn ghost" href="maison.html" style="border-color:var(--cream);color:var(--cream)">Nous trouver</a>
-    </div>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="inner">
-    <div>
-      <div class="brand">Pétrin</div>
-      <p>Boulangerie &amp; pâtisserie artisanale au levain naturel. Quartier Talensac, Nantes, depuis 2020.</p>
-    </div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="commander.html">Commander</a><a class="row" href="maison.html">L'atelier</a></div>
-    <div><h4>Horaires</h4><p>Mar → Sam · 7h → 20h</p><p>Dimanche · 7h → 13h</p><p>Lundi · fermé</p></div>
-    <div><h4>Trouver</h4><p>8 rue de Talensac<br>44000 Nantes</p><p>02 40 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Pétrin · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+<footer class="pied">
+  <p class="logo">Pétrin</p>
+  <p>Boulangerie et pâtisserie au levain naturel, face au marché Talensac, à Nantes.</p>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. La boulangerie est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

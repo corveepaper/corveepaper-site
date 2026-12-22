@@ -163,41 +163,6 @@ function BrowserMock({
   }, url)), /*#__PURE__*/React.createElement("div", null, children));
 }
 
-// ─── Parallax wrapper on scroll within an artboard ───────────────────────────
-// Note: design-canvas artboards aren't scroll regions — parallax kicks in when
-// the artboard is focused fullscreen (the focus overlay scrolls).
-function useParallax(strength = 0.15) {
-  const ref = useRef(null);
-  const [y, setY] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // The closest scroll container — could be the focus overlay or page.
-    const findScroll = node => {
-      let n = node;
-      while (n) {
-        const cs = getComputedStyle(n);
-        if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight) return n;
-        n = n.parentElement;
-      }
-      return window;
-    };
-    const scroller = findScroll(el);
-    const onScroll = () => {
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const center = r.top + r.height / 2 - vh / 2;
-      setY(-center * strength);
-    };
-    onScroll();
-    (scroller === window ? window : scroller).addEventListener('scroll', onScroll, {
-      passive: true
-    });
-    return () => (scroller === window ? window : scroller).removeEventListener('scroll', onScroll);
-  }, [strength]);
-  return [ref, y];
-}
-
 // ─── Language toggle (FR / EN) ───────────────────────────────────────────────
 function LangToggle({
   lang,
@@ -252,9 +217,12 @@ const CP_PROJECTS = [
   },
   year: '2026',
   url: 'cabinet-lacombe.fr',
-  href: 'portfolio/lacombe/index.html',
+  href: 'portfolio/lacombe/',
+  metier: 'Ostéopathe, Bordeaux',
+  montre: 'Présentation du cabinet et prise de rendez-vous',
+  alt: 'Accueil du concept Cabinet Lacombe : « Ostéopathe à Bordeaux », tarif, adresse et prise de rendez-vous',
   tags: ['Bien-être', 'Format Pro', 'Prise de RDV'],
-  bg: '#EFE6D6',
+  bg: '#D1D6D6',
   accent: '#5A6F5E'
 }, {
   id: 'marchand',
@@ -266,9 +234,12 @@ const CP_PROJECTS = [
   },
   year: '2026',
   url: 'adele-marchand.fr',
-  href: 'portfolio/marchand/index.html',
+  href: 'portfolio/marchand/',
+  metier: /*#__PURE__*/React.createElement(React.Fragment, null, "Psychologue, Paris\xA011", /*#__PURE__*/React.createElement("sup", null, "e")),
+  montre: 'Approche, séances et contact',
+  alt: 'Accueil du concept Adèle Marchand : « Parler, c’est déjà commencer à se déplier »',
   tags: ['Bien-être', 'Format Pro', 'Éditorial'],
-  bg: '#10161B',
+  bg: '#D3C8DC',
   accent: '#D4936D'
 }, {
   id: 'lune',
@@ -280,9 +251,12 @@ const CP_PROJECTS = [
   },
   year: '2026',
   url: 'studio-lune.fr',
-  href: 'portfolio/lune/index.html',
+  href: 'portfolio/lune/',
+  metier: 'Yoga et Pilates, Lyon',
+  montre: 'Cours et réservation',
+  alt: 'Accueil du concept Studio Lune : les jours de la semaine en phases de lune et les cours du jour',
   tags: ['Bien-être', 'Sur mesure', 'Planning'],
-  bg: '#F2EBE0',
+  bg: '#FF8FA8',
   accent: '#C0855A'
 },
 // ── Famille Restauration & commerce ────────────────────────────────────────
@@ -296,9 +270,12 @@ const CP_PROJECTS = [
   },
   year: '2026',
   url: 'brasa-marseille.fr',
-  href: 'portfolio/brasa/index.html',
+  href: 'portfolio/brasa/',
+  metier: 'Smash burger, Marseille',
+  montre: 'Carte et commande à emporter',
+  alt: 'Accueil du concept Brasa : un burger géant devant le mot « Smash »',
   tags: ['Restauration', 'Click & Collect', 'Carte'],
-  bg: '#16130F',
+  bg: '#FF4B13',
   accent: '#F0541E'
 }, {
   id: 'comptoir',
@@ -310,9 +287,12 @@ const CP_PROJECTS = [
   },
   year: '2026',
   url: 'comptoir-vauban.fr',
-  href: 'portfolio/comptoir/index.html',
+  href: 'portfolio/comptoir/',
+  metier: 'Bistrot, Paris',
+  montre: 'Carte et réservation de table',
+  alt: 'Accueil du concept Comptoir Vauban : la carte du jour et la réservation d’une table',
   tags: ['Restauration', 'Réservation', 'Carte'],
-  bg: '#16241C',
+  bg: '#F2F5EF',
   accent: '#C6A24C'
 }, {
   id: 'petrin',
@@ -324,9 +304,12 @@ const CP_PROJECTS = [
   },
   year: '2026',
   url: 'petrin-nantes.fr',
-  href: 'portfolio/petrin/index.html',
+  href: 'portfolio/petrin/',
+  metier: 'Boulangerie, Nantes',
+  montre: 'Carte et commande à emporter',
+  alt: 'Accueil du concept Pétrin : « Ce qui sort du four aujourd’hui », les fournées heure par heure',
   tags: ['Commerce', 'Click & Collect', 'Carte'],
-  bg: '#2C2118',
+  bg: '#E2B066',
   accent: '#C98A3C'
 }];
 
@@ -537,7 +520,6 @@ Object.assign(window, {
   Magnetic,
   PHImg,
   BrowserMock,
-  useParallax,
   LangToggle,
   PreviewArt,
   CP_PROJECTS

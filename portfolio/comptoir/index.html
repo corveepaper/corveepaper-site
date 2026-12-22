@@ -1,187 +1,110 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Comptoir Vauban — bistrot gastronomique à Paris. Cuisine de marché, cave vivante, réservation en ligne." />
-<title>Comptoir Vauban — Bistrot gastronomique · Paris</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptoir Vauban, bistrot de marché à Paris 7e</title>
+<meta name="description" content="La carte du jour du Comptoir Vauban, bistrot de cuisine de marché rue Saint-Dominique, Paris 7e. Plats, prix et réservation en ligne.">
+<meta name="theme-color" content="#0f3a2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@400;700&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-screen-label="Comptoir Vauban / Accueil">
-
-<div class="util">
-  <span>Cuisine de marché</span><span class="dot">·</span>
-  <span class="hide">Paris 7ᵉ — Quartier Saint-Dominique</span><span class="dot hide">·</span>
-  <span>Service midi &amp; soir, du mardi au samedi</span>
+<body class="accueil">
+<div class="nappe-ouverte">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="nom" href="./" aria-current="page">Comptoir Vauban</a>
+  <nav aria-label="Navigation principale">
+    <a href="carte.html">La carte</a>
+    <a href="maison.html">La maison</a>
+    <a href="reserver.html">Réserver</a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
+</header>
+<main id="contenu">
+  <section class="carte-jour" aria-labelledby="titre">
+    <div class="intitule">
+      <h1 id="titre">La carte du jour</h1>
+      <p>Bistrot de marché, <span class="insec">Paris 7<sup>e</sup>.</span><br><span data-jour>Midi et soir du mardi au vendredi, le samedi soir.</span></p>
+    </div>
+    <div class="groupe"><h2>Entrées</h2><ul><li><a class="plat" href="carte.html#veloute" data-photo="https://images.unsplash.com/photo-1601060581830-34a0c67d2fa3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" data-legende="Velouté de courge">
+        <span class="plat-nom">Velouté de courge</span><span class="plat-prix">14 €</span><span class="plat-detail">Châtaigne, huile de noisette, copeaux de comté 24 mois</span></a></li><li><a class="plat" href="carte.html#saint-jacques" data-photo="https://images.unsplash.com/photo-1605759758891-430e7885631b?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" data-legende="Saint-Jacques snackées">
+        <span class="plat-nom">Saint-Jacques snackées</span><span class="plat-prix">19 €</span><span class="plat-detail">Purée de panais, beurre noisette au citron confit</span></a></li></ul></div>
+    <div class="groupe"><h2>Plats</h2><ul><li><a class="plat" href="carte.html#boeuf" data-photo="https://images.unsplash.com/photo-1558199141-391d935676f0?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" data-legende="Pièce de bœuf maturée">
+        <span class="plat-nom">Pièce de bœuf maturée</span><span class="plat-prix">32 €</span><span class="plat-detail">Limousin 40 jours, gratin dauphinois, sauce au poivre</span></a></li><li><a class="plat" href="carte.html#pigeon" data-photo="https://images.unsplash.com/photo-1513623954575-263b061498a3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" data-legende="Pigeon rôti">
+        <span class="plat-nom">Pigeon rôti</span><span class="plat-prix">34 €</span><span class="plat-detail">Cuisse confite, jus au genièvre, chou pointu braisé</span></a></li></ul></div>
+    <div class="groupe"><h2>Desserts</h2><ul><li><a class="plat" href="carte.html#souffle" data-photo="https://images.unsplash.com/photo-1597231242478-93fac92a8d04?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" data-legende="Soufflé Grand Marnier">
+        <span class="plat-nom">Soufflé Grand Marnier</span><span class="plat-prix">14 €</span><span class="plat-detail">À commander en début de repas, servi gonflé</span></a></li><li><a class="plat" href="carte.html#paris-brest" data-photo="https://images.unsplash.com/photo-1761637604739-790197a32073?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" data-legende="Paris-Brest">
+        <span class="plat-nom">Paris-Brest</span><span class="plat-prix">13 €</span><span class="plat-detail">Praliné noisette maison, craquelin</span></a></li></ul></div>
+    <p class="suite"><a class="lien" href="carte.html">Voir les douze plats et les formules</a></p>
+  </section>
+  <aside class="flanc">
+    <figure class="flanc-photo">
+      <img src="https://images.unsplash.com/photo-1558199141-391d935676f0?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900" srcset="https://images.unsplash.com/photo-1558199141-391d935676f0?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=480 480w, https://images.unsplash.com/photo-1558199141-391d935676f0?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=900 900w, https://images.unsplash.com/photo-1558199141-391d935676f0?w=1300&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1300 1300w" sizes="(min-width: 900px) 40vw, 100vw" width="900" height="900" alt="Tranches de bœuf rosées et légumes verts dans une assiette blanche" fetchpriority="high" decoding="async">
+      <figcaption aria-live="polite">Pièce de bœuf maturée</figcaption>
+    </figure>
+    <form class="resa-vite" action="reserver.html" method="get" data-resa-vite>
+      <h2>Réserver une table</h2>
+      <div class="resa-champs">
+        <label>Couverts<select name="couverts"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7+</option></select></label>
+        <label>Jour<select name="jour"><option value="">Prochain service</option></select></label>
+        <label>Heure<select name="heure"><option value="">Au choix</option></select></label>
+      </div>
+      <button class="bouton clair" type="submit">Continuer</button>
+    </form>
+  </aside>
+</main>
 </div>
 
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html">Comptoir Vauban<small>PARIS · DEPUIS 2016</small></a>
-    <div class="links">
-      <a href="index.html" class="active">La maison</a>
-      <a href="carte.html">La carte</a>
-      <a href="reserver.html">Réserver</a>
-      <a href="maison.html">L'histoire</a>
-    </div>
-    <a class="book" href="reserver.html">Réserver une table</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="bg"></div>
-  <div class="inner">
-    <div class="mono kicker" data-anim>Bistrot gastronomique · Paris 7ᵉ</div>
-    <h1 data-anim style="--d:120ms">Une cuisine<br>de <em>saison</em>,<br>sans esbroufe.</h1>
-    <p class="lede" data-anim style="--d:300ms">
-      Chaque matin, le chef Antoine Vauban compose la carte selon le marché de la veille.
-      Des produits courts, une cave vivante, une salle de trente couverts où l'on prend le
-      temps. Pas de menu figé — juste ce qui est bon, maintenant.
-    </p>
-    <div class="cta-row" data-anim style="--d:460ms">
-      <a class="btn primary" href="reserver.html">Réserver une table</a>
-      <a class="btn ghost" href="carte.html">Voir la carte du jour</a>
-    </div>
-  </div>
-  <div class="statbar">
-    <div class="wrap">
-      <div class="item" data-anim><div class="k">Ouvert depuis</div><div class="v">2016</div></div>
-      <div class="item" data-anim style="--d:80ms"><div class="k">Couverts</div><div class="v">30 <em>seulement</em></div></div>
-      <div class="item" data-anim style="--d:160ms"><div class="k">Références cave</div><div class="v">240</div></div>
-      <div class="item" data-anim style="--d:240ms"><div class="k">Guide</div><div class="v"><em>Cité</em></div></div>
-    </div>
-  </div>
-</header>
-
-<!-- Site map -->
-<section class="sitemap" data-screen-label="00 Plan du site">
-  <div class="wrap">
-    <div style="margin-bottom:36px"><div class="mono">Naviguer la maison</div></div>
-    <div class="grid">
-      <a href="index.html" aria-current="page">
-        <span class="num">N° 01</span><span class="arrow">→</span>
-        <span class="ttl">La <em>maison</em></span>
-        <span class="desc">Le lieu, l'esprit, les plats signature.</span>
-      </a>
-      <a href="carte.html">
-        <span class="num">N° 02</span><span class="arrow">↗</span>
-        <span class="ttl">La <em>carte</em></span>
-        <span class="desc">Entrées, plats, desserts, formules &amp; cave.</span>
-      </a>
-      <a href="reserver.html">
-        <span class="num">N° 03</span><span class="arrow">↗</span>
-        <span class="ttl"><em>Réserver</em></span>
-        <span class="desc">Choisissez date, couvert et service.</span>
-      </a>
-      <a href="maison.html">
-        <span class="num">N° 04</span><span class="arrow">↗</span>
-        <span class="ttl">L'<em>histoire</em></span>
-        <span class="desc">Le chef, les producteurs, la cave.</span>
-      </a>
-    </div>
+<section class="formules" aria-labelledby="t-formules">
+  <h2 id="t-formules">Ou laissez-nous choisir</h2>
+  <div class="formules-deux">
+    <article>
+      <p class="formule-prix">26 €</p>
+      <h3>Le déjeuner</h3>
+      <p>Entrée et plat, ou plat et dessert. Les trois pour 32 €. Le midi, du mardi au vendredi.</p>
+    </article>
+    <article>
+      <p class="formule-prix">68 €</p>
+      <h3>La carte blanche</h3>
+      <p>Cinq services décidés le jour même, selon le marché. Avec les vins, 38 € de plus. Le soir, du mardi au samedi.</p>
+    </article>
   </div>
 </section>
 
-<!-- Signature dishes -->
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="mono label">Quelques plats</div>
-        <h2 data-anim>Ce que l'on<br>sert <em>aujourd'hui</em>.</h2>
-      </div>
-      <p class="intro" data-anim style="--d:160ms">
-        La carte tourne au gré du marché — voici trois assiettes qui reviennent quand
-        la saison le permet. Tout est dressé à la commande, rien n'attend sous une lampe.
-      </p>
-    </div>
-    <div class="dishes">
-      <div class="dish" data-anim>
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&q=72')"></div>
-        <div class="row"><h3>Saint-Jacques</h3><span class="price">28€</span></div>
-        <p>Snackées, purée de panais, beurre noisette au citron confit, noisettes torréfiées.</p>
-      </div>
-      <div class="dish" data-anim style="--d:120ms">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=72')"></div>
-        <div class="row"><h3>Pigeon rôti</h3><span class="price">34€</span></div>
-        <p>Cuisse confite, jus corsé au genièvre, chou pointu braisé, condiment betterave.</p>
-      </div>
-      <div class="dish" data-anim style="--d:240ms">
-        <div class="img" style="background-image:url('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800&q=72')"></div>
-        <div class="row"><h3>Soufflé Grand Marnier</h3><span class="price">14€</span></div>
-        <p>Le dessert qu'on ne retire jamais. Commandé en début de repas, servi gonflé.</p>
-      </div>
-    </div>
-    <div style="margin-top:48px"><a class="btn dark" href="carte.html">Découvrir toute la carte</a></div>
+<section class="maison-bloc">
+  <figure class="mb-grande"><img src="https://images.unsplash.com/photo-1577056922428-a511301a562d?w=1100&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=688" srcset="https://images.unsplash.com/photo-1577056922428-a511301a562d?w=640&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=400 640w, https://images.unsplash.com/photo-1577056922428-a511301a562d?w=1100&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=688 1100w, https://images.unsplash.com/photo-1577056922428-a511301a562d?w=1800&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1125 1800w" sizes="(min-width: 900px) 62vw, 100vw" width="1600" height="1000" alt="Chaises de bistrot vertes et blanches alignées sur un trottoir parisien" loading="lazy" decoding="async"></figure>
+  <div class="mb-texte">
+    <h2>Trente couverts et une carte qui suit le marché</h2>
+    <p>Antoine Vauban a passé dix ans dans de grandes cuisines avant d’ouvrir son comptoir rue Saint-Dominique, en 2016. Il en a gardé la précision, et laissé la cérémonie.</p>
+    <p>Un maraîcher d’Île-de-France, un éleveur du Limousin, un pêcheur de Bretagne : la carte change presque chaque semaine, selon ce qu’ils livrent.</p>
+    <a class="lien" href="maison.html">Rencontrer la maison</a>
   </div>
+  <figure class="mb-petite"><img src="https://images.unsplash.com/photo-1577219492769-b63a779fac28?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=675" srcset="https://images.unsplash.com/photo-1577219492769-b63a779fac28?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=360 480w, https://images.unsplash.com/photo-1577219492769-b63a779fac28?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=675 900w" sizes="(min-width: 900px) 34vw, 78vw" width="900" height="675" alt="Un cuisinier assaisonne une assiette sous la lampe du passe" loading="lazy" decoding="async"></figure>
 </section>
 
-<!-- About split -->
-<section style="background:var(--bottle-2)">
-  <div class="wrap">
-    <div class="split">
-      <div class="img" data-anim style="background-image:url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=72')"></div>
-      <div>
-        <div class="mono label" data-anim>Antoine Vauban · chef</div>
-        <h2 data-anim style="--d:120ms">Le marché décide,<br>nous <em>écoutons</em>.</h2>
-        <p data-anim style="--d:200ms">
-          Antoine a passé dix ans dans des maisons étoilées avant d'ouvrir son comptoir,
-          rue Saint-Dominique. <strong>L'idée : la précision de la gastronomie, l'âme d'un bistrot.</strong>
-          Pas de nappe blanche, mais la même exigence sur chaque assiette.
-        </p>
-        <p data-anim style="--d:280ms">
-          La carte change presque chaque semaine. On travaille avec une poignée de
-          producteurs — un maraîcher en Île-de-France, un éleveur dans le Limousin, un
-          pêcheur de Bretagne — et on cuisine ce qu'ils ont de meilleur le jour même.
-        </p>
-        <div class="sign" data-anim style="--d:360ms">Antoine Vauban<small>Chef &amp; fondateur</small></div>
-      </div>
-    </div>
+<section class="venir" aria-labelledby="t-venir">
+  <h2 id="t-venir">52 rue <span class="insec">Saint-Dominique</span></h2>
+  <div class="venir-grille">
+    <p>Paris 7<sup>e</sup>. Métro La Tour-Maubourg, ligne 8. RER C, Invalides.</p>
+    <p>Déjeuner de 12h à 14h, du mardi au vendredi. Dîner dès 19h30, du mardi au samedi.</p>
+    <p>À partir de sept couverts, appelez-nous : <a href="tel:+33199001052">01 99 00 10 52</a>.</p>
+    <a class="bouton clair" href="reserver.html">Réserver une table</a>
   </div>
 </section>
-
-<!-- Quote -->
-<section class="quote-band">
-  <div class="wrap">
-    <blockquote data-anim>« Un des bistrots les plus justes de la rive gauche. »</blockquote>
-    <div class="src" data-anim style="--d:160ms">Le Fooding · 2024</div>
+<footer class="pied">
+  <div class="pied-grille">
+    <p class="pied-nom">Comptoir Vauban</p>
+    <p>52 rue Saint-Dominique<br>75007 Paris<br><a href="tel:+33199001052">01 99 00 10 52</a><br><a href="mailto:bonjour@comptoir-vauban.fr">bonjour@comptoir-vauban.fr</a></p>
+    <p>Mardi à vendredi<br>12h à 14h, 19h30 à 22h<br>Samedi, 19h30 à 22h30<br>Fermé dimanche et lundi</p>
+    <p class="pied-liens"><a href="carte.html">La carte</a><a href="maison.html">La maison</a><a href="reserver.html">Réserver une table</a></p>
   </div>
-</section>
-
-<!-- Final -->
-<section class="final">
-  <div class="bg"></div>
-  <div class="inner">
-    <h2 data-anim>Réservez votre <em>table</em>.</h2>
-    <p data-anim style="--d:160ms">Trente couverts, deux services. Le week-end part vite — nous conseillons de réserver quelques jours à l'avance.</p>
-    <a class="btn primary" href="reserver.html" data-anim style="--d:300ms">Réserver maintenant</a>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="inner">
-    <div>
-      <div class="brand">Comptoir Vauban<small>PARIS · DEPUIS 2016</small></div>
-      <p>Bistrot gastronomique de cuisine de marché, rue Saint-Dominique, Paris 7ᵉ.</p>
-    </div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="reserver.html">Réserver</a><a class="row" href="maison.html">L'histoire</a></div>
-    <div><h4>Service</h4><p>Mar → Sam</p><p>12h – 14h · 19h30 – 22h</p><p>Dim &amp; Lun · fermé</p></div>
-    <div><h4>Nous trouver</h4><p>52 rue Saint-Dominique<br>75007 Paris</p><p>01 45 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Comptoir Vauban · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. Le restaurant est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
+<div class="barre"><a class="barre-tel" href="tel:+33199001052" aria-label="Appeler le restaurant">Appeler</a><a class="barre-resa" href="reserver.html">Réserver une table</a></div>
+<script src="script.js" defer></script>
 </body>
 </html>

@@ -121,16 +121,8 @@ function ensureEditorialCSS() {
   animation-delay: var(--cp-d, 0ms);
 }
 @keyframes cp-word-up { to { transform: translateY(0) } }
-@keyframes cp-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-/* Le vrai site défile tout seul dans la maquette. */
-@keyframes cp-screen-scroll { 0%,10% { transform: translateY(0) } 90%,100% { transform: translateY(var(--cp-scroll, -60%)) } }
 @keyframes cp-pulse { 0% { box-shadow: 0 0 0 0 rgba(54,91,134,.5) } 100% { box-shadow: 0 0 0 10px rgba(54,91,134,0) } }
 [data-cp-parallax], [data-cp-tilt], [data-cp-scrollx] { will-change: transform; }
-.cp-depth {
-  transform: translate3d(calc(var(--px, 0) * var(--cp-dx, 12px)), calc(var(--py, 0) * var(--cp-dy, 8px)), 0);
-  transition: transform .5s cubic-bezier(.2,.7,.3,1) !important;
-}
-
 .cp-card { transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s, border-color .35s !important; }
 .cp-card:hover { transform: translateY(-6px); }
 .cp-spot { position: relative; overflow: hidden; }
@@ -147,12 +139,38 @@ a:hover > .cp-arrow, a:hover .cp-arrow { transform: translateX(5px); }
 .cp-step-dot { transition: background .4s, color .4s, border-color .4s, transform .4s cubic-bezier(.2,.7,.3,1) !important; }
 .cp-step-on .cp-step-dot { background: var(--cp-terra) !important; border-color: var(--cp-terra) !important; color: #fff !important; transform: scale(1.08); }
 
+/* Mur des exemples : une rue de façades qui avance avec le défilement. */
+.cp-theme .cp-travaux { padding-bottom: 0 !important; }
+.cp-mur { --pas: 62vh; height: calc(100vh + var(--n) * var(--pas)); height: calc(100svh + var(--n) * var(--pas)); }
+.cp-mur-scene { position: sticky; top: 80px; height: calc(100vh - 80px); height: calc(100svh - 80px); overflow: hidden; overflow: clip; display: flex; flex-direction: column; }
+.cp-mur-rue { position: relative; flex: 1; min-height: 0; perspective: max(1500px, 110vw); perspective-origin: 50% 100%; }
+.cp-mur-bande { position: absolute; right: 5vw; top: 9%; bottom: 0; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 26px; transform-origin: 100% 100%; will-change: transform; }
+.cp-mur-facade { position: relative; flex: none; display: block; height: calc(var(--h) * 1%); aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgba(25,34,48,.12); }
+.cp-mur-facade img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cp-mur-facade:focus-visible { outline: 4px solid #365b86; outline-offset: -4px; }
+.cp-mur-pied { position: relative; z-index: 1; flex: none; border-top: 1px solid #192230; }
+.cp-mur-trait { height: 3px; margin-top: -2px; background: #365b86; transform: scaleX(0); transform-origin: left; }
+.cp-mur-legende { max-width: 1180px; margin: 0 auto; padding: 18px 56px 24px; display: flex; align-items: center; gap: 28px; }
+.cp-mur-nom { font-size: 30px; line-height: 1.15; font-weight: 500; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .cp-mur { --pas: 44vh; --pas: 44svh; }
+  .cp-mur-rue { perspective: max(900px, 150vw); }
+  .cp-mur-bande { right: 14px; gap: 14px; top: 5%; }
+  .cp-mur-facade { aspect-ratio: 780 / 1688; border-radius: 8px 8px 0 0; }
+  .cp-mur-legende { padding: 14px 18px 18px; gap: 14px; }
+  .cp-mur-nom { font-size: 23px; }
+}
+/* Mouvement réduit : la même rue à plat, à faire glisser à la main. */
+.cp-mur-plat { display: flex; gap: 20px; overflow-x: auto; margin: 0; padding: 36px 56px 18px; list-style: none; scroll-snap-type: x proximity; scroll-padding: 56px; }
+.cp-mur-plat li { flex: none; width: min(74vw, 640px); scroll-snap-align: start; }
+.cp-mur-plat .cp-mur-facade { height: auto; border-radius: 10px; }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) { .cp-mur-plat { padding: 28px 18px 14px; scroll-padding: 18px; } .cp-mur-plat li { width: min(62vw, 320px); } }
 @media (prefers-reduced-motion: reduce) {
   .cp-reveal, .cp-wipe, .cp-pop, .cp-slide-l, .cp-slide-r {
     opacity: 1 !important; transform: none !important; filter: none !important;
   }
   .cp-word > span { transform: none !important; animation: none !important; }
-  [data-cp-parallax], [data-cp-tilt], [data-cp-scrollx], .cp-depth { transform: none !important; }
+  [data-cp-parallax], [data-cp-tilt], [data-cp-scrollx] { transform: none !important; }
   [data-cp-grow] { clip-path: none !important; }
 }
 
@@ -233,18 +251,6 @@ const cpTilt = e => {
 };
 const cpTiltOff = e => {
   e.currentTarget.style.transform = '';
-};
-// Profondeur : les éléments .cp-depth d'un bloc se décalent selon la souris.
-const cpDepth = e => {
-  if (cpCalm()) return;
-  const el = e.currentTarget,
-    r = el.getBoundingClientRect();
-  el.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-  el.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-};
-const cpDepthOff = e => {
-  e.currentTarget.style.setProperty('--px', 0);
-  e.currentTarget.style.setProperty('--py', 0);
 };
 function Eyebrow({
   children,
@@ -565,48 +571,20 @@ function EasterEgg({
   }, "\u21B3 Cliquez n\u2019importe o\xF9 pour fermer")));
 }
 
-// ─── Theme toggle button ────────────────────────────────────────────────────
-function ThemeToggle({
-  theme,
-  setTheme
-}) {
-  const isDark = theme === 'dark';
-  return /*#__PURE__*/React.createElement("button", {
-    onClick: () => setTheme(isDark ? 'light' : 'dark'),
-    "aria-label": isDark ? 'Activer le mode clair' : 'Activer le mode sombre',
-    "aria-pressed": isDark,
-    "data-cp-hot": true,
-    "data-cp-label": isDark ? 'mode clair' : 'mode sombre',
-    className: "cp-hit",
-    style: {
-      background: 'transparent',
-      border: `1px solid ${E_LINE}`,
-      width: 42,
-      height: 24,
-      borderRadius: 99,
-      padding: 2,
-      cursor: 'pointer',
-      display: 'inline-flex',
-      alignItems: 'center',
-      position: 'relative'
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 16,
-      height: 16,
-      borderRadius: 99,
-      background: E_TERRA,
-      transform: isDark ? 'translateX(16px)' : 'translateX(0)',
-      transition: 'transform .3s cubic-bezier(.2,.7,.3,1)'
-    }
-  }));
-}
-
 // ────────────────────────────────────────────────────────────────────────────
 // TEXTES — tout le contenu de la page d'accueil est ici.
 // ────────────────────────────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+// AVIS CLIENTS — le plus récent en premier. Liste vide : la section n'apparaît pas.
+// Uniquement de vrais avis, reçus par avis.html avec l'accord de publication.
+// { texte: '…', nom: '…', activite: 'Ostéopathe, Clamart', livre: 'décembre 2026', publie: 'janvier 2027' }
+// ════════════════════════════════════════════════════════════════════════════
+const E_AVIS = [];
 const E_COPY = {
   nav: [{
+    label: 'Exemples',
+    href: '#travaux'
+  }, {
     label: 'Qui je suis',
     href: '#apropos'
   }, {
@@ -615,9 +593,6 @@ const E_COPY = {
   }, {
     label: 'Méthode',
     href: '#methode'
-  }, {
-    label: 'Exemples',
-    href: '#travaux'
   }, {
     label: 'Suivi',
     href: '#maintenance'
@@ -629,27 +604,14 @@ const E_COPY = {
   hero: {
     pill: 'Nouveaux projets ouverts · Clamart (92)',
     h1a: ['Votre', 'site', 'professionnel,', 'sur', 'mesure,'],
-    h1b: ['en\u00a0ligne', 'en\u00a014\u00a0jours.'],
-    sub: 'Je crée des sites clairs, rapides et parfaits sur téléphone pour les praticiens, artisans et restaurateurs indépendants. Le prix est annoncé avant de commencer : à partir de 890 €.',
+    h1b: ['à\u00a0prix\u00a0fixé', 'd’avance.'],
+    sub: 'Je crée des sites clairs, rapides et bien lisibles sur téléphone pour les praticiens, artisans et restaurateurs indépendants. Je m’occupe aussi de votre référencement sur Google. Le prix est annoncé avant de commencer : à partir de 890 € pour un site.',
     cta: 'Parler de votre projet',
     cta2: 'Voir des exemples',
-    reassure: ['30 minutes d’échange offertes', 'Devis gratuit', 'Réponse sous 24 h'],
-    caption: 'Concept de démonstration — Cabinet Lacombe',
-    quote: {
-      label: 'Votre devis',
-      price: 'dès 890 €',
-      rows: [['Acompte', '40 %'], ['Paiement', '3 fois sans frais']]
-    },
+    reassure: ['30 minutes d’échange offertes', 'Devis gratuit', 'Réponse sous 24 h ouvrées'],
     clear: {
       title: 'Tout est clair avant de commencer.',
-      stepsTitle: 'Votre projet, étape par étape',
-      badge: '14 jours',
-      priceLabel: 'Prix fixé à l’avance',
-      priceNote: 'Acompte de 40 % à la signature',
-      payLabel: 'Paiement',
-      payBig: '3 fois',
-      payNote: 'sans frais, si vous le souhaitez',
-      tiles: [['Parfait sur téléphone', 'Vos clients vous cherchent depuis leur téléphone. Le site est pensé pour eux en premier.'], ['Un seul interlocuteur', 'Du premier échange à la mise en ligne, vous savez à qui vous parlez.'], ['Réponse sous 24 h', 'Je réponds à chaque demande sous 24 heures ouvrées.']]
+      tiles: [['Parfait sur téléphone', 'Vos clients vous cherchent depuis leur téléphone. Le site est pensé pour eux en premier.'], ['Un seul interlocuteur', 'Du premier échange à la mise en ligne, vous savez à qui vous parlez.'], ['Réponse sous 24 h ouvrées', 'Je réponds à chaque demande sous 24 heures ouvrées.']]
     }
   },
   about: {
@@ -658,14 +620,14 @@ const E_COPY = {
     titleB: 'du premier échange à la mise en ligne.',
     p1: 'Je m’appelle Edgar Jacquemart. Corvee Paper, c’est moi : je m’occupe de tout, du design à la mise en ligne. Vous savez toujours à qui vous parlez.',
     p2: 'Beaucoup d’indépendants font un travail impeccable, puis renvoient leurs clients vers un site lent, illisible sur téléphone ou introuvable. Mon travail : un site clair et rapide, qui rassure et donne envie de vous appeler.',
-    points: [['Basé à Clamart', 'Je me déplace dans les Hauts-de-Seine et à Paris. Ailleurs, on se parle par téléphone ou en visio.'], ['Pas de mauvaise surprise', 'Le prix et la date de livraison sont fixés avant de commencer.'], ['Le site est à vous', 'Nom de domaine à votre nom, site remis à la fin : vous en restez propriétaire.']],
+    points: [['Basé à Clamart', 'Je me déplace dans les Hauts-de-Seine et à Paris. Ailleurs, on se parle par téléphone ou en visio.'], ['Pas de mauvaise surprise', 'Le prix est fixé avant de commencer, et le délai est annoncé dès le devis.'], ['Le site est à vous', 'Le nom de domaine est à votre nom. Une fois le site livré et réglé, il vous appartient.']],
     cardName: 'Edgar Jacquemart',
     cardRole: 'Créateur de sites web',
     cardPlace: 'Clamart · Hauts-de-Seine'
   },
   services: {
     eyebrow: 'Services',
-    title: 'Trois formules, un prix clair.',
+    title: 'Ce que je fais, et à quel prix.',
     cards: [{
       t: 'Refonte',
       s: 'Vous avez déjà un site',
@@ -685,6 +647,14 @@ const E_COPY = {
       badge: 'Clé en main',
       feats: ['Du nom de domaine à la mise en ligne', 'Maquette validée avant la construction', 'Parfait sur téléphone']
     }, {
+      t: 'Référencement',
+      s: 'On ne vous trouve pas sur Google',
+      d: 'Je complète votre fiche Google, je corrige vos coordonnées dans les annuaires et je mets en place une façon simple de demander des avis à vos clients.',
+      from: 'dès 290 €',
+      format: 'Référencement · dès 290 €',
+      cta: 'Demander un devis',
+      feats: ['Fiche Google complétée', 'Coordonnées corrigées dans les annuaires', 'Aucune promesse de première place : personne ne peut la garantir']
+    }, {
       t: 'Application',
       s: 'Un outil sur mesure',
       d: 'Prise de rendez-vous, espace client, outil interne : un outil pensé pour votre façon de travailler.',
@@ -700,39 +670,39 @@ const E_COPY = {
   },
   process: {
     eyebrow: 'Méthode',
-    title: 'Quatre étapes, zéro mauvaise surprise.',
+    title: 'Quatre étapes, du premier échange à la mise en ligne.',
+    delay: 'Délai indicatif : 14 jours ouvrés, une fois vos textes, photos et accès reçus.',
     steps: [{
       n: '1',
       t: 'On en parle',
-      d: '30 minutes, par téléphone, en visio ou autour d’un café à Clamart. Vous repartez avec un devis et une date de livraison.',
-      when: 'Jour 1'
+      d: '30 minutes, par téléphone, en visio ou autour d’un café à Clamart. Vous repartez avec un devis et un délai indicatif.'
     }, {
       n: '2',
       t: 'La maquette',
-      d: 'Je vous montre à quoi ressemblera votre site avant de le construire. Vous validez, j’ajuste.',
-      when: 'Jours 2 à 6'
+      d: 'Je vous montre à quoi ressemblera votre site avant de le construire. Vous validez, j’ajuste.'
     }, {
       n: '3',
       t: 'La construction',
-      d: 'Je construis le site : rapide, sécurisé, parfait sur téléphone.',
-      when: 'Jours 7 à 12'
+      d: 'Je construis le site : rapide, sécurisé, facile à lire sur téléphone.'
     }, {
       n: '4',
       t: 'La mise en ligne',
-      d: 'Je mets le site en ligne à votre nom et je vous montre comment il marche. Je reste joignable ensuite.',
-      when: 'Jours 13 et 14'
+      d: 'Je mets le site en ligne à votre nom et je vous montre comment il marche. Je reste joignable ensuite.'
     }]
   },
   travaux: {
     eyebrow: 'Exemples',
     title: 'Six exemples à parcourir.',
+    demo: 'Concept de démonstration',
+    open: 'Voir le site',
     note: 'Ce sont des concepts de démonstration, pas des commandes de clients : de vrais sites, navigables, pour voir concrètement ce que je peux faire pour vous.',
     all: 'Voir toute la galerie'
   },
   maintenance: {
     eyebrow: 'Suivi',
     title: 'Le site est en ligne. Et ensuite ?',
-    sub: 'Trois forfaits pour rester tranquille. Sans engagement, résiliable à tout moment.',
+    sub: 'Trois forfaits pour rester tranquille. Sans engagement, résiliables à tout moment avec 30 jours de préavis.',
+    without: 'Sans forfait, le nom de domaine et l’hébergement sont à votre nom : vous les réglez directement et je vous remets les accès.',
     tiers: [{
       tag: 'Sérénité',
       badge: 'L’essentiel',
@@ -748,17 +718,24 @@ const E_COPY = {
       featured: true
     }, {
       tag: 'Croissance',
-      badge: 'Visibilité Google',
-      t: 'Pour être trouvé plus souvent.',
-      d: 'Tout Évolution, plus un article par mois rédigé pour Google, le suivi de vos positions et mes recommandations.',
+      badge: 'Suivi Google',
+      t: 'Pour suivre votre présence sur Google.',
+      d: 'Tout Évolution, plus une page ou un article par mois sur une question que vos clients se posent, et un point mensuel sur vos positions Google.',
       price: '99'
     }],
     cta: 'En parler'
   },
+  avis: {
+    eyebrow: 'Avis',
+    title: 'Ce que mes clients en disent.',
+    note: 'Des avis de clients dont j’ai réalisé le projet, favorables ou non.',
+    rules: 'Comment ils sont publiés',
+    leave: 'Laisser un avis'
+  },
   faq: {
     eyebrow: 'Questions fréquentes',
     title: 'Les questions qu’on me pose.',
-    items: [['C’est fait pour qui, exactement ?', 'Pour les indépendants dont le métier mérite mieux qu’une fiche Google : praticiens du bien-être (ostéos, sophrologues, coachs…), artisans, restaurateurs, professions libérales.'], ['En quoi c’est différent d’un Wix ou d’un Squarespace ?', 'Avec un éditeur grand public, vous payez un abonnement à vie pour un site souvent lent, qui ressemble à mille autres. Je vous livre un site sur mesure, rapide, à votre image, et dont vous êtes propriétaire.'], ['14 jours, c’est sérieux ?', 'Oui, pour une refonte ou une création classique, à condition que vous me fournissiez les textes, photos et accès en début de projet. Si la collecte traîne, le compteur ne court pas. Je vous préviens d’office en cas de retard.'], ['Je n’ai ni logo ni photos. C’est bloquant ?', 'Non. Je compose avec ce que vous avez et je vous oriente vers des solutions simples pour le reste (séance photo locale, logo simple). Je ne vous laisse pas seul.'], ['Pourrai-je modifier le site moi-même ?', 'Selon le projet, je peux prévoir un espace simple pour modifier vous-même textes, photos, horaires et tarifs. Sinon, je fais les modifications pour vous avec un forfait de suivi.'], ['Qui gère l’hébergement et le nom de domaine ?', 'Moi. Je commande le nom de domaine à votre nom (vous en restez propriétaire) et je m’occupe de l’hébergement. Vous n’avez rien de technique à gérer.'], ['Le référencement Google est-il garanti ?', 'Personne ne peut le garantir honnêtement. Ce que je garantis, c’est une base saine : pages rapides, structure propre, textes bien organisés. Le reste se construit dans la durée, avec le forfait Croissance.'], ['Et si je ne suis pas satisfait ?', 'Un aller-retour de corrections est compris à chaque étape (maquette, construction). Au-delà, j’ajuste sans facturer si la cause vient de moi. Mon objectif : que vous soyez fier de votre site.']]
+    items: [['C’est fait pour qui, exactement ?', 'Pour les indépendants dont le métier mérite mieux qu’une fiche Google : praticiens du bien-être (ostéos, sophrologues, coachs…), artisans, restaurateurs, professions libérales.'], ['En quoi c’est différent d’un Wix ou d’un Squarespace ?', 'Avec ces outils, vous construisez le site vous-même, en général avec un abonnement. Ici, je le fais pour vous, sur mesure, et il vous appartient.'], ['Je n’ai ni logo ni photos. C’est bloquant ?', 'Non. Je compose avec ce que vous avez et je vous oriente vers des solutions simples pour le reste (séance photo locale, logo simple). Je ne vous laisse pas seul.'], ['Pourrai-je modifier le site moi-même ?', 'Selon le projet, je peux prévoir un espace simple pour modifier vous-même textes, photos, horaires et tarifs. Sinon, je fais les modifications pour vous avec un forfait de suivi.'], ['Qui gère l’hébergement et le nom de domaine ?', 'Le nom de domaine est toujours à votre nom. Avec un forfait de suivi, je m’occupe de l’hébergement et vous n’avez rien de technique à gérer. Sans forfait, l’hébergement est aussi à votre nom : vous le réglez directement et je vous remets les accès.'], ['Le référencement Google est-il garanti ?', 'Personne ne peut le garantir honnêtement. Je livre une base saine : pages rapides, structure propre, textes bien organisés. Le reste se construit dans la durée.'], ['Et si je ne suis pas satisfait ?', 'Un aller-retour de corrections est compris à chaque étape (maquette, construction). Au-delà, j’ajuste sans facturer si la cause vient de moi. Mon objectif : que vous soyez fier de votre site.']]
   },
   contact: {
     eyebrow: 'Contact',
@@ -771,9 +748,10 @@ const E_COPY = {
       activite: 'Votre activité',
       activitePlaceholder: 'ostéopathe, ébéniste, restaurateur…',
       format: 'Type de projet',
-      message: 'Quelques mots sur le projet'
+      message: 'Quelques mots sur le projet',
+      optional: '(facultatif)'
     },
-    formats: ['Je ne sais pas encore', 'Refonte · dès 890 €', 'Création · dès 890 €', 'Application · sur devis', 'Forfait de suivi'],
+    formats: ['Je ne sais pas encore', 'Refonte · dès 890 €', 'Création · dès 890 €', 'Référencement · dès 290 €', 'Application · sur devis', 'Forfait de suivi'],
     rgpd: 'En envoyant ce formulaire vous acceptez que vos données soient utilisées uniquement pour répondre à votre demande. Aucun envoi commercial.',
     send: 'Envoyer ma demande',
     zone: 'Clamart · Hauts-de-Seine · Paris — et à distance partout en France',
@@ -782,7 +760,7 @@ const E_COPY = {
     book: 'Réserver un créneau'
   },
   footer: {
-    blurb: 'Sites web sur mesure pour praticiens, artisans et restaurateurs indépendants. Basé à Clamart (92), j’interviens en Île-de-France et à distance partout en France.',
+    blurb: 'Sites web sur mesure et référencement Google pour praticiens, artisans et restaurateurs indépendants. Basé à Clamart (92), j’interviens en Île-de-France et à distance partout en France.',
     navCol: 'Navigation',
     legalCol: 'Légal',
     legalLinks: [['Mentions légales', 'mentions-legales.html'], ['Politique de confidentialité', 'confidentialite.html'], ['Conditions générales de vente', 'cgv.html']],
@@ -873,7 +851,7 @@ function ContactForm({
         color: E_INV_INK,
         letterSpacing: '-.015em'
       }
-    }, "Merci. Je reviens vers vous sous 24 h."), /*#__PURE__*/React.createElement("p", {
+    }, "Merci. Je reviens vers vous sous 24 h ouvr\xE9es."), /*#__PURE__*/React.createElement("p", {
       style: {
         margin: 0,
         fontSize: 15,
@@ -931,8 +909,7 @@ function ContactForm({
     id: 'activite',
     label: t.contact.fields.activite,
     type: 'text',
-    placeholder: t.contact.fields.activitePlaceholder,
-    required: true
+    placeholder: t.contact.fields.activitePlaceholder
   }].map(f => /*#__PURE__*/React.createElement("label", {
     key: f.id,
     style: {
@@ -941,7 +918,7 @@ function ContactForm({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: E_LABEL
-  }, f.label), /*#__PURE__*/React.createElement("input", {
+  }, f.label, !f.required && ` ${t.contact.fields.optional}`), /*#__PURE__*/React.createElement("input", {
     type: f.type,
     name: f.id,
     placeholder: f.placeholder,
@@ -979,10 +956,9 @@ function ContactForm({
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: E_LABEL
-  }, t.contact.fields.message), /*#__PURE__*/React.createElement("textarea", {
+  }, t.contact.fields.message, " ", t.contact.fields.optional), /*#__PURE__*/React.createElement("textarea", {
     name: "message",
     rows: 4,
-    required: true,
     style: {
       ...E_FIELD,
       resize: 'vertical'
@@ -1158,11 +1134,207 @@ function useIsMobile(bp = 768) {
   return m;
 }
 
+// ─── Mur des exemples ────────────────────────────────────────────────────────
+// Une rue de six façades en perspective. La scène reste fixe à l'écran pendant
+// que la page défile, et la rue avance d'une façade par « pas » (--pas, en CSS).
+const MUR = ['lacombe', 'brasa', 'lune', 'comptoir', 'marchand', 'petrin'].map(id => CP_PROJECTS.find(p => p.id === id)).filter(Boolean);
+const MUR_HAUTEURS = [100, 91, 97, 88, 100, 93]; // % : des façades inégales, comme dans une rue
+
+const MUR_LARGE = '(min-width: 768px) and (min-aspect-ratio: 1001/1000)'; // ailleurs : captures téléphone
+
+function Facade({
+  p,
+  h,
+  eager,
+  onFocus
+}) {
+  const src = (f, w) => `img/concept-${p.id}-${f}-${w}.webp ${w}w`;
+  return /*#__PURE__*/React.createElement("a", {
+    className: "cp-mur-facade",
+    href: p.href,
+    onFocus: onFocus,
+    style: {
+      '--h': h,
+      background: p.bg
+    },
+    "aria-label": `${p.name}, ${typeof p.metier === 'string' ? p.metier : 'Psychologue, Paris 11e'} : voir le site de démonstration`
+  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
+    media: MUR_LARGE,
+    sizes: "65vw",
+    srcSet: `${src('ordinateur', 1280)}, ${src('ordinateur', 1920)}`
+  }), /*#__PURE__*/React.createElement("img", {
+    src: `img/concept-${p.id}-telephone-400.webp`,
+    sizes: "72vw",
+    srcSet: `${src('telephone', 400)}, ${src('telephone', 780)}`,
+    alt: "",
+    draggable: "false",
+    decoding: "async",
+    loading: eager ? 'eager' : 'lazy'
+  })));
+}
+function MurExemples({
+  t
+}) {
+  const piste = useRef(null),
+    scene = useRef(null),
+    bande = useRef(null),
+    trait = useRef(null);
+  const [actif, setActif] = useState(0);
+  const [proche, setProche] = useState(false); // charge les images un peu avant l'arrivée
+  const [calme] = useState(() => !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const n = MUR.length - 1;
+  useEffect(() => {
+    if (calme) return;
+    let raf = 0;
+    const dessine = () => {
+      raf = 0;
+      const el = piste.current;
+      if (!el || !bande.current) return;
+      const r = el.getBoundingClientRect(),
+        vh = window.innerHeight;
+      if (r.top < vh * 2) setProche(true);
+      if (r.top > vh || r.bottom < 0) return;
+      const haut = parseFloat(getComputedStyle(scene.current).top) || 0;
+      const course = el.offsetHeight - scene.current.offsetHeight;
+      const av = Math.min(1, Math.max(0, (haut - r.top) / course)) * n;
+      const k = Math.min(n - 1, Math.floor(av)),
+        f = av - k;
+      const pos = k + f * f * (3 - 2 * f); // courte pause sur chaque façade
+      const fac = bande.current.children,
+        large = bande.current.offsetWidth;
+      const bord = i => large - fac[i].offsetLeft - fac[i].offsetWidth;
+      const x = bord(k) + (bord(k + 1) - bord(k)) * (pos - k);
+      const tel = !window.matchMedia(MUR_LARGE).matches;
+      // La rue avance ; en même temps le point de vue glisse vers le centre,
+      // pour que la dernière façade ne laisse pas un grand vide à gauche.
+      const recul = pos / n * window.innerWidth * (tel ? 0.2 : 0.26);
+      bande.current.style.transform = `translateX(${-recul}px) rotateY(${tel ? -26 : -30}deg) translateX(${x}px)`;
+      for (let i = 0; i < fac.length; i++) fac[i].style.opacity = i < pos - 1.25 ? 0 : 1; // hors écran, mais toujours atteignable au clavier
+      trait.current.style.transform = `scaleX(${(pos + 1) / (n + 1)})`;
+      setActif(Math.round(pos));
+    };
+    const demande = () => {
+      if (!raf) raf = requestAnimationFrame(dessine);
+    };
+    dessine();
+    window.addEventListener('scroll', demande, {
+      passive: true
+    });
+    window.addEventListener('resize', demande);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', demande);
+      window.removeEventListener('resize', demande);
+    };
+  }, [calme]);
+
+  // Au clavier : la page se place sur la façade qui reçoit le focus.
+  const auFocus = i => e => {
+    if (!e.currentTarget.matches(':focus-visible')) return;
+    const el = piste.current,
+      course = el.offsetHeight - scene.current.offsetHeight;
+    const haut = parseFloat(getComputedStyle(scene.current).top) || 0;
+    scene.current.scrollLeft = 0;
+    window.scrollTo({
+      top: el.getBoundingClientRect().top + window.scrollY - haut + course * i / n,
+      behavior: 'instant'
+    });
+  };
+  if (calme) {
+    return /*#__PURE__*/React.createElement("ul", {
+      className: "cp-mur-plat"
+    }, MUR.map(p => /*#__PURE__*/React.createElement("li", {
+      key: p.id
+    }, /*#__PURE__*/React.createElement(Facade, {
+      p: p,
+      h: 100
+    }), /*#__PURE__*/React.createElement("div", {
+      style: {
+        marginTop: 12,
+        fontFamily: E_SERIF,
+        fontWeight: 500,
+        fontSize: 22
+      }
+    }, p.name), /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontSize: 14.5,
+        color: E_INK_SOFT
+      }
+    }, p.metier, " \xB7 ", t.demo))));
+  }
+  const p = MUR[actif];
+  return /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur",
+    ref: piste,
+    style: {
+      '--n': n
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-scene",
+    ref: scene
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-rue"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-bande",
+    ref: bande
+  }, MUR.map((q, i) => /*#__PURE__*/React.createElement(Facade, {
+    key: q.id,
+    p: q,
+    h: MUR_HAUTEURS[i],
+    eager: proche,
+    onFocus: auFocus(i)
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-pied",
+    style: {
+      background: E_BG_2
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-trait",
+    ref: trait
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-legende",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontSize: 14.5,
+      color: E_INK_SOFT,
+      fontVariantNumeric: 'tabular-nums',
+      whiteSpace: 'nowrap'
+    }
+  }, actif + 1, " / ", n + 1), /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cp-mur-nom",
+    style: {
+      fontFamily: E_SERIF
+    }
+  }, p.name), /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 3,
+      fontSize: 14.5,
+      lineHeight: 1.4,
+      color: E_INK_SOFT
+    }
+  }, p.metier, " \xB7 ", t.demo)), /*#__PURE__*/React.createElement("a", {
+    href: p.href,
+    tabIndex: -1,
+    style: {
+      color: E_TERRA,
+      fontSize: 15.5,
+      fontWeight: 600,
+      whiteSpace: 'nowrap',
+      padding: '12px 0',
+      textUnderlineOffset: 5
+    }
+  }, t.open)))));
+}
+
 // ════════════════════════════════════════════════════════════════════════════
 function DirectionEditorial() {
-  const [theme, setTheme] = useState('light');
-  const [hoverIdx, setHoverIdx] = useState(-1);
-  const [travauxFam, setTravauxFam] = useState('sante'); // 'sante' | 'resto' — switches the Travaux view
+  const theme = 'light';
   const isMobile = useIsMobile();
   const [logoClicks, setLogoClicks] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1277,16 +1449,6 @@ function DirectionEditorial() {
       window.removeEventListener('resize', onScroll);
     };
   }, [isMobile]);
-
-  // When the Travaux family is switched, React mounts brand-new cards that the
-  // one-shot observer above never saw — so reveal them explicitly here. Without
-  // this, the switched-in family stays invisible (opacity:0).
-  useEffect(() => {
-    if (!wrapRef.current) return;
-    const grid = wrapRef.current.querySelector('#cp-travaux-grid');
-    if (!grid) return;
-    grid.querySelectorAll('[data-cp-anim]').forEach(el => el.classList.add('cp-in'));
-  }, [travauxFam]);
   const onLogo = () => {
     const next = logoClicks + 1;
     if (next >= 7) {
@@ -1348,10 +1510,7 @@ function DirectionEditorial() {
       alignItems: 'center',
       gap: 14
     }
-  }, /*#__PURE__*/React.createElement(ThemeToggle, {
-    theme: theme,
-    setTheme: setTheme
-  }), /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     ref: menuBtnRef,
     "aria-label": menuOpen ? 'Fermer le menu' : 'Ouvrir le menu',
@@ -1448,10 +1607,7 @@ function DirectionEditorial() {
       borderRadius: 99,
       fontWeight: 500
     }
-  }, item.label)))), /*#__PURE__*/React.createElement(ThemeToggle, {
-    theme: theme,
-    setTheme: setTheme
-  }), /*#__PURE__*/React.createElement(Magnetic, {
+  }, item.label)))), /*#__PURE__*/React.createElement(Magnetic, {
     strength: 0.18
   }, /*#__PURE__*/React.createElement("a", {
     "data-cp-hot": true,
@@ -1719,198 +1875,72 @@ function DirectionEditorial() {
       alignItems: 'flex-start',
       gap: 8
     }
-  }, /*#__PURE__*/React.createElement(Check, null), " ", r)))), /*#__PURE__*/React.createElement("div", {
-    "data-cp-anim-hero": true,
-    className: "cp-pop",
+  }, /*#__PURE__*/React.createElement(Check, null), " ", r)))))), /*#__PURE__*/React.createElement("div", {
     style: {
-      marginTop: isMobile ? 40 : 64,
-      '--cp-d': '350ms'
+      borderTop: `1px solid ${E_LINE}`,
+      borderBottom: `1px solid ${E_LINE}`,
+      background: E_BG_2
+    }
+  }, /*#__PURE__*/React.createElement("section", {
+    id: "travaux",
+    className: "cp-travaux",
+    style: {
+      padding: isMobile ? '44px 18px 0' : '56px 56px 0'
     }
   }, /*#__PURE__*/React.createElement("div", {
-    "data-cp-tilt": isMobile ? '10' : '18',
-    onMouseMove: cpDepth,
-    onMouseLeave: cpDepthOff,
+    style: E_WRAP
+  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.travaux.eyebrow), /*#__PURE__*/React.createElement("h2", {
+    className: "cp-wipe",
+    "data-cp-anim": true,
     style: {
-      position: 'relative',
-      overflow: 'hidden',
-      transformOrigin: 'center top',
-      background: E_TERRA_SOFT,
-      borderRadius: isMobile ? 24 : 36,
-      padding: isMobile ? '20px 16px 0' : '56px 56px 0',
-      display: 'flex',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "cp-depth",
-    style: {
-      '--cp-dx': '-8px',
-      '--cp-dy': '-5px',
-      width: '100%',
-      maxWidth: 860,
-      background: E_CARD_BG,
-      borderRadius: isMobile ? '14px 14px 0 0' : '18px 18px 0 0',
-      overflow: 'hidden',
-      boxShadow: '0 30px 80px -20px rgba(16,24,40,.35)'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 7,
-      padding: isMobile ? '9px 12px' : '12px 16px',
-      borderBottom: `1px solid ${E_LINE}`
-    }
-  }, [0, 1, 2].map(k => /*#__PURE__*/React.createElement("span", {
-    key: k,
-    style: {
-      width: 9,
-      height: 9,
-      borderRadius: 99,
-      background: E_LINE
-    }
-  })), /*#__PURE__*/React.createElement("span", {
-    style: {
-      marginLeft: 10,
-      flex: 1,
-      padding: '5px 13px',
-      borderRadius: 99,
-      background: E_CARD,
-      fontSize: 12,
-      color: E_INK_SOFT
-    }
-  }, "cabinet-lacombe.fr")), /*#__PURE__*/React.createElement("div", {
-    style: {
-      aspectRatio: isMobile ? '4 / 3.3' : '16 / 8.6',
-      overflow: 'hidden',
-      background: '#f8f6f1'
-    }
-  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
-    srcSet: "img/demo-lacombe-ordinateur.webp",
-    type: "image/webp"
-  }), /*#__PURE__*/React.createElement("img", {
-    fetchpriority: "high",
-    src: "img/demo-lacombe-ordinateur.jpg",
-    alt: "Aper\xE7u du site de d\xE9monstration Cabinet Lacombe sur ordinateur",
-    width: "960",
-    height: "1950",
-    style: {
-      display: 'block',
-      width: '100%',
-      height: 'auto',
-      '--cp-scroll': '-67%',
-      animation: 'cp-screen-scroll 16s ease-in-out 1.2s infinite alternate'
-    }
-  })))), !isMobile && /*#__PURE__*/React.createElement("div", {
-    "data-cp-parallax": "-0.14",
-    style: {
-      position: 'absolute',
-      left: 40,
-      bottom: 56,
-      width: 250
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "cp-depth",
-    style: {
-      '--cp-dx': '18px',
-      '--cp-dy': '12px',
-      background: E_CARD_BG,
-      borderRadius: 20,
-      padding: 20,
-      border: `1px solid ${E_LINE}`,
-      boxShadow: '0 20px 50px -12px rgba(16,24,40,.35)',
-      display: 'grid',
-      gap: 12
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 12.5,
+      margin: 0,
+      fontFamily: E_SERIF,
       fontWeight: 500,
-      color: E_INK_SOFT
+      fontSize: 52,
+      lineHeight: 1.1,
+      letterSpacing: '-.015em'
     }
-  }, t.hero.quote.label), /*#__PURE__*/React.createElement("div", {
+  }, t.travaux.title), /*#__PURE__*/React.createElement("p", {
+    "data-cp-anim": true,
+    className: "cp-reveal",
     style: {
-      fontFamily: E_DISPLAY,
-      fontSize: 30,
-      fontWeight: 600,
-      letterSpacing: '-.03em',
-      color: E_INK
+      margin: '18px 0 0',
+      color: E_INK_SOFT,
+      maxWidth: 620,
+      fontSize: isMobile ? 15.5 : 17,
+      lineHeight: 1.6
     }
-  }, t.hero.quote.price), /*#__PURE__*/React.createElement("div", {
+  }, t.travaux.note))), /*#__PURE__*/React.createElement(MurExemples, {
+    t: t.travaux
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
-      height: 1,
-      background: E_LINE
+      padding: isMobile ? '28px 18px 64px' : '40px 56px 96px',
+      textAlign: 'center'
     }
-  }), t.hero.quote.rows.map(([a, b]) => /*#__PURE__*/React.createElement("div", {
-    key: a,
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "portfolio/",
     style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      gap: 10,
-      fontSize: 13.5
+      padding: '14px 24px',
+      borderRadius: 99,
+      background: E_CARD_BG,
+      color: E_INK,
+      border: `1px solid ${E_LINE}`,
+      fontSize: 15,
+      fontWeight: 500,
+      textDecoration: 'none',
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 10
     }
-  }, /*#__PURE__*/React.createElement("span", {
+  }, t.travaux.all, " ", /*#__PURE__*/React.createElement("span", {
+    className: "cp-arrow"
+  }, "\u2192")))), /*#__PURE__*/React.createElement("section", {
+    "aria-label": "Ma fa\xE7on de travailler",
     style: {
-      color: E_INK_SOFT
-    }
-  }, a), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontWeight: 600,
-      color: E_INK
-    }
-  }, b))))), /*#__PURE__*/React.createElement("div", {
-    "data-cp-parallax": isMobile ? '-0.05' : '-0.18',
-    style: {
-      position: 'absolute',
-      right: isMobile ? 14 : 56,
-      bottom: isMobile ? -18 : -24,
-      width: isMobile ? 92 : 190
+      padding: isMobile ? '56px 18px' : '88px 56px'
     }
   }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      animation: 'cp-float 6s ease-in-out infinite'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "cp-depth",
-    style: {
-      '--cp-dx': '26px',
-      '--cp-dy': '16px',
-      borderRadius: isMobile ? 18 : 30,
-      padding: isMobile ? 4 : 7,
-      background: '#141b27',
-      boxShadow: '0 30px 60px -22px rgba(16,24,40,.6)'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      borderRadius: isMobile ? 14 : 23,
-      overflow: 'hidden',
-      aspectRatio: '780 / 1688',
-      background: '#f8f6f1'
-    }
-  }, /*#__PURE__*/React.createElement("picture", null, /*#__PURE__*/React.createElement("source", {
-    srcSet: "img/demo-lacombe-telephone.webp",
-    type: "image/webp"
-  }), /*#__PURE__*/React.createElement("img", {
-    src: "img/demo-lacombe-telephone.jpg",
-    alt: "Le m\xEAme site sur t\xE9l\xE9phone",
-    width: "780",
-    height: "1688",
-    style: {
-      display: 'block',
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-      objectPosition: 'top'
-    }
-  }))))))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 12,
-      fontSize: 12.5,
-      color: E_INK_SOFT
-    }
-  }, t.hero.caption)), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: isMobile ? 40 : 72
-    }
+    style: E_WRAP
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
@@ -1946,7 +1976,7 @@ function DirectionEditorial() {
       lineHeight: 1.5,
       color: E_INK_SOFT
     }
-  }, b)))))))), /*#__PURE__*/React.createElement("section", {
+  }, b))))))), /*#__PURE__*/React.createElement("section", {
     id: "apropos",
     style: {
       padding: '110px 56px',
@@ -2165,7 +2195,7 @@ function DirectionEditorial() {
     style: {
       marginTop: isMobile ? 28 : 48,
       display: 'grid',
-      gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr 1fr',
+      gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
       gap: isMobile ? 14 : 20
     }
   }, t.services.cards.map((c, i) => {
@@ -2333,7 +2363,99 @@ function DirectionEditorial() {
       lineHeight: 1.55,
       color: E_INK_SOFT
     }
-  }, t.services.footnote)))), /*#__PURE__*/React.createElement("section", {
+  }, t.services.footnote)))), E_AVIS.length > 0 && /*#__PURE__*/React.createElement("section", {
+    id: "avis",
+    style: {
+      padding: '110px 56px',
+      background: E_BG_2,
+      borderTop: `1px solid ${E_LINE}`,
+      borderBottom: `1px solid ${E_LINE}`
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: E_WRAP
+  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.avis.eyebrow), /*#__PURE__*/React.createElement("h2", {
+    className: "cp-wipe",
+    "data-cp-anim": true,
+    style: {
+      margin: 0,
+      fontFamily: E_SERIF,
+      fontWeight: 500,
+      maxWidth: 720,
+      fontSize: 52,
+      lineHeight: 1.1,
+      letterSpacing: '-.015em'
+    }
+  }, t.avis.title), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: '18px 0 0',
+      color: E_INK_SOFT,
+      fontSize: isMobile ? 15.5 : 17,
+      lineHeight: 1.6
+    }
+  }, t.avis.note, " ", /*#__PURE__*/React.createElement("a", {
+    href: "avis.html#regles",
+    style: {
+      color: E_TERRA
+    }
+  }, t.avis.rules)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'grid',
+      gap: isMobile ? 12 : 20,
+      marginTop: isMobile ? 28 : 44,
+      alignItems: 'start',
+      gridTemplateColumns: isMobile || E_AVIS.length === 1 ? 'minmax(0, 820px)' : '1fr 1fr'
+    }
+  }, E_AVIS.map((a, i) => /*#__PURE__*/React.createElement("figure", {
+    key: a.nom + a.publie,
+    "data-cp-anim": true,
+    className: "cp-reveal",
+    style: {
+      margin: 0,
+      padding: isMobile ? 22 : 32,
+      background: E_CARD_BG,
+      border: `1px solid ${E_LINE}`,
+      borderRadius: 24,
+      '--cp-d': `${Math.min(i, 3) * 80}ms`
+    }
+  }, /*#__PURE__*/React.createElement("blockquote", {
+    style: {
+      margin: 0,
+      fontFamily: E_SERIF,
+      fontSize: isMobile ? 19 : 22,
+      lineHeight: 1.5,
+      whiteSpace: 'pre-line'
+    }
+  }, "\xAB ", a.texte, " \xBB"), /*#__PURE__*/React.createElement("figcaption", {
+    style: {
+      marginTop: 22,
+      fontSize: 15,
+      lineHeight: 1.5
+    }
+  }, /*#__PURE__*/React.createElement("strong", {
+    style: {
+      fontWeight: 600
+    }
+  }, a.nom), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: E_INK_SOFT
+    }
+  }, a.activite), /*#__PURE__*/React.createElement("div", {
+    style: {
+      color: E_INK_SOFT,
+      fontSize: 13.5,
+      marginTop: 6
+    }
+  }, "Projet livr\xE9 en ", a.livre, " \xB7 avis publi\xE9 en ", a.publie))))), /*#__PURE__*/React.createElement("a", {
+    href: "avis.html",
+    style: {
+      color: E_TERRA,
+      fontSize: 15,
+      fontWeight: 500,
+      display: 'inline-block',
+      padding: '13px 0',
+      marginTop: 16
+    }
+  }, t.avis.leave))), /*#__PURE__*/React.createElement("section", {
     id: "methode",
     style: {
       padding: '110px 56px'
@@ -2420,15 +2542,9 @@ function DirectionEditorial() {
     style: {
       marginTop: isMobile ? 0 : 24
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h3", {
     style: {
-      fontSize: 13,
-      fontWeight: 500,
-      color: E_TERRA
-    }
-  }, s.when), /*#__PURE__*/React.createElement("h3", {
-    style: {
-      margin: '6px 0 0',
+      margin: isMobile ? '8px 0 0' : 0,
       fontFamily: E_DISPLAY,
       fontWeight: 600,
       fontSize: isMobile ? 20 : 22,
@@ -2441,269 +2557,14 @@ function DirectionEditorial() {
       lineHeight: 1.55,
       color: E_INK_SOFT
     }
-  }, s.d))))))), /*#__PURE__*/React.createElement("section", {
-    id: "travaux",
+  }, s.d))))), /*#__PURE__*/React.createElement("p", {
     style: {
-      padding: '110px 56px',
-      borderTop: `1px solid ${E_LINE}`,
-      borderBottom: `1px solid ${E_LINE}`,
-      background: E_BG_2
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: E_WRAP
-  }, /*#__PURE__*/React.createElement(Eyebrow, null, t.travaux.eyebrow), /*#__PURE__*/React.createElement("h2", {
-    className: "cp-wipe",
-    "data-cp-anim": true,
-    style: {
-      margin: 0,
-      fontFamily: E_SERIF,
+      margin: isMobile ? '30px 0 0' : '44px 0 0',
+      fontSize: 16,
       fontWeight: 500,
-      fontSize: 52,
-      lineHeight: 1.1,
-      letterSpacing: '-.015em'
+      lineHeight: 1.55
     }
-  }, t.travaux.title), /*#__PURE__*/React.createElement("p", {
-    "data-cp-anim": true,
-    className: "cp-reveal",
-    style: {
-      margin: '18px 0 0',
-      color: E_INK_SOFT,
-      maxWidth: 620,
-      fontSize: isMobile ? 15.5 : 17,
-      lineHeight: 1.6
-    }
-  }, t.travaux.note), /*#__PURE__*/React.createElement("div", {
-    "data-cp-anim": true,
-    className: "cp-reveal",
-    role: "group",
-    "aria-label": "Filtrer les exemples par famille de m\xE9tier",
-    style: {
-      display: 'inline-flex',
-      gap: 4,
-      padding: 5,
-      borderRadius: 99,
-      background: E_CARD_BG,
-      border: `1px solid ${E_LINE}`,
-      margin: isMobile ? '26px 0 32px' : '34px 0 56px',
-      maxWidth: '100%'
-    }
-  }, [['sante', 'Santé'], ['resto', isMobile ? 'Restauration' : 'Restauration & commerce']].map(([fam, label]) => {
-    const active = travauxFam === fam;
-    return /*#__PURE__*/React.createElement("button", {
-      key: fam,
-      type: "button",
-      "aria-pressed": active,
-      onClick: () => setTravauxFam(fam),
-      style: {
-        fontFamily: 'inherit',
-        fontSize: isMobile ? 14 : 15,
-        fontWeight: 500,
-        cursor: 'pointer',
-        padding: isMobile ? '13px 18px' : '12px 22px',
-        borderRadius: 99,
-        border: 0,
-        background: active ? E_INK : 'transparent',
-        color: active ? E_BG : E_INK_SOFT
-      }
-    }, label);
-  })), /*#__PURE__*/React.createElement("div", {
-    id: "cp-travaux-grid",
-    style: {
-      display: 'grid',
-      gap: isMobile ? 40 : 80
-    }
-  }, (CP_PROJECTS.filter(p => p.fam === travauxFam).length > 0 ? CP_PROJECTS.filter(p => p.fam === travauxFam) : CP_PROJECTS).map((p, i) => {
-    const flip = i % 2 === 1 && !isMobile;
-    const isHover = hoverIdx === i;
-    return /*#__PURE__*/React.createElement("div", {
-      key: p.id,
-      "data-cp-anim": true,
-      className: flip ? 'cp-slide-r' : 'cp-slide-l',
-      onMouseEnter: () => setHoverIdx(i),
-      onMouseLeave: () => setHoverIdx(-1),
-      style: {
-        display: 'grid',
-        gridTemplateColumns: isMobile ? '1fr' : flip ? '1fr 1.3fr' : '1.3fr 1fr',
-        gap: isMobile ? 18 : 56,
-        alignItems: 'center'
-      }
-    }, /*#__PURE__*/React.createElement("a", {
-      href: p.href,
-      "aria-label": `Voir le concept ${p.name}`,
-      style: {
-        order: flip ? 2 : 1,
-        position: 'relative',
-        display: 'block',
-        textDecoration: 'none',
-        transform: isHover ? `perspective(1400px) rotateY(${flip ? -3 : 3}deg) rotateX(2deg) translateY(-8px)` : 'perspective(1400px) rotateY(0) rotateX(0) translateY(0)',
-        transition: 'transform .6s cubic-bezier(.2,.7,.3,1)',
-        cursor: 'pointer'
-      }
-    }, /*#__PURE__*/React.createElement(BrowserMock, {
-      url: p.url,
-      accent: p.accent,
-      bg: p.bg,
-      style: {
-        width: '100%'
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        aspectRatio: '16 / 10',
-        overflow: 'hidden',
-        position: 'relative',
-        background: p.bg
-      }
-    }, isMobile ?
-    /*#__PURE__*/
-    /* Téléphone : carte légère (on ne charge pas 6 sites entiers). */
-    React.createElement("div", {
-      style: {
-        position: 'absolute',
-        inset: 0,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 10,
-        padding: 24,
-        textAlign: 'center',
-        background: p.bg
-      }
-    }, /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontFamily: 'Spectral, serif',
-        fontSize: 'clamp(28px, 7vw, 40px)',
-        lineHeight: 1,
-        color: p.accent
-      }
-    }, p.name), /*#__PURE__*/React.createElement("div", {
-      style: {
-        fontSize: 12,
-        fontWeight: 500,
-        color: p.accent,
-        opacity: 0.82
-      }
-    }, p.type.fr.replace('Concept · ', '')), /*#__PURE__*/React.createElement("div", {
-      style: {
-        marginTop: 6,
-        fontSize: 12,
-        fontWeight: 500,
-        color: p.accent,
-        border: `1px solid ${p.accent}`,
-        borderRadius: 99,
-        padding: '6px 14px',
-        opacity: 0.9
-      }
-    }, "Voir le site \u2192")) :
-    /*#__PURE__*/
-    /* Ordinateur : aperçu réel du site, réduit pour tenir dans le cadre. */
-    React.createElement("iframe", {
-      src: p.href,
-      title: `Aperçu du site ${p.name}`,
-      "aria-hidden": "true",
-      tabIndex: -1,
-      scrolling: "no",
-      loading: "lazy",
-      style: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '250%',
-        height: '250%',
-        transform: 'scale(0.4)',
-        transformOrigin: 'top left',
-        border: 0,
-        pointerEvents: 'none'
-      }
-    }))), /*#__PURE__*/React.createElement("span", {
-      style: {
-        position: 'absolute',
-        bottom: 16,
-        left: 16,
-        background: '#192230',
-        color: '#f5f6f8',
-        fontSize: 11.5,
-        fontWeight: 500,
-        padding: '5px 11px',
-        borderRadius: 99
-      }
-    }, "Concept de d\xE9monstration")), /*#__PURE__*/React.createElement("div", {
-      style: {
-        order: flip ? 1 : 2
-      }
-    }, /*#__PURE__*/React.createElement("h3", {
-      style: {
-        margin: 0,
-        fontFamily: E_SERIF,
-        fontWeight: 500,
-        fontSize: isMobile ? 26 : 40,
-        letterSpacing: '-.015em',
-        lineHeight: 1.1,
-        color: isHover ? E_TERRA : E_INK
-      }
-    }, p.name), /*#__PURE__*/React.createElement("p", {
-      style: {
-        margin: '8px 0 0',
-        fontSize: isMobile ? 15 : 17,
-        color: E_INK_SOFT
-      }
-    }, p.type.fr.replace('Concept · ', '')), /*#__PURE__*/React.createElement("div", {
-      style: {
-        marginTop: isMobile ? 14 : 22,
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: 8
-      }
-    }, p.tags.map(tg => /*#__PURE__*/React.createElement("span", {
-      key: tg,
-      style: {
-        padding: '6px 12px',
-        borderRadius: 99,
-        background: E_CARD_BG,
-        border: `1px solid ${E_LINE}`,
-        fontSize: 12.5,
-        color: E_INK_SOFT
-      }
-    }, tg))), /*#__PURE__*/React.createElement("a", {
-      href: p.href,
-      style: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 8,
-        marginTop: isMobile ? 4 : 14,
-        padding: '12px 0',
-        fontSize: 15,
-        fontWeight: 600,
-        color: E_TERRA,
-        textDecoration: 'none',
-        cursor: 'pointer'
-      }
-    }, "Voir le site ", /*#__PURE__*/React.createElement("span", {
-      className: "cp-arrow"
-    }, "\u2192"))));
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: isMobile ? 36 : 64,
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "portfolio/",
-    style: {
-      padding: '14px 24px',
-      borderRadius: 99,
-      background: E_CARD_BG,
-      color: E_INK,
-      border: `1px solid ${E_LINE}`,
-      fontSize: 15,
-      fontWeight: 500,
-      textDecoration: 'none',
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: 10
-    }
-  }, t.travaux.all, " ", /*#__PURE__*/React.createElement("span", {
-    className: "cp-arrow"
-  }, "\u2192"))))), /*#__PURE__*/React.createElement("section", {
+  }, t.process.delay))), /*#__PURE__*/React.createElement("section", {
     id: "maintenance",
     style: {
       padding: '110px 56px'
@@ -2838,7 +2699,15 @@ function DirectionEditorial() {
     }, t.maintenance.cta, " ", /*#__PURE__*/React.createElement("span", {
       className: "cp-arrow"
     }, "\u2192"))));
-  })))), /*#__PURE__*/React.createElement("section", {
+  })), /*#__PURE__*/React.createElement("p", {
+    style: {
+      margin: isMobile ? '22px 0 0' : '32px 0 0',
+      maxWidth: 760,
+      fontSize: 15.5,
+      lineHeight: 1.6,
+      color: E_INK_SOFT
+    }
+  }, t.maintenance.without))), /*#__PURE__*/React.createElement("section", {
     id: "faq",
     style: {
       padding: '110px 56px',
@@ -3123,7 +2992,16 @@ function DirectionEditorial() {
       display: 'inline-block',
       padding: '13px 0'
     }
-  }, n.label))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, n.label))), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("a", {
+    href: "avis.html",
+    style: {
+      color: E_INV_INK,
+      textDecoration: 'none',
+      fontSize: 14,
+      display: 'inline-block',
+      padding: '13px 0'
+    }
+  }, t.avis.leave)))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 13,
       fontWeight: 600,

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laisser un avis — Corvee Paper</title>
+<meta name="description" content="Vous avez travaillé avec Corvee Paper ? Laissez votre avis sur le projet." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,500&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f5f6f8; --ink:#192230; --soft:#5b6573; --line:#cdd1d6; --bord:#7c8695; --bleu:#365b86; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Geist',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:40px 20px 80px}
+  .retour{display:inline-block;padding:12px 0;color:var(--soft);text-decoration:none;font-size:15px}
+  .retour:hover,a{color:var(--bleu)}
+  h1{font:500 clamp(36px,8vw,52px)/1.1 'Spectral',Georgia,serif;letter-spacing:-.015em;margin:28px 0 16px}
+  h2{font:500 26px/1.2 'Spectral',Georgia,serif;margin:0 0 14px}
+  .intro{color:var(--soft);font-size:17px;margin:0 0 32px}
+  form,.merci{display:grid;gap:20px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,36px)}
+  form[hidden],.merci[hidden],.erreur[hidden]{display:none}
+  .champ{display:grid;gap:7px;font-weight:500;font-size:15px}
+  .champ small{font-weight:400;font-size:14px;color:var(--soft)}
+  input:not([type=checkbox]),textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--bord);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5}
+  textarea{resize:vertical}
+  .accord{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
+  .accord input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--bleu)}
+  button{min-height:52px;border:0;border-radius:99px;background:var(--bleu);color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  button:hover{background:#2b4a6e}
+  button:disabled{opacity:.6;cursor:wait}
+  :focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+  .erreur{margin:0;color:#b3261e;font-size:15px}
+  .merci h2,.merci p{margin:0}
+  .merci:focus{outline:none}
+  .regles{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+  .regles ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--soft);font-size:15px}
+  .piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="retour" href="./">← Corvee Paper</a>
+  <h1>Votre avis sur notre projet</h1>
+  <p class="intro">Quelques phrases suffisent : ce que vous cherchiez, comment ça s’est passé, ce que le site vous apporte.</p>
+
+  <form id="avis" action="https://formspree.io/f/mqejbpry" method="POST">
+    <input class="piege" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="_subject" value="[Corvee Paper] Nouvel avis client">
+    <label class="champ">Votre avis
+      <textarea name="avis" rows="6" required maxlength="1200"></textarea>
+    </label>
+    <label class="champ">Nom à afficher
+      <input type="text" name="nom" required autocomplete="name">
+    </label>
+    <label class="champ">Votre activité et votre ville
+      <input type="text" name="activite_ville" required placeholder="Ostéopathe, Clamart">
+    </label>
+    <label class="champ">Email
+      <small>Il ne sera pas publié. Il me sert à vérifier l’avis et à vous répondre.</small>
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <label class="accord">
+      <input type="checkbox" name="accord_publication" value="oui" required>
+      <span>J’accepte que mon avis, mon nom, mon activité, ma ville et le mois de livraison du projet soient publiés sur corveepaper.fr. Je peux demander leur retrait à tout moment, à contact@corveepaper.fr.</span>
+    </label>
+    <p class="erreur" role="alert" hidden>L’envoi n’a pas fonctionné. Réessayez, ou écrivez-moi à contact@corveepaper.fr.</p>
+    <button type="submit">Envoyer mon avis</button>
+  </form>
+
+  <div class="merci" id="merci" role="status" tabindex="-1" hidden>
+    <h2>Merci, votre avis est bien envoyé.</h2>
+    <p>Je le relis avant de le publier. Si je ne peux pas le publier, je vous écris pour vous dire pourquoi.</p>
+    <p><a href="./">Retour au site</a></p>
+  </div>
+
+  <section class="regles" id="regles">
+    <h2>Comment les avis sont publiés</h2>
+    <ul>
+      <li>Seuls mes clients peuvent laisser un avis. Je vérifie que chaque avis correspond à un projet réalisé.</li>
+      <li>Je publie les avis favorables comme les critiques, sans en changer le sens, du plus récent au plus ancien.</li>
+      <li>Je n’offre rien en échange d’un avis.</li>
+      <li>Si je ne peux pas publier un avis, j’explique pourquoi à son auteur.</li>
+      <li>Vos données : voir la <a href="confidentialite.html">politique de confidentialité</a>.</li>
+    </ul>
+  </section>
+</main>
+<script src="js/avis.v32.js"></script>
+</body>
+</html>

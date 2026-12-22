@@ -1,159 +1,105 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="La carte du Comptoir Vauban — entrées, plats, desserts et formules. Cuisine de marché, Paris 7ᵉ." />
-<title>La carte — Comptoir Vauban · Paris</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte et les formules, Comptoir Vauban, Paris 7e</title>
+<meta name="description" content="Entrées, plats, desserts, formules et cave du Comptoir Vauban, avec tous les prix. Cuisine de marché, Paris 7e.">
+<meta name="theme-color" content="#0f3a2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@400;700&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-screen-label="Comptoir Vauban / La carte">
-
-<div class="util">
-  <span>Carte du jour</span><span class="dot">·</span>
-  <span class="hide">Susceptible d'évoluer selon le marché</span><span class="dot hide">·</span>
-  <span>Allergènes communiqués sur demande</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html">Comptoir Vauban<small>PARIS · DEPUIS 2016</small></a>
-    <div class="links">
-      <a href="index.html">La maison</a>
-      <a href="carte.html" class="active">La carte</a>
-      <a href="reserver.html">Réserver</a>
-      <a href="maison.html">L'histoire</a>
-    </div>
-    <a class="book" href="reserver.html">Réserver une table</a>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="wrap">
-    <div class="mono kicker" data-anim>Jeudi 5 juin · carte du jour</div>
-    <h1 data-anim style="--d:100ms">La carte.</h1>
-    <p class="lede" data-anim style="--d:240ms">
-      Elle change presque chaque semaine, au gré du marché et des producteurs. Voici
-      celle d'aujourd'hui — demain elle sera peut-être un peu différente, et c'est tant mieux.
-    </p>
-  </div>
+<body class="page">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="nom" href="./">Comptoir Vauban</a>
+  <nav aria-label="Navigation principale">
+    <a href="carte.html" aria-current="page">La carte</a>
+    <a href="maison.html">La maison</a>
+    <a href="reserver.html">Réserver</a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
 </header>
-
-<!-- Category filter -->
-<div class="cat-filter">
-  <div class="wrap">
-    <span class="lbl">Filtrer</span>
-    <button class="on" data-filter="all">Tout</button>
-    <button data-filter="entrees">Entrées</button>
-    <button data-filter="plats">Plats</button>
-    <button data-filter="desserts">Desserts</button>
+<main id="contenu">
+  <div class="ouverture">
+    <h1>La carte</h1>
+    <p>Elle change presque chaque semaine, selon le marché. Une allergie ? Dites-le à la réservation, la cuisine s’adapte.</p>
   </div>
-</div>
-
-<section style="padding-top:64px">
-  <div class="wrap">
-
-    <div class="menu-cat" data-cat="entrees" data-anim>
-      <div class="cat-top"><h2>Pour <em>commencer</em></h2><span class="note">Entrées</span></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1547592180-85f173990554?w=220&q=72')"></div><div><div class="nm">Velouté de courge</div><div class="ds">Châtaigne, huile de noisette, copeaux de comté 24 mois</div></div><div class="pr">14€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=220&q=72')"></div><div><div class="nm">Saint-Jacques snackées</div><div class="ds">Purée de panais, beurre noisette au citron confit</div></div><div class="pr">19€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=220&q=72')"></div><div><div class="nm">Œuf parfait</div><div class="ds">Champignons de Paris, crème de persil, lard fumé, croûtons</div></div><div class="pr">15€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1432139509613-5c4255815697?w=220&q=72')"></div><div><div class="nm">Tartare de bœuf au couteau</div><div class="ds">Limousin, condiments maison, frites allumettes</div></div><div class="pr">16€</div></div>
-    </div>
-
-    <div class="menu-cat" data-cat="plats" data-anim style="--d:80ms">
-      <div class="cat-top"><h2>Les <em>plats</em></h2><span class="note">Au gré du marché</span></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=220&q=72')"></div><div><div class="nm">Pigeon rôti</div><div class="ds">Cuisse confite, jus au genièvre, chou pointu braisé</div></div><div class="pr">34€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=220&q=72')"></div><div><div class="nm">Cabillaud de ligne</div><div class="ds">Beurre blanc, poireaux fondants, pommes grenaille</div></div><div class="pr">29€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1558030006-450675393462?w=220&q=72')"></div><div><div class="nm">Pièce de bœuf maturée</div><div class="ds">Limousin 40 jours, gratin dauphinois, sauce au poivre</div></div><div class="pr">32€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=220&q=72')"></div><div><div class="nm">Risotto aux champignons</div><div class="ds">Carnaroli, girolles, parmesan, huile de truffe — végétarien</div></div><div class="pr">24€</div></div>
-    </div>
-
-    <div class="menu-cat" data-cat="desserts" data-anim style="--d:120ms">
-      <div class="cat-top"><h2>Les <em>desserts</em></h2><span class="note">Maison</span></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=220&q=72')"></div><div><div class="nm">Soufflé Grand Marnier</div><div class="ds">À commander en début de repas, servi gonflé · l'incontournable</div></div><div class="pr">14€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1535920527002-b35e96722eb9?w=220&q=72')"></div><div><div class="nm">Tarte fine aux pommes</div><div class="ds">Caramel beurre salé, glace vanille de Madagascar</div></div><div class="pr">12€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1612203985729-70726954388c?w=220&q=72')"></div><div><div class="nm">Paris-Brest</div><div class="ds">Praliné noisette maison, craquelin</div></div><div class="pr">13€</div></div>
-      <div class="dish-row"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1452195100486-9cc805987862?w=220&q=72')"></div><div><div class="nm">Plateau de fromages affinés</div><div class="ds">Sélection de la Fromagerie Beillevaire</div></div><div class="pr">15€</div></div>
-    </div>
-
+  <div class="filtres" role="group" aria-label="Afficher une partie de la carte">
+    <button type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+    <button type="button" data-filtre="entrees" aria-pressed="false">Entrées</button>
+    <button type="button" data-filtre="plats" aria-pressed="false">Plats</button>
+    <button type="button" data-filtre="desserts" aria-pressed="false">Desserts</button>
   </div>
-</section>
-
-<!-- Formules -->
-<section style="background:var(--bottle-2)">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="mono label">Les formules</div><h2 data-anim>Déjeuner ou<br><em>se laisser</em> porter.</h2></div>
-      <p class="intro" data-anim style="--d:160ms">Le midi, une formule courte et juste. Le soir, un menu dégustation où le chef choisit pour vous au fil du marché.</p>
+  <section class="categorie" id="entrees" data-cat="entrees" aria-labelledby="c-entrees">
+    <h2 id="c-entrees">Entrées</h2>
+    <ul><li id="veloute" class="mets" data-photo="https://images.unsplash.com/photo-1601060581830-34a0c67d2fa3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Bol de velouté de courge posé sur une nappe en lin">
+        <img class="vignette" src="https://images.unsplash.com/photo-1601060581830-34a0c67d2fa3?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Velouté de courge</h3><p class="mets-prix">14 €</p><p class="mets-detail">Châtaigne, huile de noisette, copeaux de comté 24 mois</p></li><li id="saint-jacques" class="mets" data-photo="https://images.unsplash.com/photo-1605759758891-430e7885631b?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Trois noix de Saint-Jacques dorées dans une assiette blanche">
+        <img class="vignette" src="https://images.unsplash.com/photo-1605759758891-430e7885631b?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Saint-Jacques snackées</h3><p class="mets-prix">19 €</p><p class="mets-detail">Purée de panais, beurre noisette au citron confit</p></li><li id="oeuf" class="mets" data-photo="https://images.unsplash.com/photo-1773420355570-fd9da2c0cc9e?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Œuf coulant et champignons poêlés sur une assiette verte">
+        <img class="vignette" src="https://images.unsplash.com/photo-1773420355570-fd9da2c0cc9e?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Œuf parfait</h3><p class="mets-prix">15 €</p><p class="mets-detail">Champignons de Paris, crème de persil, lard fumé, croûtons</p></li><li id="tartare" class="mets" data-photo="https://images.unsplash.com/photo-1546010361-3b7b468209e3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Tartare de bœuf surmonté de persil frais">
+        <img class="vignette" src="https://images.unsplash.com/photo-1546010361-3b7b468209e3?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Tartare de bœuf au couteau</h3><p class="mets-prix">16 €</p><p class="mets-detail">Limousin, condiments maison, frites allumettes</p></li></ul>
+    <figure class="cat-photo"><img src="https://images.unsplash.com/photo-1773420355570-fd9da2c0cc9e?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" srcset="https://images.unsplash.com/photo-1773420355570-fd9da2c0cc9e?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=587 480w, https://images.unsplash.com/photo-1773420355570-fd9da2c0cc9e?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100 900w" sizes="(min-width: 900px) 32vw, 1px" width="900" height="1100" alt="Œuf coulant et champignons poêlés sur une assiette verte" loading="lazy" decoding="async"><figcaption>Œuf parfait</figcaption></figure>
+  </section>
+  <section class="categorie" id="plats" data-cat="plats" aria-labelledby="c-plats">
+    <h2 id="c-plats">Plats</h2>
+    <ul><li id="pigeon" class="mets" data-photo="https://images.unsplash.com/photo-1513623954575-263b061498a3?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Cuisse confite et chou braisé dans une assiette creuse">
+        <img class="vignette" src="https://images.unsplash.com/photo-1513623954575-263b061498a3?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Pigeon rôti</h3><p class="mets-prix">34 €</p><p class="mets-detail">Cuisse confite, jus au genièvre, chou pointu braisé</p></li><li id="cabillaud" class="mets" data-photo="https://images.unsplash.com/photo-1618153351015-e2f282e09d94?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Dos de cabillaud doré dans une assiette blanche">
+        <img class="vignette" src="https://images.unsplash.com/photo-1618153351015-e2f282e09d94?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Cabillaud de ligne</h3><p class="mets-prix">29 €</p><p class="mets-detail">Beurre blanc, poireaux fondants, pommes grenaille</p></li><li id="boeuf" class="mets" data-photo="https://images.unsplash.com/photo-1558199141-391d935676f0?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Tranches de bœuf rosées et légumes verts dans une assiette blanche">
+        <img class="vignette" src="https://images.unsplash.com/photo-1558199141-391d935676f0?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Pièce de bœuf maturée</h3><p class="mets-prix">32 €</p><p class="mets-detail">Limousin 40 jours, gratin dauphinois, sauce au poivre</p></li><li id="risotto" class="mets" data-photo="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Risotto crémeux dans une grande assiette blanche">
+        <img class="vignette" src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Risotto aux champignons</h3><p class="mets-prix">24 €</p><p class="mets-detail">Carnaroli, girolles, parmesan, huile de truffe. Végétarien.</p></li></ul>
+    <figure class="cat-photo"><img src="https://images.unsplash.com/photo-1618153351015-e2f282e09d94?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" srcset="https://images.unsplash.com/photo-1618153351015-e2f282e09d94?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=587 480w, https://images.unsplash.com/photo-1618153351015-e2f282e09d94?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100 900w" sizes="(min-width: 900px) 32vw, 1px" width="900" height="1100" alt="Dos de cabillaud doré dans une assiette blanche" loading="lazy" decoding="async"><figcaption>Cabillaud de ligne</figcaption></figure>
+  </section>
+  <section class="categorie" id="desserts" data-cat="desserts" aria-labelledby="c-desserts">
+    <h2 id="c-desserts">Desserts</h2>
+    <ul><li id="souffle" class="mets" data-photo="https://images.unsplash.com/photo-1597231242478-93fac92a8d04?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Trois soufflés bien gonflés sortant du four">
+        <img class="vignette" src="https://images.unsplash.com/photo-1597231242478-93fac92a8d04?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Soufflé Grand Marnier</h3><p class="mets-prix">14 €</p><p class="mets-detail">À commander en début de repas, servi gonflé</p></li><li id="tarte" class="mets" data-photo="https://images.unsplash.com/photo-1562007908-17c67e878c88?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Tarte aux pommes dorée, vue de près">
+        <img class="vignette" src="https://images.unsplash.com/photo-1562007908-17c67e878c88?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Tarte fine aux pommes</h3><p class="mets-prix">12 €</p><p class="mets-detail">Caramel au beurre salé, glace à la vanille de Madagascar</p></li><li id="paris-brest" class="mets" data-photo="https://images.unsplash.com/photo-1761637604739-790197a32073?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Paris-Brest garni de crème pralinée">
+        <img class="vignette" src="https://images.unsplash.com/photo-1761637604739-790197a32073?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Paris-Brest</h3><p class="mets-prix">13 €</p><p class="mets-detail">Praliné noisette maison, craquelin</p></li><li id="fromages" class="mets" data-photo="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" data-alt="Fromage à pâte persillée, figues et noix">
+        <img class="vignette" src="https://images.unsplash.com/photo-1452195100486-9cc805987862?w=176&amp;q=60&amp;auto=format&amp;fit=crop&amp;h=176" width="176" height="176" alt="" loading="lazy" decoding="async">
+        <h3>Fromages affinés</h3><p class="mets-prix">15 €</p><p class="mets-detail">Cinq morceaux choisis chez notre fromager</p></li></ul>
+    <figure class="cat-photo"><img src="https://images.unsplash.com/photo-1761637604739-790197a32073?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100" srcset="https://images.unsplash.com/photo-1761637604739-790197a32073?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=587 480w, https://images.unsplash.com/photo-1761637604739-790197a32073?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1100 900w" sizes="(min-width: 900px) 32vw, 1px" width="900" height="1100" alt="Paris-Brest garni de crème pralinée" loading="lazy" decoding="async"><figcaption>Paris-Brest</figcaption></figure>
+  </section>
+  <section class="formules" id="formules" aria-labelledby="t-formules">
+    <h2 id="t-formules">Les formules</h2>
+    <div class="formules-deux">
+      <article><p class="formule-prix">26 €</p><h3>Le déjeuner</h3><p>Entrée et plat, ou plat et dessert. Les trois pour 32 €. Le midi, du mardi au vendredi.</p></article>
+      <article><p class="formule-prix">68 €</p><h3>La carte blanche</h3><p>Cinq services décidés le jour même, selon le marché. Avec les vins, 38 € de plus. Le soir, du mardi au samedi.</p></article>
     </div>
-    <div class="formulas">
-      <div class="formula" data-anim>
-        <div class="nm">Déjeuner · midi en semaine</div>
-        <div class="pr">26<small>€</small></div>
-        <div class="ds">Entrée + plat ou plat + dessert. Plat + entrée + dessert : 32€.</div>
-      </div>
-      <div class="formula feat" data-anim style="--d:120ms">
-        <div class="nm">Carte blanche · soir</div>
-        <div class="pr">68<small>€</small></div>
-        <div class="ds">Cinq services dressés au gré du marché. Accord mets &amp; vins en option : +38€.</div>
-      </div>
-      <div class="formula" data-anim style="--d:240ms">
-        <div class="nm">À la carte</div>
-        <div class="pr">~55<small>€</small></div>
-        <div class="ds">Entrée + plat + dessert, hors boissons. Composez librement.</div>
-      </div>
+    <p class="formules-note">À la carte, comptez environ 60 € pour une entrée, un plat et un dessert, sans les boissons.</p>
+  </section>
+  <section class="cave" aria-labelledby="t-cave">
+    <figure><img src="https://images.unsplash.com/photo-1562601579-599dec564e06?w=1200&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1000" srcset="https://images.unsplash.com/photo-1562601579-599dec564e06?w=640&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=533 640w, https://images.unsplash.com/photo-1562601579-599dec564e06?w=1200&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1000 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Goulots de bouteilles de vin couchées en cave" loading="lazy" decoding="async"></figure>
+    <div>
+      <h2 id="t-cave">La cave de Camille</h2>
+      <p>240 références, dont beaucoup de vignerons en bio et en nature, à côté de classiques solides. Camille, la sommelière, vous conseille au verre comme à la bouteille, selon votre plat et votre budget.</p>
+      <a class="bouton" href="reserver.html">Réserver une table</a>
     </div>
-    <div style="margin-top:44px;text-align:center"><a class="btn primary" href="reserver.html">Réserver une table</a></div>
+  </section>
+</main>
+<footer class="pied">
+  <div class="pied-grille">
+    <p class="pied-nom">Comptoir Vauban</p>
+    <p>52 rue Saint-Dominique<br>75007 Paris<br><a href="tel:+33199001052">01 99 00 10 52</a><br><a href="mailto:bonjour@comptoir-vauban.fr">bonjour@comptoir-vauban.fr</a></p>
+    <p>Mardi à vendredi<br>12h à 14h, 19h30 à 22h<br>Samedi, 19h30 à 22h30<br>Fermé dimanche et lundi</p>
+    <p class="pied-liens"><a href="carte.html">La carte</a><a href="maison.html">La maison</a><a href="reserver.html">Réserver une table</a></p>
   </div>
-</section>
-
-<!-- Cave -->
-<section>
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="mono label" data-anim>La cave</div>
-        <h2 data-anim style="--d:120ms;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(36px,4.5vw,60px);line-height:1.05;margin:18px 0 28px">240 références,<br><em>beaucoup</em> de nature.</h2>
-        <p data-anim style="--d:200ms;color:var(--cream-2);font-size:17px;line-height:1.75;max-width:46ch">
-          Une cave construite avec Camille, notre sommelière : des classiques solides et
-          une large place aux vins de vignerons, bio et nature. On vous guide volontiers,
-          au verre comme à la bouteille, sans jamais pousser à la dépense.
-        </p>
-        <div style="margin-top:28px"><a class="btn dark" href="reserver.html">Découvrir à table</a></div>
-      </div>
-      <div class="img" data-anim style="--d:160ms;background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=900&q=72')"></div>
-    </div>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="inner">
-    <div><div class="brand">Comptoir Vauban<small>PARIS · DEPUIS 2016</small></div><p>Bistrot gastronomique de cuisine de marché, rue Saint-Dominique, Paris 7ᵉ.</p></div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="reserver.html">Réserver</a><a class="row" href="maison.html">L'histoire</a></div>
-    <div><h4>Service</h4><p>Mar → Sam</p><p>12h – 14h · 19h30 – 22h</p><p>Dim &amp; Lun · fermé</p></div>
-    <div><h4>Nous trouver</h4><p>52 rue Saint-Dominique<br>75007 Paris</p><p>01 45 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Comptoir Vauban · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. Le restaurant est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const fbtns = document.querySelectorAll('.cat-filter button');
-  fbtns.forEach(b => b.addEventListener('click', () => {
-    fbtns.forEach(x => x.classList.remove('on')); b.classList.add('on');
-    const f = b.dataset.filter;
-    document.querySelectorAll('.menu-cat').forEach(blk => blk.classList.toggle('hide', f !== 'all' && blk.dataset.cat !== f));
-  }));
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
+<div class="barre"><a class="barre-tel" href="tel:+33199001052" aria-label="Appeler le restaurant">Appeler</a><a class="barre-resa" href="reserver.html">Réserver une table</a></div>
+<script src="script.js" defer></script>
 </body>
 </html>

@@ -1,131 +1,135 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="La carte Pétrin — pains au levain, viennoiseries pur beurre, pâtisseries maison, sandwichs. Nantes Talensac." />
-<title>La carte — Pétrin · Nantes</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La carte : pains, viennoiseries, pâtisseries | Pétrin, Nantes</title>
+<meta name="description" content="Tous les pains, viennoiseries, pâtisseries et sandwichs de Pétrin, à Nantes, avec leurs prix et leur heure de sortie du four.">
+<meta name="theme-color" content="#ffd84a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@500;800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body data-screen-label="Pétrin / La carte">
-
-<div class="util">
-  <span><span class="star">✶</span> Tout fait maison · farines bio françaises</span>
-  <span>Quartier Talensac · Nantes</span>
-  <span>Ouvert 7h – 20h</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="seal">P</span> Pétrin</a>
-    <div class="links">
-      <a href="index.html">La maison</a>
-      <a href="carte.html" class="active">La carte</a>
-      <a href="commander.html">Commander</a>
-      <a href="maison.html">L'atelier</a>
-    </div>
-    <a class="order" href="commander.html">Click &amp; Collect <span>→</span></a>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="wrap">
-    <div class="mono kicker" data-anim>La carte · tous les jours</div>
-    <h1 data-anim style="--d:100ms">La carte.</h1>
-    <p class="lede" data-anim style="--d:240ms">
-      Une trentaine de produits, tous faits ici. Les pâtisseries et tartes changent au fil
-      des saisons et du marché Talensac, juste en face. Sans gluten et options véganes sur demande.
-    </p>
-  </div>
+<body class="page-carte">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="logo" href="./">Pétrin</a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="./">Fournées</a>
+    <a href="carte.html" aria-current="page">La carte</a>
+    <a href="maison.html">L’atelier</a>
+    <a href="commander.html">Commander<span class="compte" data-compte hidden></span></a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
 </header>
-
-<!-- Category filter -->
-<div class="cat-filter">
-  <div class="wrap">
-    <span class="lbl">Filtrer</span>
-    <button class="on" data-filter="all">Tout</button>
-    <button data-filter="pains">Pains</button>
-    <button data-filter="viennoiseries">Viennoiseries</button>
-    <button data-filter="patisseries">Pâtisseries</button>
-    <button data-filter="midi">À midi</button>
-  </div>
+<main id="contenu">
+<div class="ouverture">
+  <h1>Tout est fait ici</h1>
+  <p>Une trentaine de produits, dont voici les habitués. Les pâtisseries changent avec les saisons et le marché d’en face. Sans gluten et options véganes sur demande.</p>
 </div>
-
-<section style="padding-top:56px">
-  <div class="wrap">
-
-    <div class="menu-cat" data-cat="pains" data-anim>
-      <div class="cat-top"><h2>Les <em>pains</em></h2><span class="note">Au levain naturel</span></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=200&q=72')"></div><div><div class="nm">Le grand levain</div><div class="ds">Tradition au levain, croûte épaisse · 800g</div></div><div class="pr">5,80€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1597079910443-60c43fc4f729?w=200&q=72')"></div><div><div class="nm">Baguette de tradition</div><div class="ds">Farine T65, pétrissage lent, façonnée main</div></div><div class="pr">1,30€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=200&q=72')"></div><div><div class="nm">Pain de seigle</div><div class="ds">Seigle &amp; froment, idéal fruits de mer · 500g</div></div><div class="pr">4,20€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=200&q=72')"></div><div><div class="nm">Pain aux céréales</div><div class="ds">Cinq graines torréfiées, levain · 500g</div></div><div class="pr">4,80€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=200&q=72')"></div><div><div class="nm">Pain de campagne</div><div class="ds">Froment &amp; petit épeautre, mie dense · 1kg</div></div><div class="pr">6,50€</div></div>
-    </div>
-
-    <div class="menu-cat" data-cat="viennoiseries" data-anim style="--d:80ms">
-      <div class="cat-top"><h2>Les <em>viennoiseries</em></h2><span class="note">Pur beurre AOP</span></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=72')"></div><div><div class="nm">Croissant</div><div class="ds">Beurre AOP, feuilletage à la main</div></div><div class="pr">1,40€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1623334044303-241021148842?w=200&q=72')"></div><div><div class="nm">Pain au chocolat</div><div class="ds">Deux barres de chocolat noir 64%</div></div><div class="pr">1,60€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1620921568790-c1cf8984624c?w=200&q=72')"></div><div><div class="nm">Chausson aux pommes</div><div class="ds">Compote maison de pommes du Maine</div></div><div class="pr">2,20€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=200&q=72')"></div><div><div class="nm">Roulé pistache</div><div class="ds">Pâte feuilletée, crème de pistache de Sicile</div></div><div class="pr">2,80€</div></div>
-    </div>
-
-    <div class="menu-cat" data-cat="patisseries" data-anim style="--d:120ms">
-      <div class="cat-top"><h2>Les <em>pâtisseries</em></h2><span class="note">Selon la saison</span></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=200&q=72')"></div><div><div class="nm">Tarte aux fruits du moment</div><div class="ds">Sablé maison, crème d'amande, fruits du marché</div></div><div class="pr">4,50€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?w=200&q=72')"></div><div><div class="nm">Flan vanille</div><div class="ds">Vanille de Madagascar, pâte brisée maison</div></div><div class="pr">3,80€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1612203985729-70726954388c?w=200&q=72')"></div><div><div class="nm">Paris-Brest</div><div class="ds">Praliné noisette maison, craquelin</div></div><div class="pr">4,80€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=200&q=72')"></div><div><div class="nm">Éclair chocolat</div><div class="ds">Pâte à choux, crème pâtissière au chocolat noir</div></div><div class="pr">3,90€</div></div>
-    </div>
-
-    <div class="menu-cat" data-cat="midi" data-anim style="--d:160ms">
-      <div class="cat-top"><h2>À <em>midi</em></h2><span class="note">Sandwichs &amp; formule</span></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=200&q=72')"></div><div><div class="nm">Le jambon-beurre</div><div class="ds">Baguette tradition, jambon de l'Aubrac, beurre AOP</div></div><div class="pr">5,50€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=200&q=72')"></div><div><div class="nm">Le végétarien</div><div class="ds">Pain aux céréales, houmous, légumes rôtis, roquette</div></div><div class="pr">6,50€</div></div>
-      <div class="crow"><div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1481070555726-e2fe8357725c?w=200&q=72')"></div><div><div class="nm">Formule déjeuner</div><div class="ds">Sandwich + boisson + une pâtisserie au choix</div></div><div class="pr">11€</div></div>
-    </div>
-
-  </div>
+<div class="filtres" role="group" aria-label="Filtrer la carte">
+  <button type="button" data-filtre="tout" aria-pressed="true">Tout</button><button type="button" data-filtre="pains" aria-pressed="false">Pains</button><button type="button" data-filtre="viennoiseries" aria-pressed="false">Viennoiseries</button><button type="button" data-filtre="patisseries" aria-pressed="false">Pâtisseries</button><button type="button" data-filtre="midi" aria-pressed="false">À midi</button>
+</div>
+<section class="rayon r1" id="pains" data-cat="pains" aria-labelledby="r-pains">
+  <div class="enseigne"><h2 id="r-pains">Pains</h2><p>Levain naturel, farines bio, cuits sur sole.</p></div>
+  <ul><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1591458736923-c06a260e3412?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Pain au levain à la croûte brune, scarifiée en épis" loading="lazy" decoding="async">
+      <h3>Le grand levain</h3><p class="c-detail">Croûte épaisse, mie alvéolée, 800 g</p>
+      <p class="c-prix">5,80 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="levain" data-nom="Le grand levain"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1746632331935-d912a7f6a11d?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Baguettes bien cuites, debout côte à côte" loading="lazy" decoding="async">
+      <h3>Baguette de tradition</h3><p class="c-detail">Farine T65, pétrissage lent, façonnée main</p>
+      <p class="c-prix">1,30 € <span>dès 7h00</span></p>
+      <div class="pas" data-id="tradition" data-nom="Baguette de tradition"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Pain de seigle tranché sur une planche" loading="lazy" decoding="async">
+      <h3>Pain de seigle</h3><p class="c-detail">Seigle et froment, parfait avec les huîtres, 500 g</p>
+      <p class="c-prix">4,20 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="seigle" data-nom="Pain de seigle"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1744217413036-2bb3d18aae4d?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1744217413036-2bb3d18aae4d?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1744217413036-2bb3d18aae4d?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Croûte couverte de graines de sésame" loading="lazy" decoding="async">
+      <h3>Pain aux céréales</h3><p class="c-detail">Cinq graines torréfiées, levain, 500 g</p>
+      <p class="c-prix">4,80 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="cereales" data-nom="Pain aux céréales"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Miche de campagne farinée, largement fendue" loading="lazy" decoding="async">
+      <h3>Pain de campagne</h3><p class="c-detail">Froment et petit épeautre, mie dense, 1 kg</p>
+      <p class="c-prix">6,50 € <span>dès 15h00</span></p>
+      <div class="pas" data-id="campagne" data-nom="Pain de campagne"></div>
+    </li></ul>
 </section>
-
-<!-- CTA band -->
-<section style="background:var(--cream-2);border-top:1px solid var(--line);text-align:center">
-  <div class="wrap" style="max-width:720px">
-    <div class="mono label" style="margin-bottom:16px" data-anim>Pour demain matin</div>
-    <h2 class="display" style="font-size:clamp(38px,6vw,72px);margin:0 0 18px" data-anim style="--d:80ms">Réservez votre <span class="brick">petit-déjeuner</span>.</h2>
-    <p style="color:var(--stone);font-size:18px;max-width:46ch;margin:0 auto 34px" data-anim style="--d:160ms">Pains, viennoiseries et pâtisseries mis de côté et fraîchement cuits pour l'heure que vous choisissez.</p>
-    <a class="btn primary" href="commander.html" data-anim style="--d:240ms">Commander en Click &amp; Collect <span>→</span></a>
-  </div>
+<section class="rayon r2" id="viennoiseries" data-cat="viennoiseries" aria-labelledby="r-viennoiseries">
+  <div class="enseigne"><h2 id="r-viennoiseries">Viennoiseries</h2><p>Pur beurre AOP, feuilletées à la main.</p></div>
+  <ul><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1700915704616-b455b3679024?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1700915704616-b455b3679024?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1700915704616-b455b3679024?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1700915704616-b455b3679024?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Croissants dorés vus de tout près" loading="lazy" decoding="async">
+      <h3>Croissant</h3><p class="c-detail">Beurre AOP Charentes-Poitou, levé une nuit</p>
+      <p class="c-prix">1,40 € <span>dès 7h00</span></p>
+      <div class="pas" data-id="croissant" data-nom="Croissant"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1613929231151-d7571591259e?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1613929231151-d7571591259e?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1613929231151-d7571591259e?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Pain au chocolat feuilleté au soleil" loading="lazy" decoding="async">
+      <h3>Pain au chocolat</h3><p class="c-detail">Deux barres de chocolat noir 64 %</p>
+      <p class="c-prix">1,60 € <span>dès 7h00</span></p>
+      <div class="pas" data-id="chocolat" data-nom="Pain au chocolat"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1734460996512-cd87a1c9d525?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1734460996512-cd87a1c9d525?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1734460996512-cd87a1c9d525?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Chaussons aux pommes dorés sur une assiette en bois" loading="lazy" decoding="async">
+      <h3>Chausson aux pommes</h3><p class="c-detail">Compote maison, pommes du Maine</p>
+      <p class="c-prix">2,20 € <span>dès 7h00</span></p>
+      <div class="pas" data-id="chausson" data-nom="Chausson aux pommes"></div>
+    </li><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1703168080814-3cd5ba68343d?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1703168080814-3cd5ba68343d?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1703168080814-3cd5ba68343d?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1703168080814-3cd5ba68343d?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Viennoiserie nappée de crème et d’éclats de pistache" loading="lazy" decoding="async">
+      <h3>Roulé pistache</h3><p class="c-detail">Pâte feuilletée, crème de pistache de Sicile</p>
+      <p class="c-prix">2,80 € <span>dès 7h00</span></p>
+      <div class="pas" data-id="pistache" data-nom="Roulé pistache"></div>
+    </li></ul>
 </section>
-
-<footer class="foot">
-  <div class="inner">
-    <div><div class="brand">Pétrin</div><p>Boulangerie &amp; pâtisserie artisanale au levain naturel. Quartier Talensac, Nantes, depuis 2020.</p></div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="commander.html">Commander</a><a class="row" href="maison.html">L'atelier</a></div>
-    <div><h4>Horaires</h4><p>Mar → Sam · 7h → 20h</p><p>Dimanche · 7h → 13h</p><p>Lundi · fermé</p></div>
-    <div><h4>Trouver</h4><p>8 rue de Talensac<br>44000 Nantes</p><p>02 40 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Pétrin · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+<section class="rayon r3" id="patisseries" data-cat="patisseries" aria-labelledby="r-patisseries">
+  <div class="enseigne"><h2 id="r-patisseries">Pâtisseries</h2><p>Elles changent avec la saison.</p></div>
+  <ul><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1620980776848-84ac10194945?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1620980776848-84ac10194945?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1620980776848-84ac10194945?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1620980776848-84ac10194945?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Tartelettes sablées aux fruits rouges" loading="lazy" decoding="async">
+      <h3>Tarte aux fruits du moment</h3><p class="c-detail">Sablé maison, crème d’amande, fruits du marché</p>
+      <p class="c-prix">4,50 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="tarte" data-nom="Tarte aux fruits du moment"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1773632996592-e150b9ed5059?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1773632996592-e150b9ed5059?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1773632996592-e150b9ed5059?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Part de flan pâtissier bien caramélisée" loading="lazy" decoding="async">
+      <h3>Flan vanille</h3><p class="c-detail">Vanille de Madagascar, pâte brisée maison</p>
+      <p class="c-prix">3,80 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="flan" data-nom="Flan vanille"></div>
+    </li><li class="carreau">
+      <img src="https://images.unsplash.com/photo-1642066521145-f20770f63fa1?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620" srcset="https://images.unsplash.com/photo-1642066521145-f20770f63fa1?w=360&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=319 360w, https://images.unsplash.com/photo-1642066521145-f20770f63fa1?w=700&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=620 700w" sizes="(min-width: 900px) 25vw, 50vw" width="700" height="620" alt="Paris-Brest saupoudré de sucre glace sur le plan de travail" loading="lazy" decoding="async">
+      <h3>Paris-Brest</h3><p class="c-detail">Praliné noisette maison, craquelin</p>
+      <p class="c-prix">4,80 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="paris-brest" data-nom="Paris-Brest"></div>
+    </li><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1616534900864-45d0da88d9bd?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1616534900864-45d0da88d9bd?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1616534900864-45d0da88d9bd?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1616534900864-45d0da88d9bd?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Éclairs garnis de crème au chocolat" loading="lazy" decoding="async">
+      <h3>Éclair chocolat</h3><p class="c-detail">Pâte à choux, crème au chocolat noir</p>
+      <p class="c-prix">3,90 € <span>dès 9h00</span></p>
+      <div class="pas" data-id="eclair" data-nom="Éclair chocolat"></div>
+    </li></ul>
+</section>
+<section class="rayon r4" id="midi" data-cat="midi" aria-labelledby="r-midi">
+  <div class="enseigne"><h2 id="r-midi">À midi</h2><p>Sur nos pains du matin.</p></div>
+  <ul><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1749513762144-8991c898d95c?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1749513762144-8991c898d95c?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1749513762144-8991c898d95c?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1749513762144-8991c898d95c?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Sandwich au jambon dans une baguette croustillante" loading="lazy" decoding="async">
+      <h3>Le jambon-beurre</h3><p class="c-detail">Baguette de tradition, jambon de l’Aubrac, beurre AOP</p>
+      <p class="c-prix">5,50 € <span>dès 11h30</span></p>
+      <div class="pas" data-id="jambon" data-nom="Le jambon-beurre"></div>
+    </li><li class="carreau large">
+      <img src="https://images.unsplash.com/photo-1655279562015-047c3da9a271?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465" srcset="https://images.unsplash.com/photo-1655279562015-047c3da9a271?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=248 480w, https://images.unsplash.com/photo-1655279562015-047c3da9a271?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=465 900w, https://images.unsplash.com/photo-1655279562015-047c3da9a271?w=1400&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=723 1400w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="620" alt="Sandwich aux légumes rôtis et à la roquette" loading="lazy" decoding="async">
+      <h3>Le végétarien</h3><p class="c-detail">Pain aux céréales, houmous, légumes rôtis, roquette</p>
+      <p class="c-prix">6,50 € <span>dès 11h30</span></p>
+      <div class="pas" data-id="vegetarien" data-nom="Le végétarien"></div>
+    </li><li class="carreau large formule"><h3>La formule déjeuner</h3><p class="c-detail">Un sandwich, une boisson, une pâtisserie au choix. Elle se compose au comptoir.</p><p class="c-prix">11 €</p></li></ul>
+</section>
+</main>
+<div class="recap" data-recap hidden><a href="commander.html"><span data-recap-texte></span><b>Choisir l’heure</b></a></div>
+<footer class="pied">
+  <p class="logo">Pétrin</p>
+  <p>Boulangerie et pâtisserie au levain naturel, face au marché Talensac, à Nantes.</p>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. La boulangerie est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const fbtns = document.querySelectorAll('.cat-filter button');
-  fbtns.forEach(b => b.addEventListener('click', () => {
-    fbtns.forEach(x => x.classList.remove('on')); b.classList.add('on');
-    const f = b.dataset.filter;
-    document.querySelectorAll('.menu-cat').forEach(blk => blk.classList.toggle('hide', f !== 'all' && blk.dataset.cat !== f));
-  }));
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
 </body>
 </html>

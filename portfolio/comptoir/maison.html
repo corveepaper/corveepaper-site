@@ -1,147 +1,75 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="L'histoire du Comptoir Vauban — le chef Antoine Vauban, les producteurs, la cave. Paris 7ᵉ." />
-<title>L'histoire — Comptoir Vauban · Paris</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La maison, Comptoir Vauban, Paris 7e</title>
+<meta name="description" content="Antoine Vauban, son équipe, ses producteurs, et comment venir au 52 rue Saint-Dominique, Paris 7e.">
+<meta name="theme-color" content="#0f3a2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@400;700&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-screen-label="Comptoir Vauban / L'histoire">
-
-<div class="util">
-  <span>La maison</span><span class="dot">·</span>
-  <span class="hide">Une équipe, des producteurs, une cave</span><span class="dot hide">·</span>
-  <span>Rue Saint-Dominique, Paris 7ᵉ</span>
-</div>
-
-<nav class="bar">
-  <div class="inner">
-    <a class="brand" href="index.html">Comptoir Vauban<small>PARIS · DEPUIS 2016</small></a>
-    <div class="links">
-      <a href="index.html">La maison</a>
-      <a href="carte.html">La carte</a>
-      <a href="reserver.html">Réserver</a>
-      <a href="maison.html" class="active">L'histoire</a>
-    </div>
-    <a class="book" href="reserver.html">Réserver une table</a>
-  </div>
-</nav>
-
-<header class="page-hero">
-  <div class="wrap">
-    <div class="mono kicker" data-anim>Depuis 2016 · Paris 7ᵉ</div>
-    <h1 data-anim style="--d:100ms">L'<em>histoire</em>.</h1>
-    <p class="lede" data-anim style="--d:240ms">
-      Un comptoir de quartier né d'une envie simple : cuisiner de beaux produits, sans
-      cérémonie, pour des gens qui aiment manger. Voici comment ça a commencé — et avec qui.
-    </p>
-  </div>
+<body class="page page-maison">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="nom" href="./">Comptoir Vauban</a>
+  <nav aria-label="Navigation principale">
+    <a href="carte.html">La carte</a>
+    <a href="maison.html" aria-current="page">La maison</a>
+    <a href="reserver.html">Réserver</a>
+  </nav>
+  <a class="retour" href="../">← Portfolio</a>
 </header>
-
-<!-- Story prose + image -->
-<section style="padding-top:80px">
-  <div class="wrap">
-    <div class="split">
-      <div class="img" data-anim style="background-image:url('https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=900&q=72')"></div>
-      <div class="prose" data-anim style="--d:120ms">
-        <p>En 2016, Antoine Vauban quitte les cuisines étoilées où il a appris la rigueur
-        pour ouvrir, rue Saint-Dominique, un lieu à lui. <strong>Trente couverts, une carte
-        qui change chaque semaine, et l'obsession du produit juste.</strong></p>
-        <p>L'idée n'a pas bougé depuis : prendre le meilleur de la gastronomie — la
-        précision, le respect du produit — et le débarrasser de tout le reste. Pas de
-        nappe blanche, pas de chichi. Juste une assiette qu'on a envie de finir.</p>
-        <h3>Une <em>équipe</em> resserrée</h3>
-        <p>En cuisine, Antoine et deux seconds. En salle, Camille à la cave et deux
-        chefs de rang. Une petite maison où chacun connaît chaque assiette et chaque
-        bouteille — et où l'on vous reconnaît à la deuxième visite.</p>
-      </div>
+<main id="contenu">
+  <div class="maison-tete">
+    <h1>De beaux produits, sans cérémonie</h1>
+    <figure><img src="https://images.unsplash.com/photo-1751011983324-fe9d30fe9efd?w=1000&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1071" srcset="https://images.unsplash.com/photo-1751011983324-fe9d30fe9efd?w=640&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=686 640w, https://images.unsplash.com/photo-1751011983324-fe9d30fe9efd?w=1000&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1071 1000w, https://images.unsplash.com/photo-1751011983324-fe9d30fe9efd?w=1500&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=1607 1500w" sizes="(min-width: 900px) 46vw, 100vw" width="1400" height="1500" alt="Table dressée d’une nappe blanche, trois verres et une chaise de bistrot" fetchpriority="high" decoding="async"></figure>
+    <div class="recit">
+      <p class="recit-debut">En 2016, Antoine Vauban quitte les grandes cuisines où il a appris la rigueur. Il ouvre rue Saint-Dominique un lieu à lui : trente couverts et une carte qui change presque chaque semaine.</p>
+      <p>L’idée n’a pas bougé. Prendre à la gastronomie sa précision et son respect du produit, et laisser le reste au vestiaire. Une assiette lisible, qu’on a envie de finir.</p>
     </div>
   </div>
-</section>
-
-<!-- Producers -->
-<section style="background:var(--bottle-2)">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="mono label">Les producteurs</div><h2 data-anim>Une poignée<br>de <em>partenaires</em>.</h2></div>
-      <p class="intro" data-anim style="--d:160ms">On travaille en circuit court avec des gens qu'on connaît. La carte dépend d'eux — c'est leur saison qui fait notre menu.</p>
+  <section class="equipe" aria-labelledby="t-equipe">
+    <h2 id="t-equipe">Six personnes, pas une de plus</h2>
+    <dl>
+      <div><dt>En cuisine</dt><dd>Antoine et deux seconds. Tout est dressé à la commande.</dd></div>
+      <div><dt>À la cave</dt><dd>Camille, sommelière. 240 références, au verre ou à la bouteille.</dd></div>
+      <div><dt>En salle</dt><dd>Deux chefs de rang, qui connaissent chaque assiette.</dd></div>
+    </dl>
+  </section>
+  <section class="producteurs" aria-labelledby="t-prod">
+    <h2 id="t-prod">Leur saison fait notre carte</h2>
+    <div class="prod-grille">
+      <article><img src="https://images.unsplash.com/photo-1728931310120-e9dd410ad246?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700" srcset="https://images.unsplash.com/photo-1728931310120-e9dd410ad246?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=373 480w, https://images.unsplash.com/photo-1728931310120-e9dd410ad246?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700 900w" sizes="(min-width: 900px) 33vw, 100vw" width="900" height="700" alt="Courges et potirons de plusieurs couleurs" loading="lazy" decoding="async"><h3>Le maraîcher</h3><p class="prod-lieu">Saint-Nom-la-Bretèche, Île-de-France</p><p>Des légumes cueillis la veille, livrés deux fois par semaine.</p></article>
+      <article><img src="https://images.unsplash.com/photo-1784807954927-8f992a6ed777?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700" srcset="https://images.unsplash.com/photo-1784807954927-8f992a6ed777?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=373 480w, https://images.unsplash.com/photo-1784807954927-8f992a6ed777?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700 900w" sizes="(min-width: 900px) 33vw, 100vw" width="900" height="700" alt="Vaches limousines dans un pré" loading="lazy" decoding="async"><h3>L’éleveur</h3><p class="prod-lieu">Limousin</p><p>Des bêtes élevées en plein air, une viande maturée 40 jours.</p></article>
+      <article><img src="https://images.unsplash.com/photo-1666957405048-ef296345ccf1?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700" srcset="https://images.unsplash.com/photo-1666957405048-ef296345ccf1?w=480&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=373 480w, https://images.unsplash.com/photo-1666957405048-ef296345ccf1?w=900&amp;q=70&amp;auto=format&amp;fit=crop&amp;h=700 900w" sizes="(min-width: 900px) 33vw, 100vw" width="900" height="700" alt="Petit bateau de pêche vert à quai" loading="lazy" decoding="async"><h3>Le pêcheur</h3><p class="prod-lieu">Saint-Guénolé, Bretagne</p><p>Du poisson de ligne, pêché par de petits bateaux.</p></article>
     </div>
-    <div class="dishes">
-      <div class="dish" data-anim>
-        <div class="img" style="aspect-ratio:3/2;background-image:url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=72')"></div>
-        <div class="row"><h3>Le maraîcher</h3><span class="price" style="font-size:13px;font-family:'JetBrains Mono',monospace">ÎLE-DE-FRANCE</span></div>
-        <p>Légumes de saison cueillis la veille, à Saint-Nom-la-Bretèche. Deux livraisons par semaine.</p>
-      </div>
-      <div class="dish" data-anim style="--d:120ms">
-        <div class="img" style="aspect-ratio:3/2;background-image:url('https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=800&q=72')"></div>
-        <div class="row"><h3>L'éleveur</h3><span class="price" style="font-size:13px;font-family:'JetBrains Mono',monospace">LIMOUSIN</span></div>
-        <p>Bœuf maturé 40 jours, élevé en plein air. La pièce du jour vient toujours d'ici.</p>
-      </div>
-      <div class="dish" data-anim style="--d:240ms">
-        <div class="img" style="aspect-ratio:3/2;background-image:url('https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=800&q=72')"></div>
-        <div class="row"><h3>Le pêcheur</h3><span class="price" style="font-size:13px;font-family:'JetBrains Mono',monospace">BRETAGNE</span></div>
-        <p>Poisson de ligne de petits bateaux, arrivé chaque matin de Saint-Guénolé.</p>
-      </div>
+  </section>
+  <section class="venir" id="venir" aria-labelledby="t-venir">
+    <h2 id="t-venir">52 rue <span class="insec">Saint-Dominique</span></h2>
+    <div class="venir-grille">
+      <p>75007 Paris. Métro La Tour-Maubourg, ligne 8. RER C, Invalides.<br><a href="tel:+33199001052">01 99 00 10 52</a><br><a href="mailto:bonjour@comptoir-vauban.fr">bonjour@comptoir-vauban.fr</a></p>
+      <table><caption class="cache">Horaires d’ouverture</caption>
+        <tr><th scope="row">Mardi à vendredi</th><td>12h à 14h<br>19h30 à 22h</td></tr>
+        <tr><th scope="row">Samedi</th><td>19h30 à 22h30</td></tr>
+        <tr><th scope="row">Dimanche, lundi</th><td>Fermé</td></tr></table>
+      <a class="bouton clair" href="reserver.html">Réserver une table</a>
     </div>
+  </section>
+</main>
+<footer class="pied">
+  <div class="pied-grille">
+    <p class="pied-nom">Comptoir Vauban</p>
+    <p>52 rue Saint-Dominique<br>75007 Paris<br><a href="tel:+33199001052">01 99 00 10 52</a><br><a href="mailto:bonjour@comptoir-vauban.fr">bonjour@comptoir-vauban.fr</a></p>
+    <p>Mardi à vendredi<br>12h à 14h, 19h30 à 22h<br>Samedi, 19h30 à 22h30<br>Fermé dimanche et lundi</p>
+    <p class="pied-liens"><a href="carte.html">La carte</a><a href="maison.html">La maison</a><a href="reserver.html">Réserver une table</a></p>
   </div>
-</section>
-
-<!-- Practical info -->
-<section>
-  <div class="wrap">
-    <div class="info-cols">
-      <div data-anim>
-        <div class="mono label" style="margin-bottom:24px">Nous trouver</div>
-        <table class="hours-table">
-          <tr class="closed"><td>Lundi</td><td>Fermé</td></tr>
-          <tr><td>Mardi → Vendredi</td><td>12h – 14h · 19h30 – 22h</td></tr>
-          <tr><td>Samedi</td><td>19h30 – 22h30</td></tr>
-          <tr class="closed"><td>Dimanche</td><td>Fermé</td></tr>
-        </table>
-        <p style="color:var(--cream-2);font-size:16px;line-height:1.7;margin-top:28px">
-          52 rue Saint-Dominique, 75007 Paris<br>
-          Métro La Tour-Maubourg (ligne 8) · Invalides (RER C)<br>
-          01 45 00 00 00 — bonjour@comptoir-vauban.fr
-        </p>
-        <div style="margin-top:28px"><a class="btn primary" href="reserver.html">Réserver une table</a></div>
-      </div>
-      <div class="map-ph" data-anim style="--d:120ms"><div class="pin"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Final -->
-<section class="final">
-  <div class="bg"></div>
-  <div class="inner">
-    <h2 data-anim>Venez<br>vous <em>attabler</em>.</h2>
-    <p data-anim style="--d:160ms">La meilleure façon de comprendre la maison, c'est encore de pousser la porte un soir de semaine.</p>
-    <a class="btn primary" href="reserver.html" data-anim style="--d:300ms">Réserver maintenant</a>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="inner">
-    <div><div class="brand">Comptoir Vauban<small>PARIS · DEPUIS 2016</small></div><p>Bistrot gastronomique de cuisine de marché, rue Saint-Dominique, Paris 7ᵉ.</p></div>
-    <div><h4>La maison</h4><a class="row" href="index.html">La maison</a><a class="row" href="carte.html">La carte</a><a class="row" href="reserver.html">Réserver</a><a class="row" href="maison.html">L'histoire</a></div>
-    <div><h4>Service</h4><p>Mar → Sam</p><p>12h – 14h · 19h30 – 22h</p><p>Dim &amp; Lun · fermé</p></div>
-    <div><h4>Nous trouver</h4><p>52 rue Saint-Dominique<br>75007 Paris</p><p>01 45 00 00 00</p></div>
-  </div>
-  <div class="bottom">
-    <div>© 2025 Comptoir Vauban · SIRET 000 000 000 00000</div>
-    <div class="credit">Site conçu par <a href="../index.html">Corvee Paper ↗</a></div>
-  </div>
+  <p class="demo">Site de démonstration réalisé par <a href="../../">Corvee Paper</a>. Le restaurant est imaginaire. <a href="../">Voir les autres exemples</a></p>
 </footer>
-
-<a class="cp-back" href="../index.html" title="Retour à la galerie Corvee Paper"><span class="arrow">←</span> Portfolio</a>
-
-<script>
-  const io = new IntersectionObserver((es) => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('[data-anim]').forEach(el => io.observe(el));
-</script>
+<div class="barre"><a class="barre-tel" href="tel:+33199001052" aria-label="Appeler le restaurant">Appeler</a><a class="barre-resa" href="reserver.html">Réserver une table</a></div>
+<script src="script.js" defer></script>
 </body>
 </html>
